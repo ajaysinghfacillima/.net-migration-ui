@@ -1,0 +1,23 @@
+{
+  "SchemaVersion": "1.0",
+  "ComponentKind": "Ui",
+  "GeneratedProvider": "claude",
+  "GeneratedModel": "opus",
+  "InitialGeneratedAtUtc": "2026-08-15T13:58:14.2856661+00:00",
+  "LastRefreshedAtUtc": "2026-08-15T13:58:14.2856664+00:00",
+  "RefreshedFiles": [],
+  "RefreshedScopes": [
+    ".codex/code-graph/scopes/component/current-component.json",
+    ".codex/code-graph/scopes/use-case/uc-001.json",
+    ".codex/code-graph/scopes/use-case/uc-002.json",
+    ".codex/code-graph/scopes/use-case/uc-003.json",
+    ".codex/code-graph/scopes/use-case/uc-004.json",
+    ".codex/code-graph/scopes/use-case/uc-005.json",
+    ".codex/code-graph/scopes/screen/scr-001.json",
+    ".codex/code-graph/scopes/screen/scr-002.json",
+    ".codex/code-graph/scopes/screen/scr-003.json",
+    ".codex/code-graph/scopes/screen/scr-004.json",
+    ".codex/code-graph/scopes/screen/scr-009.json"
+  ],
+  "PartialRefreshOnly": true
+}

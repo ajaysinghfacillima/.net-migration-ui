@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "integrations": [
+    { "id": "identity-provider", "kind": "authentication", "adapter": "src/shared/auth/authService.ts" },
+    { "id": "authentication-callback", "kind": "deep-link", "route": "auth/callback" },
+    { "id": "api-gateway", "kind": "http", "adapter": "src/shared/api/apiCaller.ts" },
+    { "id": "document-picker", "kind": "native", "adapter": "src/features/migration/services/localUploadService.ts" },
+    { "id": "artifact-retrieval", "kind": "secure-retrieval", "adapter": "src/features/migration/services/artifactRetrievalService.ts" },
+    { "id": "clipboard", "kind": "device", "consumer": "EvidenceManifestContainer" },
+    { "id": "error-tracking", "kind": "observability", "adapter": "src/shared/observability/errorTracker.ts" }
+  ],
+  "apiMappings": [
+    { "api": "API_001", "method": "POST", "path": "/api/migrations", "screen": "SCR_001" },
+    { "api": "API_002", "method": "GET", "path": "/api/migrations/{executionId}", "screen": "SCR_002" },
+    { "api": "API_003", "method": "POST", "path": "/api/migrations/{executionId}/cancel", "screen": "SCR_002" },
+    { "api": "API_004", "method": "GET", "path": "/api/migrations/{executionId}/artifacts", "screen": "SCR_003" },
+    { "api": "API_005", "method": "GET", "path": "/api/migrations/{executionId}/evidence", "screen": "SCR_004" },
+    { "api": "API_006", "method": "POST", "path": "/api/migration-sources/local-uploads", "screen": "SCR_001" },
+    { "api": "API_007", "method": "GET", "path": "/api/migration-config/submission-options", "screen": "SCR_001" }
+  ]
+}

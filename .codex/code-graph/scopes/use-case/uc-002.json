@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "useCaseId": "UC_002",
+  "useCaseName": "View Migration Execution Status",
+  "actor": "Authorised Requestor or Authorised Operational/Audit Role",
+  "description": "View the persisted state, phase results, findings, artifact references, and evidence reference for an authorised migration execution.",
+  "relatedScreenIds": ["SCR_002"],
+  "relatedApiIds": ["API_002"],
+  "frontendImplementationReferences": [
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "SCR002Screen",
+      "lineHint": 156,
+      "referenceType": "screen_component",
+      "screenId": "SCR_002",
+      "requirement": "Primary screen component displaying execution state, phase outcomes, findings, artifact/evidence references, and cancellation controls"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "fetchExecutionStatus",
+      "lineHint": 185,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_002",
+      "requirement": "Load execution status on initial mount, executionId change, and manual refresh via API_002"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "getStatusVariant",
+      "lineHint": 71,
+      "referenceType": "helper_function",
+      "screenId": "SCR_002",
+      "requirement": "Map execution state to status badge visual variant for terminal/active state display"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "getPhaseStatusVariant",
+      "lineHint": 101,
+      "referenceType": "helper_function",
+      "screenId": "SCR_002",
+      "requirement": "Map phase status to visual variant for phase outcome timeline display"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "getSeverityVariant",
+      "lineHint": 128,
+      "referenceType": "helper_function",
+      "screenId": "SCR_002",
+      "requirement": "Map finding severity to visual variant for findings panel display"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "CANCELLATION_REASON_MAX_LENGTH",
+      "lineHint": 53,
+      "referenceType": "constant",
+      "screenId": "SCR_002",
+      "requirement": "Enforce 2000-character maximum for cancellation reason input"
+    },
+    {
+      "filePath": "src/features/migration/services/executionStatusService.ts",
+      "symbolName": "fetchExecutionStatus",
+      "lineHint": 23,
+      "referenceType": "service_function",
+      "screenId": "SCR_002",
+      "requirement": "Service orchestrating status fetch: dispatches request/success/failure, calls getExecutionStatusApi"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "getExecutionStatusApi",
+      "lineHint": 46,
+      "referenceType": "api_call",
+      "screenId": "SCR_002",
+      "requirement": "GET /api/migrations/{executionId} - Retrieve authorised execution state, phases, findings, references"
+    },
+    {
+      "filePath": "src/features/migration/store/executionStatusSlice.ts",
+      "symbolName": "fetchExecutionStatusRequest",
+      "lineHint": 30,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Set loading state when fetching execution status"
+    },
+    {
+      "filePath": "src/features/migration/store/executionStatusSlice.ts",
+      "symbolName": "fetchExecutionStatusSuccess",
+      "lineHint": 34,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store execution status response including state, phases, findings, artifact/evidence references"
+    },
+    {
+      "filePath": "src/features/migration/store/executionStatusSlice.ts",
+      "symbolName": "fetchExecutionStatusFailure",
+      "lineHint": 39,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store error info with message, code, and traceId for user-safe display"
+    },
+    {
+      "filePath": "src/features/migration/store/executionStatusSlice.ts",
+      "symbolName": "clearExecutionStatus",
+      "lineHint": 43,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Clear execution status state on executionId change or screen unmount"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "MigrationExecution",
+      "lineHint": 324,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Type for API_002 response containing execution identity, state, phases, findings, references, cancellation info"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "ExecutionState",
+      "lineHint": 28,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Union type for all execution states: Submitted through terminal states"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "PhaseResult",
+      "lineHint": 272,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Type for phase outcome entries in the execution timeline"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Finding",
+      "lineHint": 284,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Type for migration findings with severity, category, and status"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "isTerminalState",
+      "lineHint": 76,
+      "referenceType": "utility_function",
+      "screenId": "SCR_002",
+      "requirement": "Check if execution has reached a terminal state to control cancellation UI visibility"
+    },
+    {
+      "filePath": "src/features/migration/components/ExecutionTimeline.tsx",
+      "symbolName": "ExecutionTimeline",
+      "lineHint": 50,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Phase progress timeline for execution phases from Submitted through terminal"
+    },
+    {
+      "filePath": "src/features/migration/components/PhaseOutcomeItem.tsx",
+      "symbolName": "PhaseOutcomeItem",
+      "lineHint": 40,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Individual phase outcome display with status, attempt, start/completion time"
+    },
+    {
+      "filePath": "src/features/migration/components/FindingItem.tsx",
+      "symbolName": "FindingItem",
+      "lineHint": 39,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Individual finding display grouped by severity and disposition"
+    },
+    {
+      "filePath": "src/shared/hooks/useCorrelationId.ts",
+      "symbolName": "useCorrelationId",
+      "lineHint": 11,
+      "referenceType": "hook",
+      "screenId": "SCR_002",
+      "requirement": "Generate correlation ID for status retrieval and cancellation request tracing"
+    },
+    {
+      "filePath": "src/navigation/AppNavigator.tsx",
+      "symbolName": "ExecutionStatus",
+      "lineHint": 33,
+      "referenceType": "route_registration",
+      "screenId": "SCR_002",
+      "requirement": "Register SCR_002 screen at ExecutionStatus route with executionId param"
+    }
+  ]
+}

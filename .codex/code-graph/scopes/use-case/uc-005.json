@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "useCaseId": "UC_005",
+  "useCaseName": "View Migration Evidence",
+  "actor": "Authorised Requestor or Authorised Operational/Audit Role",
+  "description": "Access the evidence manifest and integrity hashes associated with a migration execution.",
+  "relatedScreenIds": ["SCR_004"],
+  "relatedApiIds": ["API_005"],
+  "frontendImplementationReferences": [
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "SCR004Screen",
+      "lineHint": 445,
+      "referenceType": "screen_component",
+      "screenId": "SCR_004",
+      "requirement": "Primary screen component displaying evidence manifest with category filtering, search, integrity hashes, and copy-to-clipboard"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "fetchEvidence",
+      "lineHint": 482,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_004",
+      "requirement": "Load evidence manifest on mount and executionId change via API_005"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "clearEvidenceState",
+      "lineHint": 471,
+      "referenceType": "action_dispatch",
+      "screenId": "SCR_004",
+      "requirement": "Clear prior evidence manifest state when executionId changes"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "EvidenceItemCard",
+      "lineHint": 112,
+      "referenceType": "subcomponent",
+      "screenId": "SCR_004",
+      "requirement": "Evidence item card showing category, timestamp, integrity hash, and restricted retrieval reference"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "RecordDetailPanel",
+      "lineHint": 273,
+      "referenceType": "subcomponent",
+      "screenId": "SCR_004",
+      "requirement": "Detail panel for selected evidence record showing full metadata and retrieval reference"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "EVIDENCE_CATEGORIES",
+      "lineHint": 56,
+      "referenceType": "constant",
+      "screenId": "SCR_004",
+      "requirement": "Category filter options: All, Source acquisition, Validation, Build and test, Terminal decision"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "categoryMatchesFilter",
+      "lineHint": 65,
+      "referenceType": "helper_function",
+      "screenId": "SCR_004",
+      "requirement": "Filter evidence items by selected category"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "formatTimestamp",
+      "lineHint": 85,
+      "referenceType": "helper_function",
+      "screenId": "SCR_004",
+      "requirement": "Format evidence timestamps for display"
+    },
+    {
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "truncateHashForDisplay",
+      "lineHint": 94,
+      "referenceType": "helper_function",
+      "screenId": "SCR_004",
+      "requirement": "Truncate integrity hashes for visual display while preserving full value for copy action"
+    },
+    {
+      "filePath": "src/features/migration/services/evidenceService.ts",
+      "symbolName": "fetchEvidence",
+      "lineHint": 25,
+      "referenceType": "service_function",
+      "screenId": "SCR_004",
+      "requirement": "Service orchestrating evidence fetch: dispatches request/success/failure, calls getEvidenceApi"
+    },
+    {
+      "filePath": "src/features/migration/services/evidenceService.ts",
+      "symbolName": "isRetryableEvidenceError",
+      "lineHint": 78,
+      "referenceType": "utility_function",
+      "screenId": "SCR_004",
+      "requirement": "Determine if evidence loading error is retryable (excludes 400, 401, 403, 404, 409)"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "getEvidenceApi",
+      "lineHint": 122,
+      "referenceType": "api_call",
+      "screenId": "SCR_004",
+      "requirement": "GET /api/migrations/{executionId}/evidence - Retrieve authorised evidence manifest and integrity hashes"
+    },
+    {
+      "filePath": "src/features/migration/store/evidenceSlice.ts",
+      "symbolName": "fetchEvidenceRequest",
+      "lineHint": 31,
+      "referenceType": "redux_action",
+      "screenId": "SCR_004",
+      "requirement": "Set loading state when fetching evidence manifest"
+    },
+    {
+      "filePath": "src/features/migration/store/evidenceSlice.ts",
+      "symbolName": "fetchEvidenceSuccess",
+      "lineHint": 35,
+      "referenceType": "redux_action",
+      "screenId": "SCR_004",
+      "requirement": "Store evidence manifest response with entries, integrity hashes, and manifest metadata"
+    },
+    {
+      "filePath": "src/features/migration/store/evidenceSlice.ts",
+      "symbolName": "fetchEvidenceFailure",
+      "lineHint": 40,
+      "referenceType": "redux_action",
+      "screenId": "SCR_004",
+      "requirement": "Store evidence error info with message, code, traceId for user-safe display"
+    },
+    {
+      "filePath": "src/features/migration/store/evidenceSlice.ts",
+      "symbolName": "clearEvidenceState",
+      "lineHint": 44,
+      "referenceType": "redux_action",
+      "screenId": "SCR_004",
+      "requirement": "Reset evidence state on executionId change or screen unmount"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Api005EvidenceItem",
+      "lineHint": 450,
+      "referenceType": "type_definition",
+      "screenId": "SCR_004",
+      "requirement": "Type for individual evidence entry with category, timestamp, integrityHash, retrievalReference"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Api005EvidenceManifest",
+      "lineHint": 469,
+      "referenceType": "type_definition",
+      "screenId": "SCR_004",
+      "requirement": "Type for evidence manifest response with manifestId, schemaVersion, entries, integrity hashes"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Api005IntegrityInfo",
+      "lineHint": 443,
+      "referenceType": "type_definition",
+      "screenId": "SCR_004",
+      "requirement": "Type for evidence manifest integrity with algorithm and hash value"
+    },
+    {
+      "filePath": "src/features/migration/components/EvidenceRecordRow.tsx",
+      "symbolName": "EvidenceRecordRow",
+      "lineHint": 17,
+      "referenceType": "ui_component",
+      "screenId": "SCR_004",
+      "requirement": "Row component for evidence record display in table/list view"
+    },
+    {
+      "filePath": "src/shared/ui/IntegrityHash.tsx",
+      "symbolName": "IntegrityHash",
+      "lineHint": 20,
+      "referenceType": "ui_component",
+      "screenId": "SCR_004",
+      "requirement": "Hash display component with copy-to-clipboard and visual truncation"
+    },
+    {
+      "filePath": "src/navigation/AppNavigator.tsx",
+      "symbolName": "EvidenceManifest",
+      "lineHint": 41,
+      "referenceType": "route_registration",
+      "screenId": "SCR_004",
+      "requirement": "Register SCR_004 screen at EvidenceManifest route with executionId param"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0",
+  "useCaseId": "UC_004",
+  "useCaseName": "Retrieve Migration Artifacts",
+  "actor": "Authorised Requestor or Authorised Operational/Audit Role",
+  "description": "Access the immutable artifact manifest and authorised retrieval references for a migration execution.",
+  "relatedScreenIds": ["SCR_003"],
+  "relatedApiIds": ["API_004"],
+  "frontendImplementationReferences": [
+    {
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "SCR003Screen",
+      "lineHint": 262,
+      "referenceType": "screen_component",
+      "screenId": "SCR_003",
+      "requirement": "Primary screen component displaying immutable artifact manifest with integrity hashes and restricted retrieval references"
+    },
+    {
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "fetchArtifacts",
+      "lineHint": 294,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_003",
+      "requirement": "Load artifact manifest on mount and executionId change via API_004"
+    },
+    {
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "clearArtifactState",
+      "lineHint": 283,
+      "referenceType": "action_dispatch",
+      "screenId": "SCR_003",
+      "requirement": "Clear prior artifact manifest state when executionId changes"
+    },
+    {
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "ArtifactCard",
+      "lineHint": 83,
+      "referenceType": "subcomponent",
+      "screenId": "SCR_003",
+      "requirement": "Artifact card rendering artifact metadata, type label, integrity hash, size, and restricted retrieval reference"
+    },
+    {
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "formatBytes",
+      "lineHint": 54,
+      "referenceType": "helper_function",
+      "screenId": "SCR_003",
+      "requirement": "Format artifact size in human-readable bytes for display"
+    },
+    {
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "getArtifactTypeLabel",
+      "lineHint": 63,
+      "referenceType": "helper_function",
+      "screenId": "SCR_003",
+      "requirement": "Map artifact type to display label using API_004_ARTIFACT_TYPE_LABELS"
+    },
+    {
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "truncateHashForDisplay",
+      "lineHint": 68,
+      "referenceType": "helper_function",
+      "screenId": "SCR_003",
+      "requirement": "Truncate integrity hash for visual display while preserving full value for copy"
+    },
+    {
+      "filePath": "src/features/migration/services/artifactService.ts",
+      "symbolName": "fetchArtifacts",
+      "lineHint": 25,
+      "referenceType": "service_function",
+      "screenId": "SCR_003",
+      "requirement": "Service orchestrating artifact fetch: dispatches request/success/failure, calls getArtifactsApi"
+    },
+    {
+      "filePath": "src/features/migration/services/artifactService.ts",
+      "symbolName": "isRetryableArtifactError",
+      "lineHint": 77,
+      "referenceType": "utility_function",
+      "screenId": "SCR_003",
+      "requirement": "Determine if artifact loading error is retryable (excludes 400, 401, 403, 404)"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "getArtifactsApi",
+      "lineHint": 101,
+      "referenceType": "api_call",
+      "screenId": "SCR_003",
+      "requirement": "GET /api/migrations/{executionId}/artifacts - Retrieve authorised immutable artifact manifest"
+    },
+    {
+      "filePath": "src/features/migration/store/artifactSlice.ts",
+      "symbolName": "fetchArtifactsRequest",
+      "lineHint": 31,
+      "referenceType": "redux_action",
+      "screenId": "SCR_003",
+      "requirement": "Set loading state when fetching artifact manifest"
+    },
+    {
+      "filePath": "src/features/migration/store/artifactSlice.ts",
+      "symbolName": "fetchArtifactsSuccess",
+      "lineHint": 35,
+      "referenceType": "redux_action",
+      "screenId": "SCR_003",
+      "requirement": "Store artifact manifest response with artifact entries, integrity hashes, and metadata"
+    },
+    {
+      "filePath": "src/features/migration/store/artifactSlice.ts",
+      "symbolName": "fetchArtifactsFailure",
+      "lineHint": 40,
+      "referenceType": "redux_action",
+      "screenId": "SCR_003",
+      "requirement": "Store artifact error info with message, code, traceId for user-safe display"
+    },
+    {
+      "filePath": "src/features/migration/store/artifactSlice.ts",
+      "symbolName": "clearArtifactState",
+      "lineHint": 44,
+      "referenceType": "redux_action",
+      "screenId": "SCR_003",
+      "requirement": "Reset artifact state on executionId change or screen unmount"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Api004Artifact",
+      "lineHint": 247,
+      "referenceType": "type_definition",
+      "screenId": "SCR_003",
+      "requirement": "Type for individual artifact entry with artifactId, type, name, integrityHash, retrievalReference"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Api004ArtifactManifest",
+      "lineHint": 262,
+      "referenceType": "type_definition",
+      "screenId": "SCR_003",
+      "requirement": "Type for artifact manifest response with manifestId, manifestIntegrityHash, and artifact entries"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Api004ArtifactType",
+      "lineHint": 224,
+      "referenceType": "type_definition",
+      "screenId": "SCR_003",
+      "requirement": "Union type for artifact type classification"
+    },
+    {
+      "filePath": "src/features/migration/components/ArtifactListItem.tsx",
+      "symbolName": "ArtifactListItem",
+      "lineHint": 43,
+      "referenceType": "ui_component",
+      "screenId": "SCR_003",
+      "requirement": "List item component for artifact display with metadata and retrieval action"
+    },
+    {
+      "filePath": "src/navigation/AppNavigator.tsx",
+      "symbolName": "ArtifactManifest",
+      "lineHint": 37,
+      "referenceType": "route_registration",
+      "screenId": "SCR_003",
+      "requirement": "Register SCR_003 screen at ArtifactManifest route with executionId param"
+    }
+  ]
+}

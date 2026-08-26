@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "screenId": "SCR_009",
+  "screenName": "Cancel Migration Confirmation",
+  "routeUrl": "/migrations/{executionId}/cancel",
+  "routeName": "CancelMigration",
+  "purpose": "Presents a modal confirmation dialog for cancelling an active migration execution, collects a cancellation reason, and submits the cancellation request via API_003.",
+  "userRoleAccess": ["Requester with Cancellation Permission", "Execution Owner", "Authorised Operations Role"],
+  "relatedUseCaseIds": ["UC_003"],
+  "relatedApiIds": ["API_003"],
+  "primaryComponent": {
+    "filePath": "src/screens/SCR009Screen.tsx",
+    "symbolName": "SCR009Screen",
+    "lineHint": 44
+  },
+  "implementationReferences": [
+    {
+      "filePath": "src/screens/SCR009Screen.tsx",
+      "symbolName": "SCR009Screen",
+      "lineHint": 44,
+      "referenceType": "screen_component",
+      "screenId": "SCR_009",
+      "requirement": "Modal overlay screen for migration cancellation confirmation"
+    },
+    {
+      "filePath": "src/screens/SCR009Screen.tsx",
+      "symbolName": "handleConfirm",
+      "lineHint": 70,
+      "referenceType": "event_handler",
+      "screenId": "SCR_009",
+      "requirement": "Submit cancellation via cancelExecution service with reason and correlation ID, then navigate back to ExecutionStatus"
+    },
+    {
+      "filePath": "src/screens/SCR009Screen.tsx",
+      "symbolName": "handleDismiss",
+      "lineHint": 83,
+      "referenceType": "event_handler",
+      "screenId": "SCR_009",
+      "requirement": "Dismiss modal without submitting cancellation"
+    },
+    {
+      "filePath": "src/features/migration/services/cancellationService.ts",
+      "symbolName": "cancelExecution",
+      "lineHint": 22,
+      "referenceType": "service_function",
+      "screenId": "SCR_009",
+      "requirement": "Service function dispatching cancellation request via API_003"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "cancelExecutionApi",
+      "lineHint": 77,
+      "referenceType": "api_call",
+      "screenId": "SCR_009",
+      "requirement": "POST /api/migrations/{executionId}/cancel with reason and correlation ID"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "clearCancellationState",
+      "lineHint": 30,
+      "referenceType": "redux_action",
+      "screenId": "SCR_009",
+      "requirement": "Clear cancellation state on unmount cleanup"
+    },
+    {
+      "filePath": "src/navigation/AppNavigator.tsx",
+      "symbolName": "CancelMigration",
+      "lineHint": 45,
+      "referenceType": "route_registration",
+      "screenId": "SCR_009",
+      "requirement": "Register SCR_009 as CancelMigration route with transparentModal presentation"
+    }
+  ],
+  "uiComponents": [
+    "Dialog title: Cancel Migration Execution",
+    "Execution ID display",
+    "Current execution state badge",
+    "Warning panel (terminal state or cancellation consequences)",
+    "Cancellation reason text input (multiline)",
+    "Error alert for cancellation failure",
+    "Success confirmation message",
+    "Dismiss button",
+    "Confirm Cancellation button with loading indicator"
+  ],
+  "inputFields": [
+    { "name": "reason", "type": "text", "required": true }
+  ],
+  "apiCalls": [
+    { "apiId": "API_003", "method": "POST", "endpoint": "/api/migrations/{executionId}/cancel", "trigger": "Confirm Cancellation button" }
+  ],
+  "navigationRules": [
+    "Navigate to ExecutionStatus screen after successful cancellation submission",
+    "Go back to previous screen on dismiss without submitting",
+    "Presented as a transparent modal overlay with fade animation"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "useCaseId": "UC_003",
+  "useCaseName": "Cancel Migration Execution",
+  "purpose": "Allow an authorised requester, execution owner, or authorised operations role to request controlled cancellation of an active migration execution, stop further work, terminate active processes, preserve evidence and checkpoints, and initiate cleanup.",
+  "actor": "Requester with Cancellation Permission, Execution Owner, or Authorised Operations Role",
+  "trigger": "The actor selects the cancellation action on the Migration Execution Status screen or submits POST /api/migrations/{executionId}/cancel.",
+  "preconditions": [
+    "The actor is authenticated.",
+    "The actor is authorised as the requester with cancellation permission, execution owner, or an authorised operations role.",
+    "The migration execution exists.",
+    "The migration execution is non-terminal and eligible for cancellation.",
+    "The execution state, stateVersion, execution profile manifest hash, scheduled phase, attempt, and cancellation request records are available for atomic persistence and message publication.",
+    "The authoritative Migration Orchestrator state store is available to atomically validate and transition MigrationExecution state using optimistic concurrency."
+  ],
+  "inputParameters": [
+    {
+      "name": "executionId",
+      "type": "UUID",
+      "required": true
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "inputSource": "Migration Execution Status screen SCR_002 or authorised API/CI-CD cancellation request through API_003.",
+  "output": "A persisted cancellation request with an accepted processing status, generated or propagated correlation identifier, and current execution state. On completion, the execution reaches Cancelled after process termination, checkpoint preservation, evidence capture, and cleanup attempt.",
+  "mainFlow": [
+    "The actor requests cancellation for a migration execution and supplies the required cancellation reason.",
+    "The system authenticates the actor and evaluates cancellation permission against the execution requester, execution ownership, and authorised operations roles.",
+    "The system loads the authoritative MigrationExecution state record using executionId, including state, stateVersion, current scheduled phase, attempt, idempotency key, and execution-profile manifest hash.",
+    "The system verifies that the execution is not already in a terminal state and is eligible for cancellation.",
+    "The system atomically validates the loaded stateVersion and creates an ExecutionCancellationRequest record with RequestStatus set to Requested, requester identity, reason, request timestamp, and execution identifier.",
+    "The system updates MigrationExecution with CancellationRequestedAtUtc, CancellationRequestedByPrincipalId, and CancellationReason.",
+    "The system commits the cancellation request, cancellation fields, optimistic stateVersion validation, and transactional cancellation-message outbox record atomically.",
+    "The system records an audit event containing execution ID, requester identity, source, reason, correlation ID, timestamp, stateVersion, and acceptance outcome in the Observability and Audit service.",
+    "The system returns an accepted cancellation response to the actor with execution ID, cancellationRequestedAt, current state, cancellation request status, and trace ID.",
+    "The Migration Orchestrator consumes the persisted cancellation message, atomically validates executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, and profileManifestHash against the authoritative state store and checkpoint lineage, marks the request Processing, stops scheduling new phases, and propagates cancellation to active workers and child process groups.",
+    "The system sends graceful termination signals to active Codex CLI, build, test, baseline, package, browser, and dependency-provisioning processes; the grace period, force-termination policy, process-group handling, and alert routing are execution-profile and governance controlled.",
+    "The system preserves the latest verified checkpoint, patch lineage, workspace revision, active-process termination result, and available evidence references.",
+    "The system stops and destroys ephemeral test dependencies, securely cleans the workspace, or quarantines and raises the execution-profile-configured operational alert on cleanup failure.",
+    "After cancellation processing, evidence capture, and cleanup attempt complete, the system atomically validates the current authoritative stateVersion, marks the cancellation request Completed, and transitions the execution to Cancelled through the Migration Orchestrator state store."
+  ],
+  "alternativeFlow": [
+    "If the execution is in Submitted state and no worker has started, the system records the cancellation request, prevents scheduling, records cancellation evidence, performs any required cleanup, and transitions the execution to Cancelled using optimistic stateVersion validation.",
+    "If a cancellation request already exists for the execution, the system returns the existing request and its current status without creating a duplicate request. Requested and Processing requests return the accepted existing request; Completed returns the completed cancellation result; Failed returns the recorded controlled failure result; and Rejected returns the recorded rejection result.",
+    "If a cancellation consumer receives a stale, duplicate, terminal-state, or checkpoint-idempotent message, it atomically rejects re-execution, acknowledges the message, and records audit evidence without changing execution state.",
+    "If active child processes terminate during the graceful termination period, the system records graceful termination success and does not force terminate them.",
+    "If no active worker or child process exists, the system records that no active process required termination and continues checkpoint, evidence, and cleanup handling.",
+    "If cleanup cannot complete, the system quarantines the workspace, records the cleanup failure, raises an operational alert through the approved execution-profile routing, and retains the cancellation processing evidence."
+  ],
+  "exceptionFlow": [
+    "If the actor is unauthenticated, the system rejects the request and records the applicable access failure.",
+    "If the actor lacks cancellation permission, is not the execution owner, and does not hold an authorised operations role, the system rejects the request and records the denied authorisation decision.",
+    "If executionId does not identify an existing execution, the system returns a not-found result without creating a cancellation request.",
+    "If the execution is already Completed, CompletedWithWarnings, Failed, Cancelled, or TimedOut, the system rejects the cancellation request as a terminal-state conflict.",
+    "If optimistic stateVersion validation fails during cancellation acceptance, worker cancellation handling, or terminal transition, the system does not apply the stale update, reloads authoritative state, and returns or records a controlled concurrency conflict.",
+    "If persistence of the cancellation request, MigrationExecution update, or cancellation-message outbox record fails, the system rolls back the transaction, records secure technical diagnostics, and returns a controlled failure with a trace ID.",
+    "If cancellation signal propagation or process termination fails, the system records the failure, applies only the execution-profile-approved force-termination policy, raises the configured operational alert, preserves evidence, marks the ExecutionCancellationRequest as Failed, and atomically transitions the execution to Failed with a cancellation-processing failure terminal reason.",
+    "If evidence persistence fails, the system records the failure, marks the ExecutionCancellationRequest as Failed, and atomically transitions the execution to Failed with an evidence-persistence failure terminal reason because required cancellation evidence cannot be completed.",
+    "If an unexpected error occurs, the system returns a user-safe error containing a trace ID, logs technical details securely, and does not create uncontrolled partial state."
+  ],
+  "validationRules": [
+    "executionId must be a valid UUID and identify an existing migration execution.",
+    "reason is required, must contain meaningful non-whitespace text after trimming, and must contain no more than 2000 characters.",
+    "correlationId is accepted or generated by request-header and middleware handling and must be propagated to logs, audit records, worker messages, and error responses. The authoritative correlated audit and evidence record is stored by the Observability and Audit service and Evidence Store, not in the supplied cancellation tables.",
+    "The actor identity must be resolved from the authenticated request context and must not be accepted from client-controlled fields.",
+    "Only one ExecutionCancellationRequest may exist per execution, enforced by the unique execution constraint.",
+    "A cancellation request must include a requester identity and request timestamp.",
+    "MigrationExecution cancellation fields must satisfy the cancellation request completeness constraint.",
+    "The execution must be in a non-terminal state before a new cancellation request is accepted.",
+    "Every internal cancellation message must contain executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, and profileManifestHash.",
+    "The orchestrator must obtain internal-message values from the authoritative MigrationExecution state, execution profile, scheduling/checkpoint record, and cancellation request within the same atomic acceptance or dispatch boundary; consumers must atomically validate stateVersion and checkpoint idempotency before processing."
+  ],
+  "businessRules": [
+    "Cancellation may be requested only by the requester with cancellation permission, the execution owner, or an authorised operations role; the application-specific role, permission, and policy mapping remains subject to discovery and identity/operations approval.",
+    "A cancellation reason is mandatory, must contain meaningful non-whitespace text after trimming, and must not exceed 2,000 characters.",
+    "Cancellation is a controlled asynchronous operation; API acceptance does not mean that process termination and cleanup are complete.",
+    "The control plane must stop scheduling new migration work after cancellation intent is persisted.",
+    "Cancellation must be propagated to active workers, Codex CLI, build, test, baseline, workspace, package, browser, and dependency-provisioning child processes.",
+    "The latest verified checkpoint, patch lineage, workspace revision, evidence references, and termination results must be preserved where permitted.",
+    "A cancelled execution must not resume automatically; any subsequent work requires an authorised new or explicitly controlled retry execution.",
+    "The execution may transition to Cancelled only after cancellation processing, evidence capture, and cleanup attempt are complete.",
+    "A failure of required cancellation termination or evidence processing must mark the cancellation request Failed and transition the execution to Failed with a controlled cancellation terminal reason.",
+    "All cancellation acceptance, worker handling, and Cancelled or Failed state transitions must use optimistic stateVersion validation in the authoritative MigrationExecution state store.",
+    "Cancellation must not grant business acceptance, UAT approval, security-risk acceptance, operational approval, release approval, production approval, or rollback authority.",
+    "Workspace cleanup failures must be quarantined, alerted, and retained as operational evidence.",
+    "All cancellation decisions and privileged cancellation actions must be auditable with actor, timestamp, source, reason, outcome, correlation identifier, stateVersion, and message idempotency context."
+  ],
+  "databaseTablesUsed": [
+    "MigrationExecution",
+    "ExecutionCancellationRequest"
+  ],
+  "externalServicesUsed": [
+    "Migration Orchestrator internal cancellation workflow and authoritative execution state store",
+    "Internal migration scheduling and worker messaging",
+    "Codex CLI Adapter for active Codex process termination",
+    "Secure Workspace Manager for workspace cleanup or quarantine",
+    "Test Dependency Manager for ephemeral dependency teardown",
+    "Evidence Store for cancellation and checkpoint evidence",
+    "Observability and Audit service for correlated logs, traces, alerts, and audit events"
+  ],
+  "methodsRequired": [
+    "AuthorizeCancellationRequest(actorPrincipalId, executionId)",
+    "GetMigrationExecution(executionId)",
+    "ValidateExecutionIsCancellable(executionState)",
+    "GetExistingCancellationRequest(executionId)",
+    "CreateCancellationRequest(executionId, actorPrincipalId, reason, correlationId)",
+    "MarkMigrationExecutionCancellationRequested(executionId, actorPrincipalId, reason, requestedAtUtc)",
+    "PublishCancellationRequested(executionId, cancellationRequestId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, profileManifestHash)",
+    "MarkCancellationRequestProcessing(cancellationRequestId, executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, profileManifestHash)",
+    "StopSchedulingNewPhases(executionId)",
+    "PropagateCancellationToWorkers(executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, profileManifestHash)",
+    "TerminateActiveProcessGroups(executionId, cancellationGracePeriod)",
+    "PreserveLatestVerifiedCheckpoint(executionId)",
+    "CaptureCancellationEvidence(executionId, cancellationRequestId, correlationId)",
+    "CleanupOrQuarantineWorkspace(executionId)",
+    "CompleteCancellationRequest(executionId, cancellationRequestId, processingOutcome)",
+    "FailCancellationRequest(executionId, cancellationRequestId, failureReason)",
+    "TransitionExecutionToCancelled(executionId, expectedStateVersion)",
+    "TransitionExecutionToFailed(executionId, terminalReason, expectedStateVersion)",
+    "WriteCancellationAuditEvent(executionId, actorPrincipalId, reason, outcome, correlationId)"
+  ],
+  "configurationRequired": [
+    "Authorised requester, execution owner, and operations-role cancellation policies, subject to discovery and approval.",
+    "Cancellation grace period and force-termination policy from the approved execution profile.",
+    "Worker and child-process cancellation propagation configuration.",
+    "Workspace cleanup, quarantine, and operational alert routing configuration.",
+    "Evidence Store access, integrity, and retention controls.",
+    "Audit logging, trace propagation, and correlation identifier configuration.",
+    "Internal cancellation message handling, idempotency, message-envelope, and stale-message controls.",
+    "Authoritative Migration Orchestrator state-store transition and optimistic concurrency controls."
+  ],
+  "loggingRequired": "Create correlated audit, log, metric, and trace records for cancellation request receipt, authentication and authorisation decision, execution state and stateVersion, request persistence, message publication and validation, worker notification, graceful and forced process termination, checkpoint preservation, evidence capture, cleanup or quarantine outcome, state transition, concurrency conflicts, failures, and final cancellation result. Correlation identifiers are generated or accepted by middleware and persisted authoritatively in the Observability and Audit service and Evidence Store. Logs must not contain secrets, credentials, prohibited source content, or sensitive technical details exposed to end users.",
+  "retryRequirement": "The cancellation request creation transaction may be retried only when safe idempotency controls confirm no duplicate request is created. Cancellation signal delivery and graceful termination follow the approved bounded retry and grace-period policy. Force termination may be used only under the approved execution-profile policy after graceful termination fails. Consumers acknowledge stale, duplicate, terminal, or checkpoint-idempotent messages without re-execution. A cancelled execution must not automatically resume or rerun.",
+  "transactionRequirement": "Use a single atomic database transaction to create the ExecutionCancellationRequest record, update MigrationExecution cancellation fields, validate the authoritative MigrationExecution stateVersion, and persist an outbox cancellation message containing executionId, cancellationRequestId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, and profileManifestHash. MigrationExecution is the authoritative execution-state entity defined by the MLD and includes state, stateVersion, version, and etag; the supplied cancellation table is a separate cancellation-request record, not a substitute state projection. Only the Migration Orchestrator may perform authoritative state transitions. It must atomically compare the expected stateVersion and checkpoint idempotency before accepting cancellation, handling worker cancellation, or transitioning to Cancelled or Failed; a mismatch must not alter state and must be recorded as a controlled stale/concurrency result. Process termination, evidence capture, cleanup, cancellation-request outcome updates, and terminal state transitions occur asynchronously and must be idempotent using execution ID, cancellation request ID, idempotency key, stateVersion, scheduled phase, attempt, profile manifest hash, request status, and correlation ID.",
+  "sampleInput": {
+    "executionId": "7f05c1cc-5e6e-4d0f-8f75-4b7c7929bb2d",
+    "reason": "Migration no longer required for the selected source revision."
+  },
+  "sampleOutput": {
+    "executionId": "7f05c1cc-5e6e-4d0f-8f75-4b7c7929bb2d",
+    "cancellationRequestId": "ff6ab6af-a18e-455a-bc9a-f0163416d01d",
+    "requestStatus": "Requested",
+    "state": "Transforming",
+    "cancellationRequestedAt": "2026-08-07T14:30:00Z",
+    "traceId": "c2ecb64a-b0b2-4ebb-8f69-9916a94ef8b6"
+  },
+  "sourceDocuments": [
+    "MID_LEVEL_DESIGN",
+    "HLD",
+    "FRD-DOTNET10-MIGRATION-001"
+  ],
+  "requirementReferences": [
+    "MLD \u00A77 Message Queue Design",
+    "MLD \u00A79 Database Schema Design: MigrationExecution",
+    "MLD Event-Driven Architecture Details: Migration State Machine",
+    "MLD Background Service Implementation: optimistic stateVersion transitions",
+    "HLD Cancellation Handling",
+    "HLD Migration State Machine",
+    "HLD Observability and Risk Register: Tracing Strategy",
+    "FRD SEC-0001 through SEC-0005",
+    "FRD FR-0008 through FR-0014",
+    "FRD OPS-0001 through OPS-0004"
+  ]
+}

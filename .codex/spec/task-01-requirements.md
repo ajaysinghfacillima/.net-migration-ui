@@ -1,0 +1,5 @@
+- Provide persistent application navigation with Migrations > New Migration and Migrations > Executions entries.
+- Apply the supplied neutral blue and neutral gray visual treatment with light and dark theme support.
+- Use controlled user-safe messaging that does not expose credentials, secrets, internal diagnostics, or sensitive source content.
+- Clearly distinguish technical execution status and artifact or evidence availability from business, UAT, security-risk, operational, release, and production approval.
+- Provide responsive layouts, visible keyboard focus indicators, semantic landmarks, and accessible live regions for shared loading, success, and error feedback.

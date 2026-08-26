@@ -1,0 +1,6 @@
+- Add tests that verify SCR_001 validates required provider, source, profile, profile version, raw-secret prohibition, pending-upload, and duplicate-submission states before API_001 submission.
+- Add tests that verify SCR_001 sends API_001 with Idempotency-Key and X-Correlation-ID, handles HTTP 201 navigation, maps validation errors, and preserves non-secret draft state after retryable failure.
+- Add tests that verify SCR_002 validates route executionId, renders API_002 persisted states and terminal states, preserves content during refresh, and gates artifact, evidence, and cancellation actions by response and permission state.
+- Add tests that verify SCR_002 trims and validates cancellation reasons, prevents duplicate API_003 requests, refreshes after HTTP 202, and handles HTTP 401, 403, 404, 409, and retryable failures safely.
+- Add tests that verify SCR_003 and SCR_004 clear stale route-scoped data, hide restricted details after denied responses, render authorised manifests only, and handle empty, not-found, and retryable error states.
+- Add accessibility tests for semantic form labels, validation-summary focus, keyboard actions, live-region announcements, descriptive retrieval actions, and non-colour-only status communication.

@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "1.0",
+  "screenId": "SCR_001",
+  "screenName": "Migration Source Submission",
+  "routeUrl": "/migrations/new",
+  "routeName": "MigrationSubmission",
+  "purpose": "Allows an authorised requestor to select an enabled migration source provider, supply the source reference and provider-specific details, select an approved execution profile, and create a migration execution.",
+  "userRoleAccess": ["Authorised Requestor"],
+  "relatedUseCaseIds": ["UC_001"],
+  "relatedApiIds": ["API_001", "API_006", "API_007"],
+  "primaryComponent": {
+    "filePath": "src/screens/SCR001Screen.tsx",
+    "symbolName": "SCR001Screen",
+    "lineHint": 77
+  },
+  "implementationReferences": [
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "SCR001Screen",
+      "lineHint": 77,
+      "referenceType": "screen_component",
+      "screenId": "SCR_001",
+      "requirement": "Primary screen component implementing migration source submission form"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "fetchSubmissionOptions",
+      "lineHint": 107,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_001",
+      "requirement": "Bootstrap screen by loading enabled source providers, credential references, and execution profile options via API_007"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "createMigration",
+      "lineHint": 286,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_001",
+      "requirement": "Submit migration via API_001 with idempotency key and correlation ID; navigate to SCR_002 on HTTP 201"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "FieldErrors",
+      "lineHint": 57,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Per-field validation error tracking for inline validation display next to form fields"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "EMPTY_FIELD_ERRORS",
+      "lineHint": 66,
+      "referenceType": "constant",
+      "screenId": "SCR_001",
+      "requirement": "Initial empty field error state for form reset"
+    },
+    {
+      "filePath": "src/features/migration/components/SourceProviderSelector.tsx",
+      "symbolName": "SourceProviderSelector",
+      "lineHint": 13,
+      "referenceType": "ui_component",
+      "screenId": "SCR_001",
+      "requirement": "Source provider selector with conditional provider-specific field panels (local upload, GitHub, Git bundle, registered provider)"
+    },
+    {
+      "filePath": "src/features/migration/services/migrationService.ts",
+      "symbolName": "createMigration",
+      "lineHint": 93,
+      "referenceType": "service_function",
+      "screenId": "SCR_001",
+      "requirement": "Service function: dispatch request action, call createMigrationApi, dispatch success/failure with field-level errors"
+    },
+    {
+      "filePath": "src/features/migration/services/migrationService.ts",
+      "symbolName": "extractFieldErrors",
+      "lineHint": 21,
+      "referenceType": "helper_function",
+      "screenId": "SCR_001",
+      "requirement": "Extract field-level validation details from HTTP 400 response for inline form error display"
+    },
+    {
+      "filePath": "src/features/migration/services/migrationService.ts",
+      "symbolName": "getSafeErrorMessage",
+      "lineHint": 60,
+      "referenceType": "helper_function",
+      "screenId": "SCR_001",
+      "requirement": "Generate user-safe error message without exposing secrets, diagnostics, or internal details"
+    },
+    {
+      "filePath": "src/features/migration/services/submissionOptionsService.ts",
+      "symbolName": "fetchSubmissionOptions",
+      "lineHint": 19,
+      "referenceType": "service_function",
+      "screenId": "SCR_001",
+      "requirement": "Fetch enabled providers, profiles, credential references via API_007 for screen bootstrap"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "createMigrationApi",
+      "lineHint": 24,
+      "referenceType": "api_call",
+      "screenId": "SCR_001",
+      "requirement": "POST /api/migrations with Idempotency-Key and X-Correlation-ID headers"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "getSubmissionOptionsApi",
+      "lineHint": 143,
+      "referenceType": "api_call",
+      "screenId": "SCR_001",
+      "requirement": "GET /api/migrations/options for screen bootstrap configuration"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "createMigrationRequest",
+      "lineHint": 51,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Set loading=true, submitting=true when migration creation begins"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "createMigrationSuccess",
+      "lineHint": 61,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Store executionId, state, repositoryFingerprint, idempotencyKey, traceId from HTTP 201 response"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "createMigrationFailure",
+      "lineHint": 67,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Store error with fieldErrors, message, code, traceId for form error display"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "clearMigrationState",
+      "lineHint": 72,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Reset full migration slice state after successful submission and navigation"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "clearMigrationError",
+      "lineHint": 75,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Clear error state before new submission attempt"
+    },
+    {
+      "filePath": "src/features/migration/store/submissionOptionsSlice.ts",
+      "symbolName": "fetchOptionsRequest",
+      "lineHint": 22,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Set loading state when fetching bootstrap options"
+    },
+    {
+      "filePath": "src/features/migration/store/submissionOptionsSlice.ts",
+      "symbolName": "fetchOptionsSuccess",
+      "lineHint": 26,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Store providers, profiles, credentials for form population"
+    },
+    {
+      "filePath": "src/features/migration/store/submissionOptionsSlice.ts",
+      "symbolName": "fetchOptionsFailure",
+      "lineHint": 31,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Store options loading error for bootstrap failure display"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "CreateMigrationRequest",
+      "lineHint": 402,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Request type for API_001: source (type, provider, reference, revision, credentialReference), executionProfileId, executionProfileVersion, requestedArtifactName"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "MigrationSource",
+      "lineHint": 393,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Nested source object type with type, provider, reference, revision, credentialReference"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "SourceProviderType",
+      "lineHint": 6,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Source provider channel union: localUpload | github | gitBundle | registeredProvider"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "SubmissionOptions",
+      "lineHint": 495,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "API_007 response type with enabled providers, profiles, credential references"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "SourceConnection",
+      "lineHint": 481,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Credential reference display type for provider connection selection"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "EnabledSourceProvider",
+      "lineHint": 489,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Type for enabled provider configuration from bootstrap options"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "isValidSourceReference",
+      "lineHint": 21,
+      "referenceType": "validation_function",
+      "screenId": "SCR_001",
+      "requirement": "Validate source.reference format for selected provider type"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "isValidArtifactName",
+      "lineHint": 94,
+      "referenceType": "validation_function",
+      "screenId": "SCR_001",
+      "requirement": "Validate optional requestedArtifactName against naming policy"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "containsProhibitedContent",
+      "lineHint": 128,
+      "referenceType": "validation_function",
+      "screenId": "SCR_001",
+      "requirement": "Detect credentials, tokens, private keys, secrets in form input fields"
+    },
+    {
+      "filePath": "src/shared/hooks/useCorrelationId.ts",
+      "symbolName": "useCorrelationId",
+      "lineHint": 11,
+      "referenceType": "hook",
+      "screenId": "SCR_001",
+      "requirement": "Generate stable correlation ID for submission tracing"
+    },
+    {
+      "filePath": "src/shared/api/apiCaller.ts",
+      "symbolName": "apiCaller",
+      "lineHint": 126,
+      "referenceType": "infrastructure",
+      "screenId": "SCR_001",
+      "requirement": "Central HTTP client with auth token injection, error normalization, trace ID extraction"
+    },
+    {
+      "filePath": "src/navigation/AppNavigator.tsx",
+      "symbolName": "MigrationSubmission",
+      "lineHint": 29,
+      "referenceType": "route_registration",
+      "screenId": "SCR_001",
+      "requirement": "Register SCR_001 at MigrationSubmission route as initial navigation screen"
+    }
+  ],
+  "uiComponents": [
+    "Page heading and migration guidance",
+    "Source provider selector",
+    "Conditional local upload drop zone and file picker",
+    "Conditional GitHub repository source form",
+    "Conditional Git bundle source form",
+    "Conditional registered provider source form",
+    "Execution profile selector",
+    "Requested artifact name input",
+    "Submission summary panel",
+    "Start Migration submit button",
+    "Cancel button",
+    "Inline validation summary",
+    "Accessible error alert region"
+  ],
+  "inputFields": [
+    { "name": "source.type", "type": "select", "required": true },
+    { "name": "source.provider", "type": "select", "required": true },
+    { "name": "source.reference", "type": "file-or-text", "required": true },
+    { "name": "source.revision", "type": "text", "required": false },
+    { "name": "source.credentialReference", "type": "select", "required": false },
+    { "name": "inputCommit", "type": "text", "required": false },
+    { "name": "executionProfileId", "type": "select", "required": true },
+    { "name": "executionProfileVersion", "type": "select", "required": true },
+    { "name": "requestedArtifactName", "type": "text", "required": false }
+  ],
+  "apiCalls": [
+    { "apiId": "API_007", "method": "GET", "endpoint": "/api/migrations/options", "trigger": "screen mount" },
+    { "apiId": "API_001", "method": "POST", "endpoint": "/api/migrations", "trigger": "Start Migration button" }
+  ],
+  "navigationRules": [
+    "Navigate to /migrations/{executionId} after API_001 returns HTTP 201",
+    "Cancel remains on /migrations/new without creating an execution",
+    "Exposed in Migrations menu as New Migration"
+  ]
+}

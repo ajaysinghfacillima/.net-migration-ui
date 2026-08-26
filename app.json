@@ -1,0 +1,16 @@
+{
+  "name": "MigrationTool",
+  "displayName": "Migration Tool",
+  "extra": {
+    "mode": "mock",
+    "apiVersion": "2026-01",
+    "apiBaseUrl": "mock://migrationtool",
+    "identityProviderUrl": "",
+    "identityProviderSignInUrl": "",
+    "identityProviderClientId": "",
+    "identityProviderRedirectUri": "",
+    "uploadTimeoutMs": 120000,
+    "artifactRetrievalHost": "",
+    "allowMockAdapters": true
+  }
+}

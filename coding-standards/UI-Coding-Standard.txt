@@ -1,0 +1,215 @@
+UI Coding Standards
+(Mandatory for All UI Engineers)
+1. Core engineering principles (Non-negotiable)
+Consistency over clevernessFollow existing patterns. Do not invent new ones.
+Single responsibilityOne component = one purpose.
+Predictable data flowUI → Service → API → Redux → UI
+Accessibility is mandatoryA UI that is not accessible is considered incomplete.
+Maintainability over shortcutsCode should be easy to read, test, debug, and extend.
+2. Project structure & naming conventions
+2.1 Folder structure (mandatory)
+src/
+  app/                      // App shell, providers, routing
+  shared/
+    api/                    // Central API caller
+    ui/                     // Reusable presentational components
+    hooks/
+    utils/
+    styles/
+  features/                 // Feature-based vertical slices
+    auth/
+      api/
+      services/
+      store/
+      components/
+      pages/
+      types.ts
+2.2 Naming rules
+Item
+Convention
+Components
+PascalCase (UserCard.tsx)
+Hooks
+useSomething
+Redux slices
+featureSlice.ts
+Services
+featureService.ts
+Utilities
+camelCase
+Constants
+UPPER_SNAKE_CASE
+File name must match the exported entity.
+No ambiguous names like helper.ts, common.ts.
+3. TypeScript standards
+Mandatory rules
+❌ any is not allowed.
+Use explicit types at:
+API boundaries
+Redux slices
+Component props
+Service return values
+Use unknown and narrow when required.
+Avoid non-null assertions (!).
+Preferred
+type for unions
+interface for extendable objects
+Shared types go in types.ts per feature.
+4. Component design standards
+4.1 Component types
+UI components
+Pure
+Reusable
+No API or Redux logic
+Feature components
+Use selectors
+Dispatch actions
+Compose UI components
+Pages
+Routing + orchestration only
+No heavy logic
+4.2 Props rules
+Minimal props only
+No passing raw API objects
+Event names must start with on
+5. Styling standards
+Mandatory
+One styling approach only (decided per project).
+No inline styles except dynamic values.
+Use design tokens (spacing, colors, typography).
+Responsive
+Mobile-first
+Centralized breakpoints
+6. State management (Redux ONLY)
+Mandatory libraries
+redux
+@reduxjs/toolkit
+react-redux
+redux-persist
+Forbidden
+Thunks (redux-thunk, createAsyncThunk)
+RTK Query
+Context as global store
+Any other state library
+7. Redux architecture standards (No Thunks)
+7.1 Store setup
+Must use configureStore
+Feature-based slices only
+Typed hooks:
+useAppDispatch
+useAppSelector
+7.2 Slice structure (mandatory)
+{
+  data: T | null,
+  loading: boolean,
+  error: string | null
+}
+7.3 Action naming
+Every API-based slice must have:
+fetchXRequest
+fetchXSuccess
+fetchXFailure
+8. Redux Persist standards
+Persist only:
+Auth/session info
+User preferences
+Do NOT persist:
+API response lists
+Temporary UI state
+Large objects
+Sensitive data (unless approved)
+Use whitelist/blacklist explicitly.
+9. API architecture (Single centralized caller)
+9.1 Mandatory rule
+No component, slice, or service may use fetch or axios directly.
+All API calls must go through one shared API function/instance.
+9.2 API caller signature (mandatory)
+apiCaller(
+  url: string,
+  method: 'GET' | 'POST',
+  headers: {} | null,
+  body: FormData | object | null
+)
+9.3 API caller responsibilities
+Base URL handling
+Auth token injection
+JSON vs FormData handling
+Response normalization
+Error normalization
+All logic lives in one place.
+10. Async flow (Service-based, no thunks)
+Standard async flow
+UI Event
+ ↓
+Service function
+ ↓
+dispatch(Request)
+ ↓
+apiCaller()
+ ↓
+dispatch(Success | Failure)
+ ↓
+Redux updates UI
+Service rules
+Services handle async logic
+Services dispatch Redux actions
+Services contain no UI logic
+11. Accessibility (A11y) standards
+Mandatory for every component
+Semantic HTML
+Keyboard navigation
+Visible focus states
+Labels for all form inputs
+Proper ARIA roles
+Modal/Drawer rules
+Focus trap
+ESC to close
+Return focus on close
+role="dialog" + labels
+12. Performance standards
+Required
+Virtualize large lists
+Split large components
+Lazy-load routes/pages
+Avoid unnecessary re-renders
+13. Forms standards
+Use a single form pattern/library
+Client + server validation
+Field-level + summary errors
+No silent failures
+14. Testing standards
+Required coverage
+Utilities
+Redux reducers
+Critical components
+Key user flows (E2E)
+Rules
+Test behavior, not implementation
+Use role/label-based selectors
+Every bug fix should include a test
+15. Linting, formatting & hygiene
+Mandatory
+ESLint
+Prettier
+Stylelint (if CSS)
+Pre-commit hooks
+Forbidden
+console.log in production
+Commented-out code
+Dead code
+16. Pull Request checklist (Mandatory)
+✅ Follows folder structure
+✅ Redux pattern respected
+✅ Central API caller used
+✅ No thunks
+✅ Accessible
+✅ Tested
+✅ Screenshots attached (UI changes)
+17. Golden templates (Mandatory usage)
+Team must maintain:
+Modal template (A11y-compliant)
+Form template
+List + pagination template
+Service + slice template
+Final rule (Zero tolerance)
+If code violates these standards, it must not be merged.

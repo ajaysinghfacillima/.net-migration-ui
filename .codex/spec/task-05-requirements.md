@@ -1,0 +1,8 @@
+- Implement SCR_004 at /migrations/{executionId}/evidence and require executionId to be a non-empty canonical GUID before calling API_005.
+- Call API_005 with the route executionId and a client-generated correlation identifier, preserving the existing API request and response contract.
+- Render only evidence fields supplied by API_005, preserve API ordering for evidence entries and integrity hashes, and treat all evidence data as read-only.
+- Render every supplied integrity hash as complete plain text with a keyboard-accessible copy action that announces copy completion.
+- Do not persist evidence content in browser storage and do not expose secret values, credentials, tokens, private keys, raw provider authentication material, or protected diagnostics.
+- Clear prior evidence state when executionId changes and disable hash-copy actions until the manifest has loaded.
+- Show access-denied state without evidence details for 401 or 403, unavailable state for 404, safe retryable errors with supplied correlation or trace identifiers, and an empty state that retains supplied integrity hashes when entries are empty.
+- Provide Back to Execution navigation to /migrations/{executionId}, responsive labelled evidence rows or cards, semantic headings, accessible loading and error announcements, and visible keyboard focus behavior.

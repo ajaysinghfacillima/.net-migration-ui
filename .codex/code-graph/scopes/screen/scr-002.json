@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1.0",
+  "screenId": "SCR_002",
+  "screenName": "Migration Execution Status",
+  "routeUrl": "/migrations/{executionId}",
+  "routeName": "ExecutionStatus",
+  "purpose": "Display the authorised migration execution state, phase outcomes, findings, terminal result, artifact and evidence availability, and permitted execution actions for a selected migration execution.",
+  "userRoleAccess": ["Authorised Requestor", "Authorised Operations Role", "Authorised Audit Role"],
+  "relatedUseCaseIds": ["UC_002", "UC_003"],
+  "relatedApiIds": ["API_002", "API_003"],
+  "primaryComponent": {
+    "filePath": "src/screens/SCR002Screen.tsx",
+    "symbolName": "SCR002Screen",
+    "lineHint": 156
+  },
+  "implementationReferences": [
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "SCR002Screen",
+      "lineHint": 156,
+      "referenceType": "screen_component",
+      "screenId": "SCR_002",
+      "requirement": "Primary screen displaying execution state, phase timeline, findings, artifact/evidence references, and cancellation controls"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "fetchExecutionStatus",
+      "lineHint": 185,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_002",
+      "requirement": "Load execution status on mount, executionId change, and manual refresh via API_002"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "cancelExecution",
+      "lineHint": 235,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_002",
+      "requirement": "Submit cancellation request with reason via API_003 after user confirmation"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "clearExecutionStatus",
+      "lineHint": 187,
+      "referenceType": "action_dispatch",
+      "screenId": "SCR_002",
+      "requirement": "Clear execution status state on executionId change"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "clearCancellationState",
+      "lineHint": 188,
+      "referenceType": "action_dispatch",
+      "screenId": "SCR_002",
+      "requirement": "Clear cancellation state on executionId change"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "getStatusVariant",
+      "lineHint": 71,
+      "referenceType": "helper_function",
+      "screenId": "SCR_002",
+      "requirement": "Map ExecutionState to StatusBadge variant for visual state display"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "getPhaseStatusVariant",
+      "lineHint": 101,
+      "referenceType": "helper_function",
+      "screenId": "SCR_002",
+      "requirement": "Map PhaseStatus to visual variant for phase progress timeline"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "getSeverityVariant",
+      "lineHint": 128,
+      "referenceType": "helper_function",
+      "screenId": "SCR_002",
+      "requirement": "Map FindingSeverity to visual variant for findings panel"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "formatTimestamp",
+      "lineHint": 145,
+      "referenceType": "helper_function",
+      "screenId": "SCR_002",
+      "requirement": "Format execution timestamps for display"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "CANCELLATION_REASON_MAX_LENGTH",
+      "lineHint": 53,
+      "referenceType": "constant",
+      "screenId": "SCR_002",
+      "requirement": "2000-character maximum for cancellation reason input field"
+    },
+    {
+      "filePath": "src/features/migration/services/executionStatusService.ts",
+      "symbolName": "fetchExecutionStatus",
+      "lineHint": 23,
+      "referenceType": "service_function",
+      "screenId": "SCR_002",
+      "requirement": "Service: dispatch request, call getExecutionStatusApi, dispatch success/failure"
+    },
+    {
+      "filePath": "src/features/migration/services/cancellationService.ts",
+      "symbolName": "cancelExecution",
+      "lineHint": 22,
+      "referenceType": "service_function",
+      "screenId": "SCR_002",
+      "requirement": "Service: dispatch request, call cancelExecutionApi, dispatch success/failure"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "getExecutionStatusApi",
+      "lineHint": 46,
+      "referenceType": "api_call",
+      "screenId": "SCR_002",
+      "requirement": "GET /api/migrations/{executionId} with X-Correlation-ID header"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "cancelExecutionApi",
+      "lineHint": 77,
+      "referenceType": "api_call",
+      "screenId": "SCR_002",
+      "requirement": "POST /api/migrations/{executionId}/cancel with reason payload and X-Correlation-ID header"
+    },
+    {
+      "filePath": "src/features/migration/store/executionStatusSlice.ts",
+      "symbolName": "fetchExecutionStatusRequest",
+      "lineHint": 30,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Set loading state for status fetch"
+    },
+    {
+      "filePath": "src/features/migration/store/executionStatusSlice.ts",
+      "symbolName": "fetchExecutionStatusSuccess",
+      "lineHint": 34,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store execution response with state, phases, findings, references, cancellation info"
+    },
+    {
+      "filePath": "src/features/migration/store/executionStatusSlice.ts",
+      "symbolName": "fetchExecutionStatusFailure",
+      "lineHint": 39,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store error with message, code, traceId"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "cancelExecutionRequest",
+      "lineHint": 30,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Set loading and disable cancel action while pending"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "cancelExecutionSuccess",
+      "lineHint": 34,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store cancellation response with requestStatus, timestamp, traceId"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "cancelExecutionFailure",
+      "lineHint": 39,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store cancellation error for user-safe display"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "MigrationExecution",
+      "lineHint": 324,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "API_002 response type: executionId, state, phases, findings, artifact/evidence references, cancellation"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "CancelMigrationRequest",
+      "lineHint": 411,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "API_003 request type: executionId and required reason"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "ExecutionState",
+      "lineHint": 28,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Union type for all execution states displayed in status badge"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "PhaseResult",
+      "lineHint": 272,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Phase outcome type for timeline display"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "Finding",
+      "lineHint": 284,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Finding type with severity, category, status for findings panel"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "CancellationInfo",
+      "lineHint": 311,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Cancellation info type included in execution status response"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "ArtifactReference",
+      "lineHint": 295,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Artifact reference type for View Artifacts action visibility"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "EvidenceReference",
+      "lineHint": 304,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Evidence reference type for View Evidence action visibility"
+    },
+    {
+      "filePath": "src/features/migration/components/ExecutionTimeline.tsx",
+      "symbolName": "ExecutionTimeline",
+      "lineHint": 50,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Phase progress timeline component"
+    },
+    {
+      "filePath": "src/features/migration/components/PhaseOutcomeItem.tsx",
+      "symbolName": "PhaseOutcomeItem",
+      "lineHint": 40,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Individual phase outcome display in timeline"
+    },
+    {
+      "filePath": "src/features/migration/components/FindingItem.tsx",
+      "symbolName": "FindingItem",
+      "lineHint": 39,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Individual finding display in findings panel"
+    },
+    {
+      "filePath": "src/features/migration/components/CancelMigrationDialog.tsx",
+      "symbolName": "CancelMigrationDialog",
+      "lineHint": 31,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Cancellation confirmation dialog with reason input and validation"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "isValidCancellationReason",
+      "lineHint": 52,
+      "referenceType": "validation_function",
+      "screenId": "SCR_002",
+      "requirement": "Validate cancellation reason: required, non-whitespace, max 2000 chars"
+    },
+    {
+      "filePath": "src/navigation/AppNavigator.tsx",
+      "symbolName": "ExecutionStatus",
+      "lineHint": 33,
+      "referenceType": "route_registration",
+      "screenId": "SCR_002",
+      "requirement": "Register SCR_002 at ExecutionStatus route with executionId param"
+    }
+  ],
+  "uiComponents": [
+    "Execution summary header with ID, state, terminal result, last updated timestamp",
+    "Phase progress timeline",
+    "Terminal-state panel",
+    "Execution metadata panel (fingerprint, profile, correlation, timestamps)",
+    "Phase outcomes table",
+    "Findings panel grouped by severity",
+    "Artifact reference section with View Artifacts action",
+    "Evidence reference section with View Evidence action",
+    "Cancellation panel with reason input and Cancel Execution action",
+    "Refresh status action",
+    "User-safe error alert with correlation identifier",
+    "Loading skeleton"
+  ],
+  "inputFields": [
+    { "name": "executionId", "type": "route_parameter", "required": true },
+    { "name": "cancellationReason", "type": "textarea", "required": true }
+  ],
+  "apiCalls": [
+    { "apiId": "API_002", "method": "GET", "endpoint": "/api/migrations/{executionId}", "trigger": "screen mount, executionId change, manual refresh" },
+    { "apiId": "API_003", "method": "POST", "endpoint": "/api/migrations/{executionId}/cancel", "trigger": "Cancel Execution action with confirmation" }
+  ],
+  "navigationRules": [
+    "Auto-navigated to from SCR_001 after successful submission",
+    "View Artifacts navigates to /migrations/{executionId}/artifacts",
+    "View Evidence navigates to /migrations/{executionId}/evidence",
+    "Supports deep-link to /migrations/{executionId}",
+    "Cancel Execution hidden/disabled for terminal states"
+  ]
+}

@@ -1,0 +1,2219 @@
+{
+  "applicationType": "full_stack",
+  "frontendComponentId": "265a629d-5db6-482e-b17a-e2f68a13fb06",
+  "ownedScreenIds": [
+    "SCR_001",
+    "SCR_002",
+    "SCR_003",
+    "SCR_004"
+  ],
+  "frontendBackendMappings": [
+    {
+      "mappingId": "MAP_001",
+      "screenId": "SCR_001",
+      "actionName": "Submit migration request",
+      "backendApiIds": [
+        "API_001"
+      ],
+      "useCaseIds": [
+        "UC_001"
+      ],
+      "notes": null
+    },
+    {
+      "mappingId": "MAP_002",
+      "screenId": "SCR_002",
+      "actionName": "Load execution status",
+      "backendApiIds": [
+        "API_002"
+      ],
+      "useCaseIds": [
+        "UC_002"
+      ],
+      "notes": null
+    },
+    {
+      "mappingId": "MAP_003",
+      "screenId": "SCR_002",
+      "actionName": "Request execution cancellation",
+      "backendApiIds": [
+        "API_003"
+      ],
+      "useCaseIds": [
+        "UC_003"
+      ],
+      "notes": null
+    },
+    {
+      "mappingId": "MAP_004",
+      "screenId": "SCR_003",
+      "actionName": "Load artifact manifest",
+      "backendApiIds": [
+        "API_004"
+      ],
+      "useCaseIds": [
+        "UC_004"
+      ],
+      "notes": null
+    },
+    {
+      "mappingId": "MAP_005",
+      "screenId": "SCR_004",
+      "actionName": "Load evidence manifest",
+      "backendApiIds": [
+        "API_005"
+      ],
+      "useCaseIds": [
+        "UC_005"
+      ],
+      "notes": null
+    }
+  ],
+  "backendApis": [
+    {
+      "apiId": "API_001",
+      "apiName": "Create Migration Execution",
+      "httpMethod": "POST",
+      "endpointUrl": "/api/migrations",
+      "authenticationRequirement": null,
+      "authorizationRoles": null,
+      "requestDto": null,
+      "responseDto": null,
+      "successResponse": null,
+      "failureResponses": null
+    },
+    {
+      "apiId": "API_002",
+      "apiName": "Get Migration Execution",
+      "httpMethod": "GET",
+      "endpointUrl": "/api/migrations/{executionId}",
+      "authenticationRequirement": null,
+      "authorizationRoles": null,
+      "requestDto": null,
+      "responseDto": null,
+      "successResponse": null,
+      "failureResponses": null
+    },
+    {
+      "apiId": "API_003",
+      "apiName": "Cancel Migration Execution",
+      "httpMethod": "POST",
+      "endpointUrl": "/api/migrations/{executionId}/cancel",
+      "authenticationRequirement": null,
+      "authorizationRoles": null,
+      "requestDto": null,
+      "responseDto": null,
+      "successResponse": null,
+      "failureResponses": null
+    },
+    {
+      "apiId": "API_004",
+      "apiName": "Get Migration Artifacts",
+      "httpMethod": "GET",
+      "endpointUrl": "/api/migrations/{executionId}/artifacts",
+      "authenticationRequirement": null,
+      "authorizationRoles": null,
+      "requestDto": null,
+      "responseDto": null,
+      "successResponse": null,
+      "failureResponses": null
+    },
+    {
+      "apiId": "API_005",
+      "apiName": "Get Migration Evidence",
+      "httpMethod": "GET",
+      "endpointUrl": "/api/migrations/{executionId}/evidence",
+      "authenticationRequirement": null,
+      "authorizationRoles": null,
+      "requestDto": null,
+      "responseDto": null,
+      "successResponse": null,
+      "failureResponses": null
+    }
+  ],
+  "backendApiDetails": [
+    {
+      "apiId": "API_001",
+      "detail": {
+        "apiId": "API_001",
+        "apiName": "Create Migration Execution",
+        "purpose": "Creates an authorised, idempotent migration execution from a supported source selection and an approved immutable execution profile. The request is accepted for asynchronous migration orchestration; it does not grant business, UAT, security, operational, release, or production approval.",
+        "module": "Migration Request API/UI",
+        "httpMethod": "POST",
+        "endpointUrl": "/api/migrations",
+        "authenticationRequirement": "Bearer token authentication is required. The authenticated principal must be recorded against the request, idempotency binding, audit record, and correlation trace.",
+        "authorizationRoles": [
+          "Authorised Requestor"
+        ],
+        "requestHeaders": [
+          {
+            "name": "Authorization",
+            "required": true,
+            "type": "string",
+            "description": "Bearer access token for the authenticated requester."
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "description": "Client-generated idempotency key, bound atomically at acceptance to the request principal, canonical source-acquisition request identity, supplied input commit where applicable, and execution profile version. When asynchronous acquisition completes, the binding is reconciled to the immutable repository fingerprint; any mismatch is handled as a controlled failure and does not create a second execution."
+          },
+          {
+            "name": "X-Correlation-ID",
+            "required": false,
+            "type": "string",
+            "description": "Client correlation identifier. A server-generated correlation identifier is used when this header is absent or invalid."
+          },
+          {
+            "name": "Content-Type",
+            "required": true,
+            "type": "string",
+            "description": "Must be application/json."
+          }
+        ],
+        "routeParameters": [],
+        "queryParameters": [],
+        "requestBody": {
+          "description": "A migration submission containing one supported source selection, an approved execution profile identifier and version, and an optional requested artifact name. For localUpload, source.reference must be the immutable approved sourceReference returned by API_006. Source acquisition is provider-independent after request acceptance.",
+          "required": true
+        },
+        "requestDto": {
+          "type": "object",
+          "required": [
+            "source",
+            "executionProfileId",
+            "executionProfileVersion"
+          ],
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": [
+                "type",
+                "reference"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "allowedValues": [
+                    "localUpload",
+                    "github",
+                    "gitBundle",
+                    "registeredProvider"
+                  ],
+                  "description": "Source channel enabled by the active execution profile."
+                },
+                "reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048,
+                  "description": "Approved immutable source reference. For localUpload this is the sourceReference returned by API_006; for remote providers it is the approved repository, Git bundle, or registered provider-specific reference."
+                },
+                "provider": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "description": "Logical source provider identifier, such as local or github. Required where the source type requires provider resolution."
+                },
+                "revision": {
+                  "type": "string",
+                  "maxLength": 512,
+                  "description": "Optional branch, tag, commit, version, or other provider revision. The acquisition adapter resolves an immutable revision where supported."
+                },
+                "credentialReference": {
+                  "type": "string",
+                  "maxLength": 512,
+                  "description": "Approved delegated-connection or secret reference for source-provider access. Raw credentials, tokens, private keys, and passwords are prohibited."
+                }
+              },
+              "additionalProperties": false,
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "password"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "token"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "privateKey"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "rawCredential"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "credential"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "secret"
+                    ]
+                  }
+                ]
+              }
+            },
+            "inputCommit": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "Optional repository commit or immutable revision supplied by the caller when available. It must match the resolved immutable revision where both are present."
+            },
+            "executionProfileId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Identifier of an approved execution profile that authorises source types, project support classifications, recipes, commands, policies, limits, and validation requirements."
+            },
+            "executionProfileVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Immutable approved version of the selected execution profile."
+            },
+            "requestedArtifactName": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Optional requested output artifact name. Permitted naming constraints are configuration and execution-profile policy dependencies to be confirmed."
+            }
+          },
+          "additionalProperties": false
+        },
+        "responseDto": {
+          "type": "object",
+          "required": [
+            "executionId",
+            "state",
+            "repositoryFingerprint",
+            "idempotencyKey",
+            "traceId"
+          ],
+          "properties": {
+            "executionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique immutable migration execution identifier."
+            },
+            "state": {
+              "type": "string",
+              "allowedValues": [
+                "Submitted"
+              ],
+              "description": "Initial accepted execution state. Migration orchestration occurs asynchronously after acceptance."
+            },
+            "repositoryFingerprint": {
+              "type": "string",
+              "description": "Cryptographic fingerprint of the immutable ingested source input, recorded as part of the MigrationExecution identity."
+            },
+            "idempotencyKey": {
+              "type": "string",
+              "description": "Accepted idempotency key associated with the execution."
+            },
+            "traceId": {
+              "type": "string",
+              "description": "Correlation identifier for support, operational tracing, and audit investigation."
+            }
+          },
+          "additionalProperties": false
+        },
+        "successResponse": {
+          "statusCode": 201,
+          "description": "Migration execution accepted, persisted, and scheduled for asynchronous migration orchestration.",
+          "headers": {
+            "Location": "/api/migrations/{executionId}"
+          },
+          "body": {
+            "executionId": "7cf471e7-a831-43eb-85da-47d9ff2ce4ea",
+            "state": "Submitted",
+            "repositoryFingerprint": "sha256:8ba3cd8a7b5d4a5e9f5a55b67d91345a33b71afc907f978fa8e271be1c5a0d11",
+            "idempotencyKey": "e8d743cb-1f93-4b50-98ca-9a8b953efce2",
+            "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc"
+          }
+        },
+        "failureResponses": [
+          {
+            "statusCode": 400,
+            "code": "INVALID_MIGRATION_REQUEST",
+            "message": "The migration request is invalid, incomplete, or contains an unsupported source selection.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "INVALID_MIGRATION_REQUEST",
+              "message": "The migration request is invalid, incomplete, or contains an unsupported source selection.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 400,
+            "code": "INVALID_IDEMPOTENCY_KEY",
+            "message": "The Idempotency-Key header is missing or invalid.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "INVALID_IDEMPOTENCY_KEY",
+              "message": "The Idempotency-Key header is missing or invalid.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 400,
+            "code": "INVALID_EXECUTION_PROFILE",
+            "message": "The execution profile identifier or version is invalid.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "INVALID_EXECUTION_PROFILE",
+              "message": "The execution profile identifier or version is invalid.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 400,
+            "code": "RAW_CREDENTIALS_PROHIBITED",
+            "message": "Raw source-provider credentials are not accepted. Use an approved credential or delegated-connection reference.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "RAW_CREDENTIALS_PROHIBITED",
+              "message": "Raw source-provider credentials are not accepted. Use an approved credential or delegated-connection reference.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 401,
+            "code": "UNAUTHENTICATED",
+            "message": "Authentication is required to create a migration execution.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "UNAUTHENTICATED",
+              "message": "Authentication is required to create a migration execution.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 403,
+            "code": "MIGRATION_SUBMISSION_FORBIDDEN",
+            "message": "The authenticated principal is not authorised to create migration executions.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "MIGRATION_SUBMISSION_FORBIDDEN",
+              "message": "The authenticated principal is not authorised to create migration executions.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 403,
+            "code": "SOURCE_PROVIDER_NOT_AUTHORISED",
+            "message": "The requester is not authorised to use the selected source provider or source reference.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "SOURCE_PROVIDER_NOT_AUTHORISED",
+              "message": "The requester is not authorised to use the selected source provider or source reference.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 409,
+            "code": "DUPLICATE_MIGRATION_SUBMISSION",
+            "message": "An equivalent migration execution already exists for the idempotency key and request identity.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "DUPLICATE_MIGRATION_SUBMISSION",
+              "message": "An equivalent migration execution already exists for the idempotency key and request identity.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 409,
+            "code": "IDEMPOTENCY_KEY_REUSE_CONFLICT",
+            "message": "The idempotency key has already been used with a different request payload or requester identity.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "IDEMPOTENCY_KEY_REUSE_CONFLICT",
+              "message": "The idempotency key has already been used with a different request payload or requester identity.",
+              "details": {}
+            }
+          },
+          {
+            "statusCode": 500,
+            "code": "MIGRATION_SUBMISSION_FAILED",
+            "message": "The migration execution could not be created. Retry with the trace identifier if the problem persists.",
+            "responseDto": {
+              "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc",
+              "code": "MIGRATION_SUBMISSION_FAILED",
+              "message": "The migration execution could not be created. Retry with the trace identifier if the problem persists.",
+              "details": {}
+            }
+          }
+        ],
+        "httpStatusCodes": [
+          201,
+          400,
+          401,
+          403,
+          409,
+          500
+        ],
+        "validationRules": [
+          "Authorization header must contain a valid bearer token.",
+          "Content-Type must be application/json.",
+          "Idempotency-Key is mandatory, non-empty, and within the configured maximum length.",
+          "source.type must be enabled by the selected approved execution profile.",
+          "source.reference is mandatory and must conform to the selected source provider\u0027s reference format.",
+          "source.provider must identify an enabled registered provider when provider resolution is required.",
+          "source.revision and inputCommit, when both are supplied, must not conflict.",
+          "source accepts only the declared fields type, reference, provider, revision, and credentialReference; password, token, privateKey, rawCredential, credential, and secret fields are rejected.",
+          "source.credentialReference may contain only an approved secret or delegated-connection reference; raw credentials, tokens, passwords, keys, and private-key material are rejected.",
+          "executionProfileId and executionProfileVersion must identify an approved immutable profile available to the requester.",
+          "requestedArtifactName, when supplied, must comply with approved configuration and execution-profile naming policy; specific restrictions are to be confirmed.",
+          "The request must contain no unknown top-level fields.",
+          "The authenticated requester must be authorised for the requested source provider and execution profile.",
+          "When source.type is localUpload, source.reference must be an immutable approved upload reference created by API_006; arbitrary client filesystem paths are prohibited."
+        ],
+        "businessRules": [
+          "Exactly one source selection is submitted per migration execution.",
+          "The API accepts requests asynchronously and returns Submitted; it does not wait for migration, build, test, validation, artifact publication, or technical completion.",
+          "The repositoryFingerprint returned at acceptance identifies the immutable ingested source input and is part of the execution identity.",
+          "The execution profile defines allowed source types, approved providers, supported project types, recipes, policy boundaries, command allowlists, resource limits, retries, timeouts, and validation requirements.",
+          "A duplicate submission using the same idempotency key and materially identical request returns 409 DUPLICATE_MIGRATION_SUBMISSION with the standard error body; reuse of the key for a different request is rejected with 409 IDEMPOTENCY_KEY_REUSE_CONFLICT.",
+          "The original source remains immutable. All migration changes occur only in a separately created isolated writable workspace.",
+          "Local-system source is supplied through an approved upload artifact reference; the service must not access arbitrary paths on the requester\u0027s local filesystem.",
+          "Source-provider credentials are resolved only through approved delegated connections or secret references and must never be persisted in request payloads, logs, prompts, artifacts, or evidence exports.",
+          "The accepted request creates an execution identity and schedules controlled source acquisition. Provider-specific acquisition details must not alter downstream ingestion, migration, build, test, validation, artifact, or evidence controls.",
+          "Submission acceptance is not a technical migration completion decision and is not business acceptance, UAT approval, security approval, operational acceptance, production release approval, production activation, or rollback authority.",
+          "The service records audit and trace evidence for the requester, source selection metadata, selected profile, idempotency decision, accepted execution identity, and correlation identifier."
+        ],
+        "databaseTablesUsed": [],
+        "storedProceduresOrSqlQueriesRequired": [
+          "No SQL persistence operation is defined against the supplied mig.MigrationExecution or mig.ExecutionCancellationRequest tables because neither table models submission state, source identity, profile identity, requester audit data, or idempotency.",
+          "The Execution Identity and Idempotency Service must atomically perform canonical request fingerprint comparison and lookup-or-create using durable state/idempotency persistence outside the supplied generated data model, bound to authenticated principal, Idempotency-Key, acceptance-time canonical source-acquisition request identity, input commit where applicable, executionProfileId, and executionProfileVersion.",
+          "The Execution Identity and Idempotency Service must reconcile the acceptance-time idempotency binding with the immutable repository fingerprint after ingestion and prevent creation of a second execution.",
+          "The durable state/idempotency persistence must record the initial Submitted state, state version, creation timestamp, correlation identifier, execution-profile identity and version, requester/audit data, repository fingerprint, and idempotency decision before the request is accepted."
+        ],
+        "externalApiDependencies": [
+          "Approved identity provider or token validation service.",
+          "Source Acquisition Adapter for local upload, GitHub, Git bundle, or another enabled registered source provider.",
+          "Approved secret-management or delegated-connection service for resolving source-provider credential references.",
+          "Internal migration scheduling or orchestration queue/service.",
+          "Execution Identity and Idempotency Service durable state/idempotency persistence."
+        ],
+        "transactionRequirement": "Required. The Execution Identity and Idempotency Service must atomically make the idempotency decision and durably persist the initial execution submission in its state/idempotency persistence. The execution must be scheduled only through a reliable post-commit mechanism so a request is not accepted without durable execution state. Remote source acquisition must occur asynchronously outside that transaction. The supplied generated SQL tables are not used for this submission because they do not contain the required execution or idempotency fields.",
+        "loggingRequirement": "Log structured, redacted events for request receipt, authentication outcome, authorisation decision, request validation outcome, source type/provider metadata, profile selection, idempotency decision, execution identifier, state transition to Submitted, scheduling outcome, and trace ID. Never log raw credentials, tokens, secret values, private keys, unredacted source content, or prohibited sensitive data.",
+        "auditRequirement": "Create immutable audit evidence for the authenticated requester, request timestamp, source channel and non-secret source metadata, selected execution profile and version, idempotency key hash or protected reference, execution identifier, authorisation decision, correlation identifier, and acceptance or rejection outcome. Audit records must be restricted to authorised users and protected against unauthorised modification.",
+        "exceptionHandling": "Map validation errors to 400, authentication failures to 401, authorisation failures to 403, idempotency conflicts to 409, and unexpected controlled system failures to 500. All failures return the standard error contract containing traceId, code, message, and safe details. Technical diagnostics are logged securely and are not exposed in API responses.",
+        "securityConsiderations": [
+          "Enforce least-privilege bearer-token authentication and Authorised Requestor role-based or claims-based authorisation.",
+          "Bind idempotency keys to the authenticated principal, acceptance-time source-acquisition request identity, input commit where applicable, and execution profile version; reconcile the binding with the immutable repository fingerprint after ingestion.",
+          "Treat source references and all repository-derived content as untrusted input.",
+          "Do not permit arbitrary local filesystem paths; local source must be represented by an approved uploaded artifact reference.",
+          "Permit only execution-profile-enabled source providers and approved provider network destinations.",
+          "Require delegated authorisation or secret references for provider access; reject raw credentials and prevent their disclosure in logs, prompts, artifacts, and evidence.",
+          "Validate source references, revisions, artifact names, and provider metadata against injection, path traversal, SSRF, and command-injection risks according to approved policy.",
+          "Generate or propagate a correlation identifier for all downstream processing.",
+          "Ensure accepted source material is later subject to integrity validation, secret scanning, malware scanning, classification, redaction, and source-submission approval gates before any Codex invocation.",
+          "Do not grant the API or its execution identity implicit access to production applications, production data, production credentials, production deployment controls, or production traffic-routing controls."
+        ],
+        "sampleRequest": {
+          "headers": {
+            "Authorization": "Bearer \u003Caccess-token\u003E",
+            "Idempotency-Key": "e8d743cb-1f93-4b50-98ca-9a8b953efce2",
+            "Content-Type": "application/json",
+            "X-Correlation-ID": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc"
+          },
+          "body": {
+            "source": {
+              "type": "github",
+              "provider": "github",
+              "reference": "github.com/example-organisation/legacy-orders-service",
+              "revision": "refs/heads/main",
+              "credentialReference": "secretref://source-connections/github/legacy-orders-read"
+            },
+            "inputCommit": "4f84ca949d049fd11b6b7ed2b7dc4efff1cde982",
+            "executionProfileId": "dotnet-framework-to-dotnet10-webapi",
+            "executionProfileVersion": "1.0.0",
+            "requestedArtifactName": "legacy-orders-service-dotnet10"
+          }
+        },
+        "sampleResponse": {
+          "executionId": "7cf471e7-a831-43eb-85da-47d9ff2ce4ea",
+          "state": "Submitted",
+          "repositoryFingerprint": "sha256:8ba3cd8a7b5d4a5e9f5a55b67d91345a33b71afc907f978fa8e271be1c5a0d11",
+          "idempotencyKey": "e8d743cb-1f93-4b50-98ca-9a8b953efce2",
+          "traceId": "f1f5a1c2d6e74d1bb0aa821e82dfb5cc"
+        }
+      }
+    },
+    {
+      "apiId": "API_002",
+      "detail": {
+        "apiId": "API_002",
+        "apiName": "Get Migration Execution",
+        "purpose": "Returns the authorised persisted migration execution state, phase outcomes, findings, artifact references, and evidence reference for a single execution from approved execution-state, artifact, and evidence persistence abstractions.",
+        "module": "Migration Request API/UI",
+        "httpMethod": "GET",
+        "endpointUrl": "/api/migrations/{executionId}",
+        "authenticationRequirement": "Authentication and caller identity validation are mandatory and must use the approved central identity provider with approved authentication policy enforcement. The caller identity and correlation identifier must be validated and propagated to audit, trace, and error records.",
+        "authorizationRoles": [
+          "Authorised Requestor: approved policy grants retrieval only for executions within the requestor\u0027s authorised ownership and organisational access boundary.",
+          "Execution Owner: approved policy grants retrieval only for executions owned by the authenticated execution owner within the authorised organisational access boundary.",
+          "Authorised Operations Role: approved operations policy grants operational retrieval access within the authorised organisational access boundary.",
+          "Authorised Audit Role: approved audit policy grants read-only audit retrieval access within the authorised organisational access boundary."
+        ],
+        "requestHeaders": [
+          {
+            "name": "Authorization",
+            "required": true,
+            "type": "string",
+            "description": "Authentication credential presented according to the approved central identity-provider authentication policy."
+          },
+          {
+            "name": "X-Correlation-ID",
+            "required": false,
+            "type": "string",
+            "description": "Optional caller-provided correlation identifier; a server-generated identifier is used when absent."
+          },
+          {
+            "name": "Accept",
+            "required": false,
+            "type": "string",
+            "description": "Requested response media type; application/json is supported."
+          }
+        ],
+        "routeParameters": [
+          {
+            "name": "executionId",
+            "type": "string",
+            "format": "uuid",
+            "required": true,
+            "description": "Unique migration execution identifier in GUID format."
+          }
+        ],
+        "queryParameters": [
+          {
+            "name": "includePhaseDetails",
+            "type": "boolean",
+            "required": false,
+            "description": "When true, includes detailed phase outcomes, attempts, timestamps, checkpoints, and phase findings. Defaults to true. When false, phaseResults is omitted."
+          },
+          {
+            "name": "includeFindings",
+            "type": "boolean",
+            "required": false,
+            "description": "When true, includes execution findings visible to the authorised caller. Defaults to true. When false, findings is omitted."
+          }
+        ],
+        "requestBody": {
+          "description": "No request body is accepted for this GET operation.",
+          "required": false
+        },
+        "requestDto": {},
+        "responseDto": {
+          "type": "object",
+          "required": [
+            "executionId",
+            "state",
+            "executionProfile",
+            "createdAt",
+            "updatedAt",
+            "artifacts",
+            "evidence",
+            "traceId"
+          ],
+          "properties": {
+            "executionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Immutable migration execution identifier from the approved execution-state persistence abstraction."
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "Submitted",
+                "Ingesting",
+                "BaselineCapturing",
+                "Analysing",
+                "Planning",
+                "Transforming",
+                "Building",
+                "Remediating",
+                "Testing",
+                "Validating",
+                "Completed",
+                "CompletedWithWarnings",
+                "Failed",
+                "Cancelled",
+                "TimedOut"
+              ],
+              "description": "Current persisted migration execution state from the approved execution-state persistence abstraction."
+            },
+            "repositoryFingerprint": {
+              "type": "string",
+              "description": "Cryptographic fingerprint of the immutable ingested source, returned only when permitted by the execution visibility policy."
+            },
+            "inputCommit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Resolved immutable source revision or commit, when applicable."
+            },
+            "executionProfile": {
+              "type": "object",
+              "required": [
+                "profileId",
+                "version"
+              ],
+              "properties": {
+                "profileId": {
+                  "type": "string",
+                  "description": "Approved execution profile identifier."
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Immutable execution profile version."
+                }
+              }
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC timestamp when the execution was created."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC timestamp of the latest persisted execution update."
+            },
+            "terminalReason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Controlled terminal reason for Failed, Cancelled, or TimedOut executions; null for non-terminal executions or successful completion."
+            },
+            "cancellation": {
+              "type": "object",
+              "required": [
+                "requested"
+              ],
+              "properties": {
+                "requested": {
+                  "type": "boolean",
+                  "description": "Indicates whether an authorised cancellation request has been persisted."
+                },
+                "requestedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "UTC timestamp at which cancellation was requested."
+                },
+                "requestStatus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Requested",
+                    "Processing",
+                    "Completed",
+                    "Rejected",
+                    "Failed",
+                    null
+                  ],
+                  "description": "Cancellation-processing status when a request exists."
+                }
+              }
+            },
+            "phaseResults": {
+              "type": "array",
+              "description": "Persisted outcomes for migration phases that have started or completed. Omitted when includePhaseDetails is false.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "phase",
+                  "status",
+                  "attempt"
+                ],
+                "properties": {
+                  "phase": {
+                    "type": "string",
+                    "enum": [
+                      "Submission",
+                      "SourceAcquisition",
+                      "Ingestion",
+                      "BaselineCapture",
+                      "Analysis",
+                      "Planning",
+                      "Transformation",
+                      "Build",
+                      "Remediation",
+                      "Testing",
+                      "Validation",
+                      "ArtifactGeneration",
+                      "EvidencePublication",
+                      "ControlledTermination"
+                    ],
+                    "description": "Migration execution phase."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NotStarted",
+                      "Scheduled",
+                      "InProgress",
+                      "Succeeded",
+                      "SucceededWithWarnings",
+                      "Failed",
+                      "Cancelled",
+                      "TimedOut",
+                      "Skipped"
+                    ],
+                    "description": "Persisted phase outcome."
+                  },
+                  "attempt": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Current or completed phase attempt number."
+                  },
+                  "startedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "completedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "checkpointReference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Latest safe checkpoint reference available for the phase."
+                  },
+                  "summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Authorised safe summary of the phase outcome."
+                  },
+                  "findingCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of findings recorded for the phase."
+                  }
+                }
+              }
+            },
+            "findings": {
+              "type": "array",
+              "description": "Authorised execution findings; sensitive implementation details remain restricted. Omitted when includeFindings is false. Completed responses contain no unresolved findings. CompletedWithWarnings responses contain only execution-profile-authorised non-blocking warnings with status AcceptedWarning and severity Info, Warning, or Low.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "findingId",
+                  "category",
+                  "severity",
+                  "status",
+                  "message"
+                ],
+                "properties": {
+                  "findingId": {
+                    "type": "string",
+                    "description": "Unique finding identifier."
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "Validation",
+                      "Build",
+                      "Test",
+                      "Security",
+                      "Package",
+                      "SourceAcquisition",
+                      "Policy",
+                      "Baseline",
+                      "Dependency",
+                      "Artifact",
+                      "Evidence",
+                      "Cancellation",
+                      "Timeout",
+                      "Governance"
+                    ],
+                    "description": "Finding category."
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "Info",
+                      "Warning",
+                      "Low",
+                      "Medium",
+                      "High",
+                      "Critical"
+                    ],
+                    "description": "Finding severity."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "Open",
+                      "Resolved",
+                      "AcceptedWarning",
+                      "Blocked",
+                      "GovernanceReviewRequired"
+                    ],
+                    "description": "Finding disposition."
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Safe, actionable finding summary without secrets or sensitive technical content."
+                  },
+                  "phase": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Associated migration phase, if applicable."
+                  },
+                  "evidenceReference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Restricted evidence reference for authorised users."
+                  }
+                }
+              }
+            },
+            "artifacts": {
+              "type": "array",
+              "description": "Authorised immutable artifact manifest entries and restricted retrieval references from the approved artifact persistence abstraction.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "artifactId",
+                  "artifactType",
+                  "integrityHash"
+                ],
+                "properties": {
+                  "artifactId": {
+                    "type": "string",
+                    "description": "Artifact identifier."
+                  },
+                  "artifactType": {
+                    "type": "string",
+                    "enum": [
+                      "MigratedSource",
+                      "Patch",
+                      "Diff",
+                      "BuildOutput",
+                      "Package",
+                      "MigrationScript",
+                      "RollbackScript",
+                      "ReconciliationCheck",
+                      "Report",
+                      "Manifest"
+                    ],
+                    "description": "Artifact classification."
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Artifact display name."
+                  },
+                  "integrityHash": {
+                    "type": "string",
+                    "description": "Integrity hash for the immutable artifact."
+                  },
+                  "retrievalReference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Authorised signed or restricted retrieval reference, when available."
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "required": [
+                "evidenceReference"
+              ],
+              "properties": {
+                "evidenceReference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Restricted, retrievable reference to the immutable execution evidence package. It is persisted and returned for every execution state, including Submitted and all in-progress, terminal, failed, cancelled, and timed-out states."
+                },
+                "integrityHash": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Integrity hash of the evidence manifest or package."
+                },
+                "manifestAvailable": {
+                  "type": "boolean",
+                  "description": "Indicates whether authorised evidence-manifest retrieval is available."
+                }
+              }
+            },
+            "traceId": {
+              "type": "string",
+              "description": "Correlation identifier for support investigation and trace lookup."
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "state": {
+                    "const": "Completed"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "findings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "Resolved"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "state": {
+                    "const": "CompletedWithWarnings"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "findings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "AcceptedWarning"
+                        },
+                        "severity": {
+                          "enum": [
+                            "Info",
+                            "Warning",
+                            "Low"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "severity"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "successResponse": {
+          "statusCode": 200,
+          "description": "Migration execution was found and the caller is authorised to view it.",
+          "contentType": "application/json",
+          "body": {
+            "executionId": "2d8b2d43-0c67-4ca7-8c5f-54f479f158fd",
+            "state": "Testing",
+            "repositoryFingerprint": "sha256:8a53b84e0b21c33dfd9e6de9e9c59a33f7f9ce8e15f2af0a5ce01fc7d3d77a4c",
+            "inputCommit": "a4d6c8829c1af6d3b80d91aa4968553a0f1e527e",
+            "executionProfile": {
+              "profileId": "dotnet10-webapi-standard",
+              "version": "1.0.0"
+            },
+            "createdAt": "2026-08-07T10:15:30Z",
+            "updatedAt": "2026-08-07T10:38:12Z",
+            "terminalReason": null,
+            "cancellation": {
+              "requested": false,
+              "requestedAt": null,
+              "requestStatus": null
+            },
+            "phaseResults": [
+              {
+                "phase": "Submission",
+                "status": "Succeeded",
+                "attempt": 1,
+                "startedAt": "2026-08-07T10:15:30Z",
+                "completedAt": "2026-08-07T10:15:35Z",
+                "checkpointReference": null,
+                "summary": "Authorised request accepted and execution identity created.",
+                "findingCount": 0
+              },
+              {
+                "phase": "Ingestion",
+                "status": "Succeeded",
+                "attempt": 1,
+                "startedAt": "2026-08-07T10:15:36Z",
+                "completedAt": "2026-08-07T10:20:10Z",
+                "checkpointReference": "chkpt-001",
+                "summary": "Source package ingested, scanned, fingerprinted, and inventoried.",
+                "findingCount": 0
+              },
+              {
+                "phase": "Analysis",
+                "status": "Succeeded",
+                "attempt": 1,
+                "startedAt": "2026-08-07T10:20:11Z",
+                "completedAt": "2026-08-07T10:24:00Z",
+                "checkpointReference": "chkpt-002",
+                "summary": "Project, dependency, configuration, and test discovery completed.",
+                "findingCount": 0
+              },
+              {
+                "phase": "Planning",
+                "status": "Succeeded",
+                "attempt": 1,
+                "startedAt": "2026-08-07T10:24:01Z",
+                "completedAt": "2026-08-07T10:27:00Z",
+                "checkpointReference": "chkpt-003",
+                "summary": "Approved recipes, policy decisions, and validation plan were selected.",
+                "findingCount": 0
+              },
+              {
+                "phase": "Transformation",
+                "status": "Succeeded",
+                "attempt": 1,
+                "startedAt": "2026-08-07T10:27:01Z",
+                "completedAt": "2026-08-07T10:32:00Z",
+                "checkpointReference": "chkpt-005",
+                "summary": "Approved transformation patches were applied and validated.",
+                "findingCount": 0
+              },
+              {
+                "phase": "Build",
+                "status": "Succeeded",
+                "attempt": 1,
+                "startedAt": "2026-08-07T10:32:01Z",
+                "completedAt": "2026-08-07T10:38:11Z",
+                "checkpointReference": "chkpt-006",
+                "summary": "Approved restore, build, and required scans completed successfully.",
+                "findingCount": 0
+              },
+              {
+                "phase": "Testing",
+                "status": "InProgress",
+                "attempt": 1,
+                "startedAt": "2026-08-07T10:38:12Z",
+                "completedAt": null,
+                "checkpointReference": "chkpt-007",
+                "summary": "Required tests are running in isolated dependencies.",
+                "findingCount": 0
+              }
+            ],
+            "findings": [],
+            "artifacts": [
+              {
+                "artifactId": "art-2d8b2d43-source",
+                "artifactType": "MigratedSource",
+                "name": "migration-workspace-checkpoint-007.zip",
+                "integrityHash": "sha256:9f1707855916dbd6cda24db992bbd7901b48715ce7fc781497d89d6cb1f785f7",
+                "retrievalReference": null
+              }
+            ],
+            "evidence": {
+              "evidenceReference": "evidence://migrations/2d8b2d43-0c67-4ca7-8c5f-54f479f158fd",
+              "integrityHash": "sha256:3e1292d6395e62dccd4f432856ceea4045600ab4d223c602bbd46639f8e5e4d9",
+              "manifestAvailable": true
+            },
+            "traceId": "f55cae5d1d3a4f9bbf43b8cd9b7b5451"
+          }
+        },
+        "failureResponses": [
+          {
+            "statusCode": 400,
+            "code": "INVALID_EXECUTION_ID",
+            "message": "The executionId route parameter must be a valid execution identifier.",
+            "traceId": "string",
+            "details": {}
+          },
+          {
+            "statusCode": 401,
+            "code": "UNAUTHENTICATED",
+            "message": "Authentication is required to retrieve migration execution status.",
+            "traceId": "string",
+            "details": {}
+          },
+          {
+            "statusCode": 403,
+            "code": "EXECUTION_ACCESS_DENIED",
+            "message": "You are not authorised to view this migration execution.",
+            "traceId": "string",
+            "details": {}
+          },
+          {
+            "statusCode": 404,
+            "code": "EXECUTION_NOT_FOUND",
+            "message": "The requested migration execution was not found or is not visible to the caller.",
+            "traceId": "string",
+            "details": {}
+          },
+          {
+            "statusCode": 500,
+            "code": "EXECUTION_STATUS_RETRIEVAL_FAILED",
+            "message": "Migration execution status could not be retrieved. Use the returned traceId when contacting authorised support.",
+            "traceId": "string",
+            "details": {}
+          }
+        ],
+        "httpStatusCodes": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500
+        ],
+        "validationRules": [
+          "executionId must be present and parse as a GUID.",
+          "includePhaseDetails, when supplied, must parse as a boolean.",
+          "includeFindings, when supplied, must parse as a boolean.",
+          "Authentication credentials must satisfy the approved central identity-provider authentication policy.",
+          "X-Correlation-ID, when supplied, must meet the approved correlation identifier format and length constraints.",
+          "No request body is permitted.",
+          "evidence.evidenceReference must be a non-empty retrievable reference for every execution state, including Submitted and all in-progress states.",
+          "Completed responses must not contain unresolved findings; findings, if present, must have status Resolved.",
+          "CompletedWithWarnings responses may contain only execution-profile-authorised non-blocking findings with status AcceptedWarning and severity Info, Warning, or Low."
+        ],
+        "businessRules": [
+          "Only a caller satisfying the approved policy for an Authorised Requestor with access to the execution, Execution Owner, Authorised Operations Role, or Authorised Audit Role may retrieve execution details.",
+          "The API returns persisted state only and does not alter execution state, cancellation status, checkpoints, artifacts, or evidence.",
+          "Execution data is scoped to the caller\u0027s authorised ownership and organisational access boundary.",
+          "Artifact retrieval references are returned only when the caller is authorised for the referenced artifact and a retrieval reference is available.",
+          "Evidence references are restricted to authorised evidence access and do not expose secrets, raw credentials, prohibited source content, or sensitive technical diagnostics.",
+          "A retrievable evidence reference is persisted and returned for every execution state, including Submitted, in-progress, terminal, Failed, Cancelled, and TimedOut states.",
+          "Completed and CompletedWithWarnings are technical execution states only and do not indicate business acceptance, UAT approval, security-risk acceptance, operational acceptance, production-release approval, production activation, or rollback approval.",
+          "Completed responses contain no unresolved findings.",
+          "CompletedWithWarnings responses contain only explicitly execution-profile-authorised non-blocking warnings; unresolved Open, Blocked, or GovernanceReviewRequired findings and findings with Medium, High, or Critical severity are not permitted.",
+          "Detailed findings and repository fingerprint information must be filtered according to the caller\u0027s approved visibility policy.",
+          "When includePhaseDetails is false, phaseResults is omitted from the response.",
+          "When includeFindings is false, findings is omitted from the response."
+        ],
+        "databaseTablesUsed": [
+          "MigrationExecution",
+          "ExecutionCancellationRequest"
+        ],
+        "storedProceduresOrSqlQueriesRequired": [
+          "SELECT ExecutionId, CancellationRequestedAtUtc, CancellationRequestedByPrincipalId, and CancellationReason from mig.MigrationExecution by ExecutionId.",
+          "SELECT ExecutionId, RequestStatus, RequestedAtUtc, ProcessingStartedAtUtc, and CompletedAtUtc from mig.ExecutionCancellationRequest by ExecutionId.",
+          "Execution-state retrieval is implemented through the MigrationExecution persistence record and ExecutionCancellationRequest persistence record. Execution profile, timestamps, terminal reason, phase results, findings, artifact references, evidence references, and trace metadata are retrieved through the approved execution-state, artifact, evidence, and observability retrieval interfaces associated with the execution record; physical storage schemas for those interfaces are not defined in the supplied data model."
+        ],
+        "externalApiDependencies": [],
+        "transactionRequirement": "Read-only consistent retrieval. The MigrationExecution record and ExecutionCancellationRequest status must be read from a consistent persisted view; no write transaction is performed.",
+        "loggingRequirement": "Log request receipt, authenticated principal identifier, executionId, authorisation result, response status, duration, and correlation/trace identifier. Do not log authentication credentials, secret values, raw source content, signed retrieval URLs, or restricted evidence contents.",
+        "auditRequirement": "Persist an access-decision audit record in the approved audit and observability platform for execution-status retrieval containing caller identity, executionId, timestamp, source, authorisation outcome, correlation identifier, and response outcome. Restrict records to authorised personnel, protect them from modification, and apply approved retention, archival, deletion, legal-hold, backup, restore, and access-control policies.",
+        "exceptionHandling": "Map validation failures to controlled 400 responses, authentication failures to 401, authorisation failures to 403, and missing or inaccessible executions to 404 without leaking execution existence across access boundaries. All error responses use {traceId, code, message, details}. Log detailed technical exceptions securely and return a safe 500 response with traceId for unexpected failures.",
+        "securityConsiderations": [
+          "Enforce authentication using the approved central identity-provider authentication policy and approved policy-based authorisation before exposing execution information.",
+          "Apply ownership, tenant, organisation, and business-unit boundaries where configured for the execution.",
+          "Treat execution findings, artifact references, evidence references, repository fingerprints, and source revisions as potentially sensitive operational data.",
+          "Do not disclose secrets, credentials, private keys, raw provider metadata, unredacted prompts, source code, or detailed internal diagnostics in the response.",
+          "Use opaque, time-limited, restricted retrieval references for artifacts and evidence where downloads are authorised.",
+          "Generate or propagate a correlation identifier and protect detailed trace access using approved support, operations, security, audit, and governance policies.",
+          "Ensure the endpoint is read-only and cannot be used to change execution state, trigger a retry, publish artifacts, or cancel execution."
+        ],
+        "sampleRequest": {
+          "httpMethod": "GET",
+          "url": "/api/migrations/2d8b2d43-0c67-4ca7-8c5f-54f479f158fd?includePhaseDetails=true\u0026includeFindings=true",
+          "headers": {
+            "Authorization": "\u003Capproved-authentication-credential\u003E",
+            "X-Correlation-ID": "f55cae5d1d3a4f9bbf43b8cd9b7b5451",
+            "Accept": "application/json"
+          }
+        },
+        "sampleResponse": {
+          "executionId": "2d8b2d43-0c67-4ca7-8c5f-54f479f158fd",
+          "state": "Testing",
+          "repositoryFingerprint": "sha256:8a53b84e0b21c33dfd9e6de9e9c59a33f7f9ce8e15f2af0a5ce01fc7d3d77a4c",
+          "inputCommit": "a4d6c8829c1af6d3b80d91aa4968553a0f1e527e",
+          "executionProfile": {
+            "profileId": "dotnet10-webapi-standard",
+            "version": "1.0.0"
+          },
+          "createdAt": "2026-08-07T10:15:30Z",
+          "updatedAt": "2026-08-07T10:38:12Z",
+          "terminalReason": null,
+          "cancellation": {
+            "requested": false,
+            "requestedAt": null,
+            "requestStatus": null
+          },
+          "phaseResults": [
+            {
+              "phase": "Submission",
+              "status": "Succeeded",
+              "attempt": 1,
+              "startedAt": "2026-08-07T10:15:30Z",
+              "completedAt": "2026-08-07T10:15:35Z",
+              "checkpointReference": null,
+              "summary": "Authorised request accepted and execution identity created.",
+              "findingCount": 0
+            },
+            {
+              "phase": "Ingestion",
+              "status": "Succeeded",
+              "attempt": 1,
+              "startedAt": "2026-08-07T10:15:36Z",
+              "completedAt": "2026-08-07T10:20:10Z",
+              "checkpointReference": "chkpt-001",
+              "summary": "Source package ingested, scanned, fingerprinted, and inventoried.",
+              "findingCount": 0
+            },
+            {
+              "phase": "Analysis",
+              "status": "Succeeded",
+              "attempt": 1,
+              "startedAt": "2026-08-07T10:20:11Z",
+              "completedAt": "2026-08-07T10:24:00Z",
+              "checkpointReference": "chkpt-002",
+              "summary": "Project, dependency, configuration, and test discovery completed.",
+              "findingCount": 0
+            },
+            {
+              "phase": "Planning",
+              "status": "Succeeded",
+              "attempt": 1,
+              "startedAt": "2026-08-07T10:24:01Z",
+              "completedAt": "2026-08-07T10:27:00Z",
+              "checkpointReference": "chkpt-003",
+              "summary": "Approved recipes, policy decisions, and validation plan were selected.",
+              "findingCount": 0
+            },
+            {
+              "phase": "Transformation",
+              "status": "Succeeded",
+              "attempt": 1,
+              "startedAt": "2026-08-07T10:27:01Z",
+              "completedAt": "2026-08-07T10:32:00Z",
+              "checkpointReference": "chkpt-005",
+              "summary": "Approved transformation patches were applied and validated.",
+              "findingCount": 0
+            },
+            {
+              "phase": "Build",
+              "status": "Succeeded",
+              "attempt": 1,
+              "startedAt": "2026-08-07T10:32:01Z",
+              "completedAt": "2026-08-07T10:38:11Z",
+              "checkpointReference": "chkpt-006",
+              "summary": "Approved restore, build, and required scans completed successfully.",
+              "findingCount": 0
+            },
+            {
+              "phase": "Testing",
+              "status": "InProgress",
+              "attempt": 1,
+              "startedAt": "2026-08-07T10:38:12Z",
+              "completedAt": null,
+              "checkpointReference": "chkpt-007",
+              "summary": "Required tests are running in isolated dependencies.",
+              "findingCount": 0
+            }
+          ],
+          "findings": [],
+          "artifacts": [
+            {
+              "artifactId": "art-2d8b2d43-source",
+              "artifactType": "MigratedSource",
+              "name": "migration-workspace-checkpoint-007.zip",
+              "integrityHash": "sha256:9f1707855916dbd6cda24db992bbd7901b48715ce7fc781497d89d6cb1f785f7",
+              "retrievalReference": null
+            }
+          ],
+          "evidence": {
+            "evidenceReference": "evidence://migrations/2d8b2d43-0c67-4ca7-8c5f-54f479f158fd",
+            "integrityHash": "sha256:3e1292d6395e62dccd4f432856ceea4045600ab4d223c602bbd46639f8e5e4d9",
+            "manifestAvailable": true
+          },
+          "traceId": "f55cae5d1d3a4f9bbf43b8cd9b7b5451"
+        }
+      }
+    },
+    {
+      "apiId": "API_003",
+      "detail": {
+        "apiId": "API_003",
+        "apiName": "Cancel Migration Execution",
+        "purpose": "Requests authorised controlled cancellation of a migration execution, records the request and reason, stops further scheduling, and initiates cancellation processing by the Migration Orchestrator.",
+        "module": "Migration Request API / Cancellation Management",
+        "httpMethod": "POST",
+        "endpointUrl": "/api/migrations/{executionId}/cancel",
+        "authenticationRequirement": "Bearer token authentication is required. The authenticated principal identity must be recorded with the cancellation request.",
+        "authorizationRoles": [
+          "Requester with Cancellation Permission",
+          "Execution Owner",
+          "Authorised Operations Role"
+        ],
+        "requestHeaders": [
+          {
+            "name": "Authorization",
+            "required": true,
+            "type": "string",
+            "description": "Bearer access token for the authenticated requester."
+          },
+          {
+            "name": "X-Correlation-ID",
+            "required": false,
+            "type": "string",
+            "description": "Caller-supplied correlation identifier; a server-generated identifier is used when omitted."
+          }
+        ],
+        "routeParameters": [
+          {
+            "name": "executionId",
+            "type": "uuid",
+            "required": true,
+            "description": "Unique identifier of the migration execution for which cancellation is requested."
+          }
+        ],
+        "queryParameters": [],
+        "requestBody": {
+          "description": "Required cancellation reason supplied by the authorised requester.",
+          "required": true
+        },
+        "requestDto": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "type": "string",
+              "maxLength": 2000,
+              "description": "Required user-safe reason for requesting cancellation. Leading and trailing whitespace is trimmed; whitespace-only values are rejected.",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "reason"
+          ]
+        },
+        "responseDto": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "executionId",
+            "state",
+            "cancellationRequestedAt",
+            "traceId"
+          ],
+          "properties": {
+            "executionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Migration execution identifier."
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "Submitted",
+                "Ingesting",
+                "BaselineCapturing",
+                "Analysing",
+                "Planning",
+                "Transforming",
+                "Building",
+                "Remediating",
+                "Testing",
+                "Validating"
+              ],
+              "description": "Persisted execution state at the time cancellation was accepted; terminal cancellation processing continues asynchronously."
+            },
+            "cancellationRequestedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC timestamp at which the cancellation request was accepted."
+            },
+            "traceId": {
+              "type": "string",
+              "description": "Correlation identifier for support investigation."
+            }
+          }
+        },
+        "errorResponseDto": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "traceId",
+            "code",
+            "message",
+            "details"
+          ],
+          "properties": {
+            "traceId": {
+              "type": "string",
+              "description": "Correlation identifier for support investigation."
+            },
+            "code": {
+              "type": "string",
+              "description": "Stable machine-readable error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "User-safe error message."
+            },
+            "details": {
+              "type": "object",
+              "description": "Structured user-safe error details that do not expose sensitive technical information."
+            }
+          }
+        },
+        "successResponse": {
+          "statusCode": 202,
+          "description": "Cancellation request has been accepted and persisted. The execution transitions to Cancelled only after active work is terminated, checkpoint and evidence are preserved, and cleanup is attempted.",
+          "body": {
+            "executionId": "6b357ddc-6a03-45a7-a503-4d98e012ef28",
+            "state": "Building",
+            "cancellationRequestedAt": "2026-08-07T14:30:00Z",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1"
+          }
+        },
+        "failureResponses": [
+          {
+            "statusCode": 400,
+            "code": "INVALID_CANCELLATION_REQUEST",
+            "message": "The execution identifier or cancellation request is invalid.",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1",
+            "details": {}
+          },
+          {
+            "statusCode": 401,
+            "code": "UNAUTHENTICATED",
+            "message": "Authentication is required to request cancellation.",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1",
+            "details": {}
+          },
+          {
+            "statusCode": 403,
+            "code": "CANCELLATION_NOT_AUTHORISED",
+            "message": "The authenticated principal is not permitted to cancel this migration execution.",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1",
+            "details": {}
+          },
+          {
+            "statusCode": 404,
+            "code": "MIGRATION_EXECUTION_NOT_FOUND",
+            "message": "The requested migration execution was not found or is not accessible.",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1",
+            "details": {}
+          },
+          {
+            "statusCode": 409,
+            "code": "EXECUTION_ALREADY_TERMINAL",
+            "message": "Cancellation cannot be requested because the migration execution is already in a terminal state.",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1",
+            "details": {}
+          },
+          {
+            "statusCode": 409,
+            "code": "CANCELLATION_ALREADY_REQUESTED",
+            "message": "A cancellation request already exists for this migration execution.",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1",
+            "details": {}
+          },
+          {
+            "statusCode": 500,
+            "code": "CANCELLATION_REQUEST_FAILED",
+            "message": "The cancellation request could not be recorded. Retry using the trace identifier if the issue persists.",
+            "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1",
+            "details": {}
+          }
+        ],
+        "httpStatusCodes": [
+          202,
+          400,
+          401,
+          403,
+          404,
+          409,
+          500
+        ],
+        "validationRules": [
+          "executionId must be a valid UUID.",
+          "The target execution must exist and be visible to the authenticated principal.",
+          "reason is required, must contain meaningful non-whitespace text after trimming, and must contain no more than 2,000 characters.",
+          "The request body must not contain properties other than reason.",
+          "Cancellation acceptance must create an ExecutionCancellationRequest only for a non-terminal execution; terminal executions cannot be cancelled.",
+          "Only one cancellation request may exist for an execution.",
+          "The authenticated principal identifier must be captured for every accepted cancellation request.",
+          "A correlation identifier must be accepted from X-Correlation-ID or generated by the service."
+        ],
+        "businessRules": [
+          "Cancellation may be requested only by a requester with cancellation permission, the execution owner, or an authorised operations role.",
+          "The API accepts and records a cancellation request; it does not synchronously guarantee that all active child processes have terminated.",
+          "The API records cancellation intent and publishes the internal MigrationCancellationRequested message for Migration Orchestrator processing.",
+          "After acceptance, the control plane stops scheduling new work and propagates cancellation to active workers, including build, test, baseline, workspace, Codex CLI, and dependent child processes.",
+          "Cancellation processing preserves the latest safe checkpoint, patch lineage, workspace revision, and available evidence references.",
+          "A cancelled execution must not automatically resume.",
+          "The execution transitions to Cancelled only after cancellation processing, evidence capture, and cleanup attempt are complete.",
+          "The cancellation request must be auditable with requester identity, reason, timestamp, correlation identifier, processing outcome, checkpoint, and cleanup result."
+        ],
+        "databaseTablesUsed": [
+          "MigrationExecution",
+          "ExecutionCancellationRequest"
+        ],
+        "storedProceduresOrSqlQueriesRequired": [
+          "Within a serializable transaction, read mig.MigrationExecution by ExecutionId using update and hold locks, verify that the execution is accessible to the requesting principal, and verify that no existing ExecutionCancellationRequest exists for the execution.",
+          "Atomically insert ExecutionCancellationRequest with RequestStatus=\u0027Requested\u0027, RequestedByPrincipalId, Reason, and RequestedAtUtc; enforce the unique ExecutionId constraint to prevent duplicate cancellation requests.",
+          "Atomically update MigrationExecution.CancellationRequestedAtUtc, CancellationRequestedByPrincipalId, and CancellationReason when the cancellation request is created.",
+          "Publish the internal MigrationCancellationRequested message only after the cancellation request is durably committed; reconciliation must identify any publication failure and avoid reporting acceptance until the durable request is created."
+        ],
+        "externalApiDependencies": [],
+        "transactionRequirement": "A single database transaction is required to validate execution access, prevent duplicate cancellation requests, create the unique cancellation request, and record cancellation request metadata on MigrationExecution. Cancellation signal propagation and worker termination occur asynchronously after durable acceptance through internal orchestration messaging.",
+        "loggingRequirement": "Log the request receipt, authenticated principal identifier, execution identifier, cancellation reason presence, correlation identifier, authorisation decision, idempotency/duplicate outcome, database transaction outcome, internal orchestration signal publication outcome, and errors. Do not log bearer tokens, secrets, raw provider credentials, or sensitive source content.",
+        "auditRequirement": "Create protected audit evidence for accepted and denied cancellation requests. Accepted records must include execution ID, requester principal ID, requester role or permission basis, source interface, reason, UTC timestamp, correlation ID, request status, processing result, active-process termination result, checkpoint reference, cleanup result, and final execution state when available.",
+        "exceptionHandling": "Return the standard error contract containing traceId, code, message, and details for every failure response. Map malformed input to 400, missing authentication to 401, failed authorisation to 403, unavailable execution to 404, terminal or duplicate cancellation conditions to 409, and unexpected persistence or orchestration failures to 500. Technical diagnostics remain in restricted logs and evidence stores.",
+        "securityConsiderations": [
+          "Enforce bearer-token authentication and least-privilege role or claims authorisation before exposing execution existence or state.",
+          "Apply resource-level authorisation so requesters can cancel only executions they own or are explicitly permitted to manage.",
+          "Treat cancellation reason as untrusted input; validate length, encode before display, and prevent log injection.",
+          "Do not expose workspace paths, child-process details, source content, secrets, provider credentials, or internal diagnostics in API responses.",
+          "Propagate correlation identifiers for secure support investigation and audit correlation.",
+          "Use parameterized data access, transaction locking, and the unique ExecutionCancellationRequest ExecutionId constraint to prevent injection and cancellation race conditions.",
+          "Restrict cancellation processing messages to internal trusted orchestration channels."
+        ],
+        "sampleRequest": {
+          "headers": {
+            "Authorization": "Bearer \u003Caccess-token\u003E",
+            "X-Correlation-ID": "b8cf9d95ab7045eba4106c3dc46a82e1"
+          },
+          "path": "/api/migrations/6b357ddc-6a03-45a7-a503-4d98e012ef28/cancel",
+          "body": {
+            "reason": "Migration no longer required for the selected source revision."
+          }
+        },
+        "sampleResponse": {
+          "executionId": "6b357ddc-6a03-45a7-a503-4d98e012ef28",
+          "state": "Building",
+          "cancellationRequestedAt": "2026-08-07T14:30:00Z",
+          "traceId": "b8cf9d95ab7045eba4106c3dc46a82e1"
+        },
+        "sourceDocuments": [
+          "MID_LEVEL_DESIGN",
+          "HLD"
+        ],
+        "relatedUseCaseIds": [
+          "UC_003"
+        ]
+      }
+    },
+    {
+      "apiId": "API_004",
+      "detail": {
+        "apiId": "API_004",
+        "apiName": "Get Migration Artifacts",
+        "purpose": "Returns the authorised immutable artifact manifest and restricted retrieval references for a migration execution without exposing artifact content, secrets, or internal storage locations.",
+        "module": "Migration Request API / Artifact Store",
+        "httpMethod": "GET",
+        "endpointUrl": "/api/migrations/{executionId}/artifacts",
+        "authenticationRequirement": "Authentication and caller identity validation shall use the approved identity and access-management mechanism. The implementation shall validate and propagate a correlation identifier to audit and observability records. Authentication method, claim mapping, and identity platform selection remain subject to approved security and architecture decisions.",
+        "authorizationRoles": [
+          "Authorised Requestor",
+          "Authorised Operations Role",
+          "Authorised Audit Role"
+        ],
+        "requestHeaders": [
+          {
+            "name": "Authorization",
+            "required": true,
+            "type": "string",
+            "description": "Authentication credential in the format required by the approved identity and access-management mechanism."
+          },
+          {
+            "name": "X-Correlation-ID",
+            "required": false,
+            "type": "string",
+            "description": "Optional caller-provided correlation identifier. A server-generated identifier is used when omitted."
+          }
+        ],
+        "routeParameters": [
+          {
+            "name": "executionId",
+            "type": "uuid",
+            "required": true,
+            "description": "Unique identifier of the migration execution whose artifacts are requested."
+          }
+        ],
+        "queryParameters": [],
+        "requestBody": false,
+        "requestDto": {},
+        "responseDto": {
+          "type": "object",
+          "required": [
+            "executionId",
+            "artifactManifestHash",
+            "artifacts",
+            "traceId"
+          ],
+          "properties": {
+            "executionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Migration execution identifier."
+            },
+            "artifactManifestHash": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-fA-F]{64}$",
+              "description": "SHA-256 integrity hash for the canonical immutable artifact manifest, expressed as sha256 followed by a colon and 64 hexadecimal characters."
+            },
+            "artifacts": {
+              "type": "array",
+              "description": "Authorised artifact entries available to the caller.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "artifactId",
+                  "artifactType",
+                  "name",
+                  "integrityHash",
+                  "retrieval"
+                ],
+                "properties": {
+                  "artifactId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Immutable artifact identifier."
+                  },
+                  "artifactType": {
+                    "type": "string",
+                    "enum": [
+                      "MigratedSourcePackage",
+                      "PatchBundle",
+                      "BuildOutput",
+                      "MigrationReport",
+                      "DataMigrationScript",
+                      "RollbackScript",
+                      "ReconciliationCheck",
+                      "OtherApprovedArtifact"
+                    ],
+                    "description": "Classification of the artifact."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Logical artifact name."
+                  },
+                  "contentType": {
+                    "type": "string",
+                    "description": "Media type when applicable."
+                  },
+                  "sizeBytes": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "description": "Artifact size in bytes when the caller is authorised to view metadata."
+                  },
+                  "integrityHash": {
+                    "type": "string",
+                    "description": "Cryptographic integrity hash of the immutable artifact."
+                  },
+                  "createdAtUtc": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "UTC timestamp when the artifact was published."
+                  },
+                  "retrieval": {
+                    "type": "object",
+                    "required": [
+                      "reference"
+                    ],
+                    "description": "Authorised restricted retrieval reference.",
+                    "properties": {
+                      "reference": {
+                        "type": "string",
+                        "description": "Opaque authorised retrieval handle that does not disclose internal storage topology."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "traceId": {
+              "type": "string",
+              "description": "Correlation identifier for support investigation."
+            }
+          }
+        },
+        "errorResponseDto": {
+          "type": "object",
+          "required": [
+            "traceId",
+            "code",
+            "message",
+            "details"
+          ],
+          "properties": {
+            "traceId": {
+              "type": "string",
+              "description": "Correlation identifier for support investigation."
+            },
+            "code": {
+              "type": "string",
+              "description": "Stable controlled error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Safe actionable error message."
+            },
+            "details": {
+              "type": "object",
+              "description": "Safe structured error details that exclude secrets, credentials, internal paths, storage topology, and implementation diagnostics."
+            }
+          }
+        },
+        "successResponse": {
+          "statusCode": 200,
+          "description": "Artifact manifest and authorised retrieval references returned.",
+          "contentType": "application/json"
+        },
+        "failureResponses": [
+          {
+            "statusCode": 400,
+            "code": "InvalidExecutionId",
+            "message": "The executionId route parameter is not a valid identifier.",
+            "contentType": "application/json",
+            "responseDto": {
+              "$ref": "#/errorResponseDto"
+            }
+          },
+          {
+            "statusCode": 401,
+            "code": "Unauthenticated",
+            "message": "Authentication is required to retrieve migration artifacts.",
+            "contentType": "application/json",
+            "responseDto": {
+              "$ref": "#/errorResponseDto"
+            }
+          },
+          {
+            "statusCode": 403,
+            "code": "ArtifactAccessDenied",
+            "message": "The caller is not authorised to access artifacts for this migration execution.",
+            "contentType": "application/json",
+            "responseDto": {
+              "$ref": "#/errorResponseDto"
+            }
+          },
+          {
+            "statusCode": 404,
+            "code": "MigrationExecutionNotFound",
+            "message": "The requested migration execution was not found.",
+            "contentType": "application/json",
+            "responseDto": {
+              "$ref": "#/errorResponseDto"
+            }
+          },
+          {
+            "statusCode": 500,
+            "code": "ArtifactRetrievalFailed",
+            "message": "The artifact manifest could not be retrieved. Use the traceId when contacting support.",
+            "contentType": "application/json",
+            "responseDto": {
+              "$ref": "#/errorResponseDto"
+            }
+          }
+        ],
+        "httpStatusCodes": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500
+        ],
+        "validationRules": [
+          "executionId must be a non-empty valid UUID.",
+          "The request must not include a request body.",
+          "The authentication credential must be valid according to the approved identity and access-management mechanism.",
+          "If supplied, X-Correlation-ID must be a valid non-empty correlation identifier within the approved length and character policy.",
+          "Artifact retrieval references must be emitted only after manifest integrity and caller authorisation checks pass.",
+          "artifactManifestHash must be a SHA-256 hash in the form sha256:\u003C64 hexadecimal characters\u003E.",
+          "Each retrieval reference must be an opaque authorised handle and must not disclose internal storage topology."
+        ],
+        "businessRules": [
+          "Only an Authorised Requestor with access to the execution, an Authorised Operations Role, or an Authorised Audit Role may retrieve the artifact manifest.",
+          "The API returns artifact metadata and authorised retrieval references only; it does not stream artifact content.",
+          "Artifacts and manifest entries are immutable once published.",
+          "A retrieval reference must not disclose internal storage topology, credentials, or secret values.",
+          "The endpoint does not imply business acceptance, UAT approval, security-risk acceptance, operational acceptance, production release approval, production activation, or rollback approval."
+        ],
+        "databaseTablesUsed": [
+          "MigrationExecution"
+        ],
+        "storedProceduresOrSqlQueriesRequired": [
+          "SELECT ExecutionId FROM mig.MigrationExecution WHERE ExecutionId = @ExecutionId to verify that the migration execution exists before artifact-manifest retrieval."
+        ],
+        "externalApiDependencies": [
+          "Approved identity and access-management capability for authentication and role or claim evaluation.",
+          "Approved observability and audit capability for correlation, access-decision, and failure telemetry."
+        ],
+        "transactionRequirement": "Read-only operation. Use a consistent read for execution existence and manifest publication state; no database transaction is required for artifact-content retrieval. Retrieval-reference issuance must be bound to the authorised caller and immutable manifest version.",
+        "loggingRequirement": "Log request receipt, authenticated principal identifier, authorisation decision, executionId, manifest hash when available, outcome, HTTP status, and traceId. Do not log retrieval references, artifact content, secrets, credentials, tokens, or internal storage paths.",
+        "auditRequirement": "Create an immutable audit record for each artifact-manifest access decision, including caller identity, caller role or claims context, executionId, timestamp, source context, authorisation outcome, returned artifact identifiers, and correlation identifier. Restrict audit records to authorised personnel and protect them from unauthorised modification. Retention, archival, deletion, backup, restoration, and legal-hold handling shall follow the approved records-management, security, and compliance policy; applicable policy values remain to be confirmed during discovery and approval.",
+        "exceptionHandling": "Return the standard controlled error contract containing traceId, code, message, and safe details for every failure response. Map validation failures to 400, authentication failures to 401, authorisation failures to 403, missing execution to 404, and unexpected manifest or retrieval-reference failures to 500. Log detailed technical diagnostics securely and never expose storage implementation details or sensitive information to the caller.",
+        "securityConsiderations": [
+          "Enforce least-privilege role or claims-based access at the execution and artifact level.",
+          "Validate that an Authorised Requestor is entitled to the requested execution; do not rely on executionId obscurity.",
+          "Do not expose internal object-store URLs, bucket names, filesystem paths, credentials, tokens, encryption keys, or unredacted artifact content.",
+          "Verify artifact manifest integrity before returning retrieval metadata.",
+          "Protect against insecure direct object reference attacks by checking caller access for every request.",
+          "Propagate and audit correlation identifiers without allowing caller-provided identifiers to overwrite trusted security context.",
+          "Apply response headers and cache controls that prevent unauthorised intermediary caching of restricted artifact references.",
+          "Identity mechanism, claim mapping, retrieval-reference implementation, storage product, and observability platform must be selected only through approved security and architecture decisions."
+        ],
+        "sampleRequest": {
+          "httpMethod": "GET",
+          "url": "/api/migrations/8fd7cfd2-cd4e-4df3-98ac-31f497ad2c05/artifacts",
+          "headers": {
+            "Authorization": "\u003Capproved-authentication-credential\u003E",
+            "X-Correlation-ID": "3e7600a6-2bd0-4f0f-9939-0af8befa824d"
+          }
+        },
+        "sampleResponse": {
+          "executionId": "8fd7cfd2-cd4e-4df3-98ac-31f497ad2c05",
+          "artifactManifestHash": "sha256:4d5020d25e379344346a3d8699826a3b8f64e513b4c26b6ca4f6bf5a5327bc87",
+          "artifacts": [
+            {
+              "artifactId": "c478d7c0-06d6-49b1-a67e-bae9e581df6b",
+              "artifactType": "MigratedSourcePackage",
+              "name": "migrated-source-package.zip",
+              "contentType": "application/zip",
+              "sizeBytes": 2845712,
+              "integrityHash": "sha256:26fb4af568b07cb80576c997f5e1f0a2d58c5dd8a5c32d79322db2ba68bf2e64",
+              "createdAtUtc": "2026-08-07T14:30:00Z",
+              "retrieval": {
+                "reference": "retrieval_01J4Q8H7YR9B6M4P2K3N5D8F1A"
+              }
+            },
+            {
+              "artifactId": "f0703d1b-2595-4626-b4b9-9039d188a43b",
+              "artifactType": "MigrationReport",
+              "name": "migration-report.json",
+              "contentType": "application/json",
+              "sizeBytes": 48391,
+              "integrityHash": "sha256:60cc9f6241d7c0294a3b3c8cc6abff15fe6cfd96480a1f97a88c91e7c5483415",
+              "createdAtUtc": "2026-08-07T14:30:02Z",
+              "retrieval": {
+                "reference": "retrieval_01J4Q8J2VC6T9R3W7X5Y8Z1B4C"
+              }
+            }
+          ],
+          "traceId": "3e7600a6-2bd0-4f0f-9939-0af8befa824d"
+        },
+        "sourceDocuments": [
+          "MID_LEVEL_DESIGN",
+          "HLD"
+        ],
+        "relatedUseCaseIds": [
+          "UC_004"
+        ],
+        "relatedScreenIds": [
+          "SCR_003"
+        ],
+        "traceability": {
+          "catalogSummaryApiId": "API_004",
+          "mldSections": [
+            "API Specifications: GET /api/migrations/{executionId}/artifacts",
+            "Middleware Configuration",
+            "Error Handling \u0026 Logging Framework",
+            "Monitoring \u0026 Observability Design"
+          ],
+          "hldSections": [
+            "Component Architecture: Artifact Store",
+            "Security Architecture",
+            "Data Architecture",
+            "Tracing Strategy"
+          ],
+          "frdRequirementIds": [
+            "SEC-0001",
+            "SEC-0003",
+            "SEC-0004",
+            "SEC-0005",
+            "FR-0008",
+            "FR-0009",
+            "FR-0010",
+            "FR-0012",
+            "FR-0013",
+            "FR-0014",
+            "DATA-0001",
+            "DATA-0004"
+          ]
+        }
+      }
+    },
+    {
+      "apiId": "API_005",
+      "detail": {
+        "apiId": "API_005",
+        "apiName": "Get Migration Evidence",
+        "purpose": "Returns the authorised evidence manifest, integrity hashes, terminal technical-result evidence, and restricted retrieval references for a migration execution without exposing secrets, raw credentials, or unauthorised source content.",
+        "module": "Migration Request API/UI - Evidence Retrieval",
+        "httpMethod": "GET",
+        "endpointUrl": "/api/migrations/{executionId}/evidence",
+        "authenticationRequirement": "Bearer token authentication is required. The caller identity and correlation identifier must be captured for access-control, audit, and support correlation.",
+        "authorizationRoles": [
+          "Authorised Requestor",
+          "Authorised Operations Role",
+          "Authorised Audit Role"
+        ],
+        "requestHeaders": [
+          {
+            "name": "Authorization",
+            "required": true,
+            "type": "string",
+            "description": "Bearer access token for the authenticated caller."
+          },
+          {
+            "name": "X-Correlation-ID",
+            "required": false,
+            "type": "string",
+            "description": "Caller-provided correlation identifier; a server-generated identifier is used when omitted."
+          },
+          {
+            "name": "Accept",
+            "required": false,
+            "type": "string",
+            "description": "Requested response media type. Supported value is application/json."
+          }
+        ],
+        "routeParameters": [
+          {
+            "name": "executionId",
+            "type": "string (UUID format)",
+            "required": true,
+            "description": "Unique identifier of the migration execution whose evidence manifest is requested. Validate UUID format before the execution-existence query."
+          }
+        ],
+        "queryParameters": [],
+        "requestBody": {
+          "description": "No request body is permitted for this GET operation.",
+          "required": false
+        },
+        "requestDto": {},
+        "responseDto": {
+          "executionId": "string (UUID)",
+          "terminalState": {
+            "type": "string",
+            "nullable": true,
+            "description": "Terminal technical execution state when available; null for non-terminal executions.",
+            "enum": [
+              "Completed",
+              "CompletedWithWarnings",
+              "Failed",
+              "Cancelled",
+              "TimedOut"
+            ]
+          },
+          "evidenceManifestId": "string",
+          "repositoryFingerprint": "string",
+          "executionProfile": {
+            "profileId": "string",
+            "version": "string",
+            "integrityHash": "string"
+          },
+          "integrity": {
+            "manifestHash": "string",
+            "hashAlgorithm": "string"
+          },
+          "evidenceItems": [
+            {
+              "evidenceType": "string",
+              "description": "string",
+              "integrityHash": "string",
+              "createdAtUtc": "string",
+              "restrictedRetrievalReference": "string (opaque bounded signed reference; the referenced retrieval operation independently enforces execution-level and evidence-item-level authorisation)"
+            }
+          ],
+          "traceId": "string"
+        },
+        "successResponse": {
+          "statusCode": 200,
+          "description": "Evidence manifest returned for an existing execution after successful authentication and authorisation.",
+          "contentType": "application/json"
+        },
+        "failureResponses": [
+          {
+            "statusCode": 400,
+            "traceId": "string",
+            "code": "INVALID_EXECUTION_ID",
+            "message": "The executionId route parameter is invalid.",
+            "details": {}
+          },
+          {
+            "statusCode": 401,
+            "traceId": "string",
+            "code": "UNAUTHENTICATED",
+            "message": "Authentication is required to retrieve migration evidence.",
+            "details": {}
+          },
+          {
+            "statusCode": 403,
+            "traceId": "string",
+            "code": "EVIDENCE_ACCESS_DENIED",
+            "message": "The caller is not authorised to access evidence for this migration execution.",
+            "details": {}
+          },
+          {
+            "statusCode": 404,
+            "traceId": "string",
+            "code": "EXECUTION_NOT_FOUND",
+            "message": "The requested migration execution does not exist or is not visible to the caller.",
+            "details": {}
+          },
+          {
+            "statusCode": 409,
+            "traceId": "string",
+            "code": "EVIDENCE_NOT_AVAILABLE",
+            "message": "Evidence is not yet available for the current execution state.",
+            "details": {}
+          },
+          {
+            "statusCode": 500,
+            "traceId": "string",
+            "code": "EVIDENCE_RETRIEVAL_FAILED",
+            "message": "The evidence manifest could not be retrieved. Use the traceId for authorised support investigation.",
+            "details": {}
+          }
+        ],
+        "httpStatusCodes": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          409,
+          500
+        ],
+        "validationRules": [
+          "executionId must be a valid non-empty UUID migration execution identifier and must be validated before the execution-existence query.",
+          "The request body must be absent.",
+          "Authorization header must contain a valid bearer token.",
+          "If supplied, X-Correlation-ID must meet the platform correlation-identifier format and length constraints.",
+          "The response must exclude secret values, credentials, tokens, private keys, prohibited source content, and raw provider authentication material.",
+          "Restricted retrieval references must be returned only when the caller is authorised to access the corresponding evidence item."
+        ],
+        "businessRules": [
+          "Evidence may be retrieved only by the authorised requestor, authorised operations role, or authorised audit role.",
+          "Access is constrained to the requested execution; callers must not access evidence across restricted execution boundaries.",
+          "The API returns evidence metadata and integrity hashes, not mutable evidence content.",
+          "The evidence manifest must identify the execution, repository fingerprint, applicable execution profile, terminal state when available, and manifest integrity hash.",
+          "Evidence must remain linked to the execution\u0027s persisted audit trail and correlation identifiers.",
+          "Technical completion evidence does not constitute business acceptance, UAT approval, security-risk acceptance, operational acceptance, production-release approval, production activation, or rollback authorisation.",
+          "If evidence is not yet published or cannot be integrity-validated, the API must not represent it as available."
+        ],
+        "databaseTablesUsed": [
+          "MigrationExecution"
+        ],
+        "storedProceduresOrSqlQueriesRequired": [
+          "SELECT ExecutionId FROM mig.MigrationExecution WHERE ExecutionId = @ExecutionId to confirm execution existence before evidence-store retrieval."
+        ],
+        "externalApiDependencies": [
+          "Evidence Store for integrity-protected evidence manifest retrieval.",
+          "Artifact/Evidence protected storage service for authorised bounded signed retrieval-reference generation and protected evidence-item retrieval when applicable.",
+          "Central identity and access-management service for bearer-token validation and role or claims authorisation.",
+          "Observability/Audit protected store for immutable access-decision audit records for successful and denied retrieval attempts."
+        ],
+        "transactionRequirement": "Read-only operation. Use a consistent read for execution-existence and authorisation context; no business-state mutation is permitted. Access-audit persistence, if implemented, must be independently durable and must not alter the evidence manifest.",
+        "loggingRequirement": "Log request timestamp, executionId, authenticated principal identifier, authorisation outcome, correlation identifier, trace identifier, response status, evidence-manifest identifier where available, and retrieval failure category. Do not log secrets, credentials, signed retrieval tokens, raw source content, or sensitive evidence payloads.",
+        "auditRequirement": "Create an immutable access-decision audit record for successful and denied evidence retrieval attempts, including caller identity, executionId, role or claims basis, timestamp, source context, correlation identifier, trace identifier, outcome, and applicable evidence-manifest identifier. Restrict audit access to authorised personnel and protect records from unauthorised modification.",
+        "exceptionHandling": "Map validation failures to controlled 400 responses, missing authentication to 401, denied access to 403, absent or concealed executions to 404, unpublished or integrity-unavailable evidence to 409, and unexpected persistence or evidence-store failures to 500. Return only a safe message, error code, traceId, and safe details; record detailed technical diagnostics in protected logs.",
+        "securityConsiderations": [
+          "Enforce bearer-token authentication and least-privilege role or claims authorisation before disclosing execution existence or evidence metadata.",
+          "Apply execution-level access controls to prevent cross-requestor, cross-tenant, organisation, or business-unit evidence access where applicable.",
+          "Treat evidence retrieval references as restricted sensitive values; generate or disclose them only after authorisation, avoid logging them, and require the referenced retrieval operation to independently enforce execution-level and evidence-item-level authorisation or use an expiring bounded signed reference.",
+          "Verify evidence-manifest integrity hash before returning the manifest; reject or fail safely on integrity-validation failure.",
+          "Redact or omit secrets, credentials, tokens, private keys, connection strings, provider authentication data, and prohibited source content.",
+          "Use encrypted transport and approved protected storage access for evidence retrieval.",
+          "Record successful and denied access decisions in protected audit records with correlation and trace identifiers."
+        ],
+        "sampleRequest": {
+          "method": "GET",
+          "url": "/api/migrations/7a96e193-66c0-42b5-8d02-10c1f3a7e601/evidence",
+          "headers": {
+            "Authorization": "Bearer \u003Caccess-token\u003E",
+            "X-Correlation-ID": "4c8c4598-7a3c-4549-8b7c-b1a146df9cc1",
+            "Accept": "application/json"
+          }
+        },
+        "sampleResponse": {
+          "executionId": "7a96e193-66c0-42b5-8d02-10c1f3a7e601",
+          "terminalState": "Completed",
+          "evidenceManifestId": "evm-7a96e193-66c0-42b5-8d02-10c1f3a7e601",
+          "repositoryFingerprint": "sha256:8e8a338bd2d60c3072aacd7f8c02d5d705b5b6f7169c7f26648c11a3f031b7ca",
+          "executionProfile": {
+            "profileId": "dotnet10-standard",
+            "version": "1.0",
+            "integrityHash": "sha256:423fd9184402f6cae0bf21c5b354c61f8a4b7c4a848060f7a427867941e63e75"
+          },
+          "integrity": {
+            "manifestHash": "sha256:96e8610b6196b4b2caf3a1f7c38f7980ff64e2cd72f8d4cd5c5b2d84d112af31",
+            "hashAlgorithm": "SHA-256"
+          },
+          "evidenceItems": [
+            {
+              "evidenceType": "buildValidation",
+              "description": "Approved restore and build command results with structured diagnostics.",
+              "integrityHash": "sha256:130d50e202a234c6b74f1a5c908403f6cf8a5dcbb8fbe2c0c96d484d2e1c5b48",
+              "createdAtUtc": "2026-08-07T12:15:32Z",
+              "restrictedRetrievalReference": "signed-reference:buildValidation:7a96e193-66c0-42b5-8d02-10c1f3a7e601"
+            },
+            {
+              "evidenceType": "testValidation",
+              "description": "Required test execution and protected expected-result verification evidence.",
+              "integrityHash": "sha256:2e8a1d4d8bf38148759b050bbf3128657b70b1c860193921d8f52d81a241cc3e",
+              "createdAtUtc": "2026-08-07T12:19:08Z",
+              "restrictedRetrievalReference": "signed-reference:testValidation:7a96e193-66c0-42b5-8d02-10c1f3a7e601"
+            },
+            {
+              "evidenceType": "technicalValidation",
+              "description": "Final technical validation decision, findings disposition, and reproducibility metadata.",
+              "integrityHash": "sha256:9c2e0639ed0880e40d90ae646ac51342cf5d4be46706fcc5294e12ad788a04b7",
+              "createdAtUtc": "2026-08-07T12:22:14Z",
+              "restrictedRetrievalReference": "signed-reference:technicalValidation:7a96e193-66c0-42b5-8d02-10c1f3a7e601"
+            }
+          ],
+          "traceId": "d67f2bf060814f3ebc563c08368be8b1"
+        }
+      }
+    }
+  ]
+}

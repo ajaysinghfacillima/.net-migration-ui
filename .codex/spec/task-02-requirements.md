@@ -1,0 +1,10 @@
+- Implement SCR_001 at /migrations/new for authenticated Authorised Requestor users.
+- Render only configured Local System, GitHub, Git bundle, and registered approved provider source inputs, and clear invalid provider-specific values when the source type or provider changes.
+- Require a source provider, valid provider-specific source reference, approved execution profile, and immutable execution profile version before enabling submission.
+- For local uploads, require an approved immutable upload reference before submission and never collect or send an arbitrary local filesystem path.
+- Never accept, display, persist, or send raw passwords, tokens, private keys, or secret values; use only approved credential-reference selections where required.
+- Generate or retain an idempotency key and correlation identifier, submit API_001 with the preserved request schema, and disable duplicate submission while pending.
+- On API_001 HTTP 201, retain executionId, Submitted state, repositoryFingerprint, idempotencyKey, and traceId, clear the non-secret draft, announce success, and navigate to /migrations/{executionId}.
+- Map HTTP 400 field errors to inline field messages and a focusable validation summary; show safe access-denied, duplicate, and retryable failure states without losing non-secret form values.
+- Show loading while submission options are prepared, upload progress while local acquisition is pending, and a controlled empty state that hides submission when no enabled source providers or profiles are available.
+- Provide labelled controls, field-help associations, keyboard-operable upload selection, aria-invalid error states, and responsive single-column mobile form behavior.

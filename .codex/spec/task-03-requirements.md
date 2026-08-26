@@ -1,0 +1,10 @@
+- Implement SCR_002 at /migrations/{executionId} and validate that executionId is a valid execution identifier before loading data.
+- Load API_002 on initial route load, executionId change, and manual refresh, then render only persisted authorised execution state, profile details, phase outcomes, findings, artifact availability, evidence availability, and trace information.
+- Render persisted states Submitted, Ingesting, BaselineCapturing, Analysing, Planning, Transforming, Building, Remediating, Testing, Validating, Completed, CompletedWithWarnings, Failed, Cancelled, and TimedOut without locally changing execution state.
+- Show terminal-result information for Completed, CompletedWithWarnings, Failed, Cancelled, and TimedOut, and do not represent technical completion as any approval.
+- Show 'No findings recorded' when findings are empty and show that phase results will appear as execution progresses when phase outcomes are unavailable.
+- Render artifact and evidence navigation only when API_002 exposes authorised availability for the current user, using /migrations/{executionId}/artifacts and /migrations/{executionId}/evidence.
+- Show cancellation controls only for a non-terminal execution when cancellation permission is available; require a trimmed non-whitespace reason of no more than 2000 characters before submitting API_003.
+- On API_003 HTTP 202, acknowledge the cancellation request, disable repeated cancellation submission, retain the submitted reason locally, and refresh API_002 status.
+- For API_002 and API_003 failures, show access-denied, unavailable, conflict, validation, or retryable safe error states with supplied trace or correlation identifiers and without sensitive diagnostics.
+- Use an initial loading skeleton, retain existing execution content during manual refresh, provide keyboard-accessible tables and actions, and communicate status changes using accessible live regions.

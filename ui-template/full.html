@@ -1,0 +1,443 @@
+<!DOCTYPE html><html><head><base href="https://facillimasalesdiag.blob.core.windows.net/uifiles/e7275e26-e322-4f1c-a1b0-1463b7457348/"><base href="https://facillimasalesdiag.blob.core.windows.net/uifiles/e7275e26-e322-4f1c-a1b0-1463b7457348/"><base href="https://facillimasalesdiag.blob.core.windows.net/uifiles/e7275e26-e322-4f1c-a1b0-1463b7457348/"><base href="https://facillimasalesdiag.blob.core.windows.net/uifiles/e7275e26-e322-4f1c-a1b0-1463b7457348/"><base href="https://facillimasalesdiag.blob.core.windows.net/uifiles/e7275e26-e322-4f1c-a1b0-1463b7457348/"><base href="https://facillimasalesdiag.blob.core.windows.net/uifiles/e7275e26-e322-4f1c-a1b0-1463b7457348/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Autonomous .NET 10 Migration Tool - UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <base href="https://facillimasalesdiag.blob.core.windows.net/uifiles/e7275e26-e322-4f1c-a1b0-1463b7457348/">
+  
+<style data-grapesjs-inline="1">* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}:root{--primary-color:neutral blue primary;--secondary-color:neutral gray secondary;--bs-primary:neutral blue primary;--bs-secondary:neutral gray secondary;}body{font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;--bs-body-font-family:Inter, system-ui, -apple-system, Segoe UI, sans-serif;}[data-theme="dark"]{color-scheme:dark;background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgb(11, 18, 32);color:rgb(229, 231, 235);}[data-theme="dark"] .card, [data-theme="dark"] .modal-content{background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgb(17, 24, 39);border-top-color:rgba(255, 255, 255, 0.08);border-right-color:rgba(255, 255, 255, 0.08);border-bottom-color:rgba(255, 255, 255, 0.08);border-left-color:rgba(255, 255, 255, 0.08);}.cdx-navbar{position:sticky;top:0px;z-index:50;backdrop-filter:blur(8px);background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgba(255, 255, 255, 0.92);border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:rgba(15, 23, 42, 0.08);}[data-theme="dark"] .cdx-navbar{background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgba(15, 23, 42, 0.92);border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:rgba(148, 163, 184, 0.2);}.cdx-navbar__list{list-style-position:initial;list-style-image:initial;list-style-type:none;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;}.cdx-navbar--horizontal .cdx-navbar__list{display:flex;align-items:center;row-gap:0.75rem;column-gap:0.75rem;flex-wrap:wrap;}.cdx-navbar--vertical .cdx-navbar__list{display:flex;flex-direction:column;row-gap:0.25rem;column-gap:0.25rem;}.cdx-navbar li{position:relative;}.cdx-navbar__list button{border-top-width:medium;border-right-width:medium;border-bottom-width:medium;border-left-width:medium;border-top-style:none;border-right-style:none;border-bottom-style:none;border-left-style:none;border-top-color:currentcolor;border-right-color:currentcolor;border-bottom-color:currentcolor;border-left-color:currentcolor;border-image-source:none;border-image-slice:100%;border-image-width:1;border-image-outset:0;border-image-repeat:stretch;background-image:none;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:initial;padding-top:0.25rem;padding-right:0.5rem;padding-bottom:0.25rem;padding-left:0.5rem;border-top-left-radius:999px;border-top-right-radius:999px;border-bottom-right-radius:999px;border-bottom-left-radius:999px;font-size:0.875rem;cursor:pointer;color:inherit;}.cdx-navbar__list button:hover{background-color:rgba(15, 23, 42, 0.06);}[data-theme="dark"] .cdx-navbar__list button:hover{background-color:rgba(148, 163, 184, 0.24);}#local_upload_dropzone{min-height:150px;cursor:pointer;}#iqp9m{box-shadow:rgba(0, 0, 0, 0.08) 0px 0px 30px;}#confirm_cancellation_button{background-color:rgb(220, 53, 69);border-top-color:rgb(220, 53, 69);border-right-color:rgb(220, 53, 69);border-bottom-color:rgb(220, 53, 69);border-left-color:rgb(220, 53, 69);}#i9quqf9{background-color:rgb(220, 53, 69);border-top-color:rgb(220, 53, 69);border-right-color:rgb(220, 53, 69);border-bottom-color:rgb(220, 53, 69);border-left-color:rgb(220, 53, 69);}</style></head><body><body><div data-codex-root="global"><div data-codex-root="global"><div data-codex-root="global"><div data-codex-root="global"><div data-codex-root="global"><div data-codex-root="global"><header class="cdx-navbar px-3 py-2 d-flex align-items-center justify-content-between"><div class="d-flex align-items-center gap-2"><i class="bi bi-shield-lock fs-5"></i><strong>Autonomous .NET 10 Migration Tool</strong></div><div class="d-flex align-items-center gap-2"><nav class="cdx-navbar--horizontal"><ul class="cdx-navbar__list"><li><span>Migrations</span><ul><li><button type="button" data-action="navigate" data-target-screen="screen-SCR_002">Executions</button></li><li><button type="button" data-action="navigate" data-target-screen="screen-SCR_001">New Migration</button></li></ul></li></ul></nav><button type="button" data-role="theme-toggle" class="btn btn-outline-secondary btn-sm"><i class="bi bi-moon"></i></button></div></header></div><div id="codex-root"><section id="screen-SCR_001" data-role="screen" data-screen-id="SCR_001" class="contact section light-background"><div class="page-title dark-background"><div class="container d-lg-flex justify-content-between align-items-center"><h1 class="mb-2 mb-lg-0">New Migration</h1><nav id="nav_migrations_new" aria-label="Migration navigation" class="breadcrumbs"><ol><li><span>Migrations</span></li><li class="current">New Migration</li></ol></nav></div></div><div data-state="default"><div data-aos="fade-up" class="container section-title"><h2 id="migration_submission_heading">Migration Source Submission</h2><p>Choose an approved source and execution profile to create a migration request. Source packages, repository access, and policy checks are handled using approved references only.</p></div><div data-aos="fade-up" data-aos-delay="100" class="container"><div class="row justify-content-center"><div class="col-lg-9"><div id="iqp9m" class="php-email-form"><div class="d-flex align-items-start mb-4"><i class="bi bi-shield-check me-3 fs-3"></i><div><h4 class="mb-1">Authorised Requestor</h4><p class="mb-0">Your submission is checked against the selected source provider and immutable execution-profile policy.</p></div></div><div id="source_policy_guidance" class="info-wrap mb-4"><div class="info-item d-flex"><i class="bi bi-info-circle flex-shrink-0"></i><div><h3>Source acquisition and policy guidance</h3><p>Do not enter passwords, tokens, private keys, or local filesystem paths. Use approved uploaded-package, repository, and delegated connection references only.</p></div></div></div><form id="migration_submission_form" novalidate=""><div class="row gy-4"><div class="col-md-12"><label for="source_provider_selector" class="pb-2">Source provider <span aria-hidden="true">*</span></label><select id="source_provider_selector" name="source_provider" required class="form-control"><option value="" selected>Select an enabled source provider</option><option value="local">Local System</option><option value="github">GitHub</option><option value="bundle">Git bundle</option><option value="approved">Registered approved provider</option></select><small class="d-block mt-2">Only providers enabled for the selected execution profile can be submitted.</small></div><div id="local_source_panel" data-provider-panel="local" class="col-md-12 d-none"><label for="local_upload_dropzone" class="pb-2">Approved source package <span aria-hidden="true">*</span></label><label id="local_upload_dropzone" for="local_upload_input" class="form-control d-flex flex-column align-items-center justify-content-center text-center p-4"><i class="bi bi-cloud-arrow-up fs-2 mb-2"></i><strong>Drop an approved package here or browse to select</strong><span class="mt-1">Configured file types, size limits, integrity metadata, and source policy checks apply.</span></label><input id="local_upload_input" type="file" accept=".zip,.tar,.gz,.tgz" aria-describedby="local_upload_help" class="d-none"/><small id="local_upload_help" class="d-block mt-2">After validation, this form stores an approved upload reference; no local path is collected.</small></div><div id="github_source_panel" data-provider-panel="github" class="col-md-12 d-none"><div class="row gy-4"><div class="col-md-12"><label for="github_repository_reference" class="pb-2">GitHub repository reference <span aria-hidden="true">*</span></label><input type="text" id="github_repository_reference" name="github_repository_reference" placeholder="organisation/repository" aria-describedby="github_repository_help" class="form-control"/><small id="github_repository_help" class="d-block mt-2">Enter an approved repository reference, not a repository URL containing credentials.</small></div><div class="col-md-6"><label for="source_revision_input" class="pb-2">Revision</label><input type="text" id="source_revision_input" name="source_revision" placeholder="Branch, tag, or commit" class="form-control"/><small class="d-block mt-2">Optional. Use a valid branch, tag, or commit reference.</small></div><div class="col-md-6"><label for="credential_reference_selector" class="pb-2">Approved connection <span aria-hidden="true">*</span></label><select id="credential_reference_selector" name="credential_reference" class="form-control"><option value="" selected>Select an approved connection</option><option value="github-enterprise-readonly">GitHub Enterprise · Read-only migration access</option><option value="github-org-connection">GitHub Organisation · Delegated connection</option></select><small class="d-block mt-2">Credentials are managed separately and are never displayed here.</small></div></div></div><div id="bundle_source_panel" data-provider-panel="bundle" class="col-md-12 d-none"><label for="git_bundle_reference" class="pb-2">Git bundle reference <span aria-hidden="true">*</span></label><input type="text" id="git_bundle_reference" name="git_bundle_reference" placeholder="Approved bundle reference" class="form-control"/><small class="d-block mt-2">Provide the approved bundle reference configured for this provider.</small></div><div id="approved_source_panel" data-provider-panel="approved" class="col-md-12 d-none"><label for="provider_source_reference_input" class="pb-2">Provider-specific source reference <span aria-hidden="true">*</span></label><input type="text" id="provider_source_reference_input" name="provider_source_reference" placeholder="Approved provider source reference" class="form-control"/><small class="d-block mt-2">Only configuration-approved provider references and fields are accepted.</small></div><div class="col-md-12"><hr class="my-1"/></div><div class="col-md-7"><label for="execution_profile_selector" class="pb-2">Execution profile <span aria-hidden="true">*</span></label><select id="execution_profile_selector" name="execution_profile" required class="form-control"><option value="" selected>Select an approved execution profile</option><option value="standard">Standard repository migration</option><option value="validated">Validated source migration</option><option value="archival">Archive migration</option></select><small class="d-block mt-2">Profiles are supplied by the approved Recipe and Policy Catalogue.</small></div><div class="col-md-5"><label for="execution_profile_version_display" class="pb-2">Immutable profile version</label><input type="text" id="execution_profile_version_display" value="Select a profile to resolve" readonly="" aria-readonly="true" class="form-control"/><small class="d-block mt-2">The applicable version is resolved after profile selection.</small></div><div class="col-md-12"><label for="requested_artifact_name_input" class="pb-2">Requested artifact name</label><input type="text" id="requested_artifact_name_input" name="requested_artifact_name" placeholder="Optional artifact name" class="form-control"/><small class="d-block mt-2">Optional. If supplied, the name must meet configured naming restrictions.</small></div><div id="submission_error_summary" role="alert" class="col-md-12 d-none"><div class="error-message d-block">Review the highlighted source and execution-profile fields. Do not include credentials or sensitive repository details in this form.</div></div><div class="col-md-12"><div id="submission_confirmation" role="status" class="sent-message d-none">
+                    Migration request accepted in Submitted state. Execution details will be available when a destination screen is defined.
+                  </div></div><div class="col-md-12 d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 pt-2"><button id="clear_submission_form_button" type="button" data-action="clear-form" class="btn btn-outline-secondary">Clear Form</button><button id="start_migration_button" type="submit" disabled>Start Migration <i class="bi bi-arrow-right ms-1"></i></button></div></div></form></div></div></div></div></div><div data-state="empty" class="d-none"><div class="container"><div class="info-wrap"><div class="info-item d-flex"><i class="bi bi-info-circle flex-shrink-0"></i><div><h3>No enabled migration options</h3><p>No additional source providers or execution profiles are currently enabled for your account. Submission is unavailable until an approved option is assigned.</p></div></div></div></div></div><div data-state="loading" class="d-none"><div class="container"><div class="php-email-form"><div class="loading d-block">Loading enabled source providers, connections, and execution profiles…</div></div></div></div><div data-state="error" class="d-none"><div class="container"><div class="php-email-form"><div class="error-message d-block">We could not prepare this migration submission. Verify your authorised access and approved source references, then try again. Trace ID: TRC-7A41C9</div></div></div></div></section><section id="screen-SCR_002" data-role="screen" data-screen-id="SCR_002" class="section"><div class="page-title dark-background"><div class="container d-lg-flex justify-content-between align-items-center"><div><p id="migration_executions_nav" class="mb-1 small">Migrations <i class="bi bi-chevron-right px-1"></i> Executions</p><h1 id="execution_header" class="mb-2 mb-lg-0">Migration execution status</h1></div><button id="refresh_execution_status_button" type="button" data-action="refresh-status" class="btn btn-outline-light mt-3 mt-lg-0"><i class="bi bi-arrow-clockwise me-1"></i> Refresh status
+      </button></div></div><div data-state="default" class="container"><div class="row gy-4"><div class="col-12"><div class="portfolio-info"><div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-3"><div><p class="mb-1 text-uppercase small">Execution ID</p><h3 id="execution_id" class="mb-2">MIG-2025-0418-8F2C</h3><p class="mb-0"><strong>State version:</strong> 18   <strong>Last updated:</strong> 18 Apr 2025, 14:42 UTC</p></div><div class="text-lg-end"><span id="execution_status_badge" class="badge text-bg-warning px-3 py-2">Completed with warnings</span><div class="mt-2"><span id="terminal_result_badge" class="badge text-bg-dark px-3 py-2">Terminal result: CompletedWithWarnings</span></div></div></div><hr/><p class="mb-0 small"><i class="bi bi-shield-lock me-1"></i>Technical execution status only. This screen does not grant business, UAT, security-risk, operational, release, or production approval.</p></div></div><div class="col-12"><div class="row gy-4"><div class="col-md-6 col-xl-3"><div id="source_summary_panel" class="portfolio-info h-100"><h3><i class="bi bi-git me-2"></i>Source summary</h3><ul><li><strong>Provider</strong><br/><span id="source_provider_value">GitHub Enterprise</span></li><li><strong>Reference</strong><br/><span id="source_reference_value">platform/payments-api</span></li><li><strong>Requested / resolved</strong><br/><span id="source_revision_values">release/2025.04 / 7af3c9d1e4b8</span></li><li><strong>Repository fingerprint</strong><br/><span id="repository_fingerprint_value">sha256:9c72…4e1a</span></li></ul></div></div><div class="col-md-6 col-xl-3"><div id="execution_profile_summary" class="portfolio-info h-100"><h3><i class="bi bi-sliders me-2"></i>Execution profile</h3><ul><li><strong>Profile / version</strong><br/><span id="execution_profile_values">EP-MODERNIZE-JAVA / 3.4.1</span></li><li><strong>Acquisition</strong><br/>Verified · 18 Apr 2025, 14:11 UTC</li><li><strong>Input commit</strong><br/>7af3c9d1e4b8</li></ul></div></div><div class="col-md-6 col-xl-3"><div class="portfolio-info h-100"><h3><i class="bi bi-diagram-3 me-2"></i>Execution identity</h3><ul><li><strong>Correlation / trace ID</strong><br/><span id="correlation_id_value">trc-7d1a54c9-8ce2</span></li><li><strong>Created</strong><br/>18 Apr 2025, 14:08 UTC</li><li><strong>Retry lineage</strong><br/>Initial execution</li></ul></div></div><div class="col-md-6 col-xl-3"><div id="technical_completion_summary" class="portfolio-info h-100"><h3><i class="bi bi-check2-circle me-2"></i>Technical completion</h3><ul><li><strong>Required checks</strong><br/>Passed</li><li><strong>Non-blocking warnings</strong><br/>2 profile-authorised</li><li><strong>Last safe checkpoint</strong><br/>chkpt-validate-018</li></ul></div></div></div></div><div class="col-12"><div id="execution_timeline" class="portfolio-info"><h3><i class="bi bi-signpost-split me-2"></i>Execution progression</h3><div class="row gy-3 text-center"><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Submitted</strong></div><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Ingesting</strong></div><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Analysing</strong></div><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Planning</strong></div><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Transforming</strong></div><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Building</strong></div><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Testing</strong></div><div class="col-6 col-md"><i class="bi bi-check-circle-fill text-success d-block fs-4"></i><strong class="small">Validating</strong></div><div class="col-6 col-md"><i class="bi bi-exclamation-triangle-fill text-warning d-block fs-4"></i><strong class="small">CompletedWithWarnings</strong></div></div></div></div><div class="col-lg-8"><div id="current_phase_card" class="portfolio-description mb-4"><h2>Current phase outcome</h2><p><span class="badge text-bg-warning me-2">Completed with warnings</span><strong>Validation completed</strong> · Attempt 1 of 1 · 18 Apr 2025, 14:42 UTC</p><p class="mb-0">Mandatory technical build, test, scan, package, contract, behaviour, artifact, evidence, and reproducibility checks passed as required by the execution profile. Two approved non-blocking warnings were recorded.</p></div><div id="phase_outcomes_list"><h3 class="resume-title">Phase outcomes</h3><details open class="resume-item"><summary><strong>Submitted</strong> <span class="badge text-bg-success ms-2">Passed</span> <span class="float-end small">14:08 UTC</span></summary><p class="mt-3 mb-0">Authorised request accepted and assigned to the migration orchestrator. Attempt 1 of 1.</p></details><details class="resume-item"><summary><strong>Ingesting</strong> <span class="badge text-bg-success ms-2">Passed</span> <span class="float-end small">14:11 UTC</span></summary><p class="mt-3 mb-0">Source acquisition completed with immutable revision verification and repository integrity fingerprint recorded.</p></details><details class="resume-item"><summary><strong>Analysing</strong> <span class="badge text-bg-success ms-2">Passed</span> <span class="float-end small">14:18 UTC</span></summary><p class="mt-3 mb-0">Dependency and compatibility analysis completed. Validation linkage: val-analysis-184.</p></details><details class="resume-item"><summary><strong>Transforming</strong> <span class="badge text-bg-success ms-2">Passed</span> <span class="float-end small">14:27 UTC</span></summary><p class="mt-3 mb-0">Approved transformation recipe applied. Safe output reference: transform-set-26b.</p></details><details class="resume-item"><summary><strong>Building &amp; testing</strong> <span class="badge text-bg-success ms-2">Passed</span> <span class="float-end small">14:36 UTC</span></summary><p class="mt-3 mb-0">Required build, package, scan, contract, and behaviour checks completed successfully.</p></details><details class="resume-item"><summary><strong>Validating</strong> <span class="badge text-bg-warning ms-2">Warnings</span> <span class="float-end small">14:42 UTC</span></summary><p class="mt-3 mb-0">Technical validation completed. Two execution-profile-authorised non-blocking warnings are linked to the evidence manifest.</p></details></div></div><div class="col-lg-4"><div id="findings_summary_panel" class="portfolio-info mb-4"><h3><i class="bi bi-clipboard2-pulse me-2"></i>Findings summary</h3><p class="mb-2"><span class="badge text-bg-success">18 passed</span> <span class="badge text-bg-warning">2 warnings</span> <span class="badge text-bg-danger">0 blocking</span></p><p class="mb-0 small">Only safe diagnostic summaries and controlled reason codes are shown.</p></div><div id="findings_list" class="portfolio-info mb-4"><h3>Findings</h3><details open><summary><strong>WARN-DEP-024</strong> <span class="badge text-bg-warning ms-1">Non-blocking</span></summary><p class="mt-2 mb-0 small">One optional dependency is scheduled for a future supported-version update. Approved as non-blocking by execution profile EP-MODERNIZE-JAVA v3.4.1.</p></details><hr/><details><summary><strong>WARN-DOC-011</strong> <span class="badge text-bg-warning ms-1">Non-blocking</span></summary><p class="mt-2 mb-0 small">Generated migration notes contain a documentation follow-up. Evidence reference: evd-0418-8f2c.</p></details></div><div id="artifact_manifest_panel" class="portfolio-info mb-4"><h3><i class="bi bi-box-seam me-2"></i>Artifact manifest</h3><p class="small">Published immutable artifact manifest: <strong>art-0418-8f2c</strong></p><button id="download_artifact_action" type="button" data-action="download-artifact" class="btn btn-primary w-100"><i class="bi bi-download me-1"></i> Download artifact
+          </button></div><div id="evidence_manifest_panel" class="portfolio-info mb-4"><h3><i class="bi bi-file-earmark-check me-2"></i>Evidence manifest</h3><p class="small">Authorised evidence manifest available. Integrity hash verified.</p><button id="view_evidence_action" type="button" data-action="view-evidence" class="btn btn-outline-primary w-100"><i class="bi bi-eye me-1"></i> View / download evidence
+          </button></div><div class="portfolio-info"><h3><i class="bi bi-x-octagon me-2"></i>Cancellation</h3><label for="cancellation_reason_input" class="form-label small">Cancellation reason</label><textarea id="cancellation_reason_input" rows="3" disabled aria-describedby="cancellation_status_message" class="form-control mb-2">Cancellation is unavailable after a terminal result.</textarea><button id="cancel_execution_button" type="button" disabled class="btn btn-outline-secondary w-100">
+            Cancel execution
+          </button><p id="cancellation_status_message" class="small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Cancellation is unavailable because this execution has reached a terminal result.</p></div></div><div id="execution_error_alert" role="alert" class="col-12 d-none"><div class="alert alert-danger mb-0"><strong>Unable to retrieve execution status.</strong> Please refresh and try again. Trace ID: trc-7d1a54c9-8ce2 · Code: MIG-STATUS-001.
+        </div></div></div></div><div data-state="empty" class="container d-none"><div class="portfolio-info text-center"><i class="bi bi-clock-history fs-1"></i><h3 class="mt-3">Execution accepted</h3><p>Phase results will appear when scheduling begins. Current state: <strong>Submitted</strong>.</p><button type="button" data-action="refresh-status" class="btn btn-primary"><i class="bi bi-arrow-clockwise me-1"></i> Refresh status</button></div></div><div data-state="error" class="container d-none"><div role="alert" class="alert alert-danger mb-0"><h4 class="alert-heading">Execution unavailable</h4><p class="mb-0">The execution does not exist, is unavailable to the current user, or requires an authorised requester, operations, or audit role.</p></div></div><div data-state="loading" class="container d-none"><div id="execution_status_loading_indicator" aria-live="polite" class="row gy-4"><div class="col-12"><div class="placeholder-glow portfolio-info"><span class="placeholder col-4"></span><span class="placeholder col-8"></span></div></div><div class="col-12"><div class="placeholder-glow portfolio-info"><span class="placeholder col-12"></span><span class="placeholder col-10"></span></div></div><div class="col-lg-8"><div class="placeholder-glow portfolio-info"><span class="placeholder col-5"></span><span class="placeholder col-12"></span><span class="placeholder col-9"></span></div></div><div class="col-lg-4"><div class="placeholder-glow portfolio-info"><span class="placeholder col-6"></span><span class="placeholder col-12"></span><span class="placeholder col-8"></span></div></div></div></div></section><section id="screen-SCR_003" data-role="screen" data-screen-id="SCR_003" class="section light-background"><div id="artifact_execution_context_header" class="page-title dark-background"><div class="container d-lg-flex justify-content-between align-items-center"><div><h1 class="mb-2 mb-lg-0">Migration Artifact Manifest</h1><p class="mb-0 small">Authorised immutable artifacts for execution <strong id="execution_id_display">MIG-EXE-2025-0417</strong></p></div><div id="execution_status_badge-2" class="d-flex align-items-center mt-3 mt-lg-0"><i aria-hidden="true" class="bi bi-check-circle-fill me-2"></i><span class="fw-semibold">Technical status: Published</span></div></div></div><div data-state="default" class="container"><div class="row gy-4"><div class="col-lg-8"><div id="artifact_manifest_summary" class="portfolio-info"><h3>Immutable manifest summary</h3><ul class="mb-0"><li><strong>Manifest reference</strong>: ART-MAN-MIG-EXE-2025-0417-01</li><li><strong>Publication status</strong>: <i aria-hidden="true" class="bi bi-lock-fill me-1"></i>Published under single-publication lock</li><li id="artifact_manifest_integrity_hash"><strong>Manifest integrity hash</strong>: <span class="font-monospace">sha256:6d92a4f8e7c10e3b5c69f0a2c74158db...b7e85d9c</span></li></ul></div></div><div class="col-lg-4"><div class="portfolio-description h-100"><h2>Authorised references</h2><p class="mb-3">Evidence and artifact retrieval references are controlled for this execution.</p><div class="d-flex flex-column align-items-start gap-2"><a id="evidence_reference_link" href="#screen-SCR_004" data-action="navigate" data-target-screen="screen-SCR_004"><i aria-hidden="true" class="bi bi-journal-text me-1"></i>View authorised evidence
+            </a><a id="back_to_execution_status_action" href="#screen-SCR_002" data-action="navigate" data-target-screen="screen-SCR_002"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to execution status
+            </a></div></div></div><div class="col-12"><div id="restricted_access_notice" class="info-wrap"><div class="info-item d-flex mb-0"><i aria-hidden="true" class="bi bi-shield-lock flex-shrink-0"></i><div><h3>Restricted access</h3><p class="mb-0">Artifact retrieval uses authorised signed or restricted references. Access is role-controlled and each retrieval request is recorded through standard audit and correlation controls.</p></div></div></div></div><div id="artifact_list" class="col-12"><div class="portfolio-info"><div class="d-flex justify-content-between align-items-center mb-3"><h3 class="mb-0">Authorised artifact list</h3><span class="small"><i aria-hidden="true" class="bi bi-file-earmark-lock2 me-1"></i>4 published artifacts</span></div><div class="table-responsive d-none d-md-block"><table class="table table-hover align-middle mb-0"><thead><tr><th id="artifact_type_column" scope="col">Artifact type</th><th id="artifact_name_column" scope="col">Artifact name</th><th id="artifact_integrity_hash_column" scope="col">Integrity hash</th><th id="artifact_access_column" scope="col">Availability / restriction</th><th scope="col" class="text-end">Retrieval</th></tr></thead><tbody><tr><td><i aria-hidden="true" class="bi bi-box-seam me-2"></i>Source package</td><td class="fw-semibold">customer-ledger-migration-source-v4.2.tar.gz</td><td class="font-monospace small">sha256:2a91f7c4...8e10bc7d</td><td><i aria-hidden="true" class="bi bi-check-circle-fill me-1"></i>Authorised signed reference</td><td class="text-end"><a id="artifact_retrieval_action" href="#" aria-label="Retrieve customer ledger migration source package" class="btn btn-sm btn-outline-primary"><i aria-hidden="true" class="bi bi-box-arrow-up-right me-1"></i>Retrieve
+                    </a></td></tr><tr><td><i aria-hidden="true" class="bi bi-code-slash me-2"></i>Transformation script</td><td class="fw-semibold">ledger-normalisation-transform-v4.2.sql</td><td class="font-monospace small">sha256:91d34ae6...a634ef20</td><td><i aria-hidden="true" class="bi bi-check-circle-fill me-1"></i>Authorised signed reference</td><td class="text-end"><a href="#" aria-label="Retrieve ledger normalisation transformation script" class="btn btn-sm btn-outline-primary"><i aria-hidden="true" class="bi bi-box-arrow-up-right me-1"></i>Retrieve
+                    </a></td></tr><tr><td><i aria-hidden="true" class="bi bi-file-earmark-bar-graph me-2"></i>Reconciliation report</td><td class="fw-semibold">reconciliation-summary-MIG-EXE-2025-0417.pdf</td><td class="font-monospace small">sha256:3fd092b1...0f48d2ac</td><td><i aria-hidden="true" class="bi bi-check-circle-fill me-1"></i>Audit role permitted</td><td class="text-end"><a href="#" aria-label="Retrieve reconciliation summary report" class="btn btn-sm btn-outline-primary"><i aria-hidden="true" class="bi bi-box-arrow-up-right me-1"></i>Retrieve
+                    </a></td></tr><tr><td><i aria-hidden="true" class="bi bi-arrow-counterclockwise me-2"></i>Rollback script</td><td class="fw-semibold">ledger-rollback-v4.2.sql</td><td class="font-monospace small">sha256:72ab8d09...c9146e5f</td><td><i aria-hidden="true" class="bi bi-lock-fill me-1"></i>Reference restricted</td><td class="text-end"><button type="button" disabled aria-disabled="true" class="btn btn-sm btn-outline-secondary"><i aria-hidden="true" class="bi bi-lock me-1"></i>Unavailable
+                    </button></td></tr></tbody></table></div><div class="d-md-none"><div class="border-top pt-3 mb-4"><p class="fw-semibold mb-2"><i aria-hidden="true" class="bi bi-box-seam me-2"></i>customer-ledger-migration-source-v4.2.tar.gz</p><p class="small mb-1"><strong>Type:</strong> Source package</p><p class="small font-monospace mb-1"><strong>Hash:</strong> sha256:2a91f7c4...8e10bc7d</p><p class="small mb-2"><i aria-hidden="true" class="bi bi-check-circle-fill me-1"></i>Authorised signed reference</p><a href="#" class="btn btn-sm btn-outline-primary"><i aria-hidden="true" class="bi bi-box-arrow-up-right me-1"></i>Retrieve</a></div><div class="border-top pt-3 mb-4"><p class="fw-semibold mb-2"><i aria-hidden="true" class="bi bi-code-slash me-2"></i>ledger-normalisation-transform-v4.2.sql</p><p class="small mb-1"><strong>Type:</strong> Transformation script</p><p class="small font-monospace mb-1"><strong>Hash:</strong> sha256:91d34ae6...a634ef20</p><p class="small mb-2"><i aria-hidden="true" class="bi bi-check-circle-fill me-1"></i>Authorised signed reference</p><a href="#" class="btn btn-sm btn-outline-primary"><i aria-hidden="true" class="bi bi-box-arrow-up-right me-1"></i>Retrieve</a></div><div class="border-top pt-3 mb-4"><p class="fw-semibold mb-2"><i aria-hidden="true" class="bi bi-file-earmark-bar-graph me-2"></i>reconciliation-summary-MIG-EXE-2025-0417.pdf</p><p class="small mb-1"><strong>Type:</strong> Reconciliation report</p><p class="small font-monospace mb-1"><strong>Hash:</strong> sha256:3fd092b1...0f48d2ac</p><p class="small mb-2"><i aria-hidden="true" class="bi bi-check-circle-fill me-1"></i>Audit role permitted</p><a href="#" class="btn btn-sm btn-outline-primary"><i aria-hidden="true" class="bi bi-box-arrow-up-right me-1"></i>Retrieve</a></div><div class="border-top pt-3"><p class="fw-semibold mb-2"><i aria-hidden="true" class="bi bi-arrow-counterclockwise me-2"></i>ledger-rollback-v4.2.sql</p><p class="small mb-1"><strong>Type:</strong> Rollback script</p><p class="small font-monospace mb-1"><strong>Hash:</strong> sha256:72ab8d09...c9146e5f</p><p class="small mb-2"><i aria-hidden="true" class="bi bi-lock-fill me-1"></i>Reference restricted</p><button type="button" disabled aria-disabled="true" class="btn btn-sm btn-outline-secondary"><i aria-hidden="true" class="bi bi-lock me-1"></i>Unavailable</button></div></div></div></div></div></div><div data-state="empty" class="container d-none"><div class="portfolio-info"><h3>No authorised artifacts available</h3><p>No authorised artifacts are currently available for this execution.</p><a href="#screen-SCR_002" data-action="navigate" data-target-screen="screen-SCR_002"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to execution status</a></div></div><div data-state="loading" aria-busy="true" class="container d-none"><div class="portfolio-info"><h3 class="placeholder-glow"><span class="placeholder col-5"></span></h3><p class="placeholder-glow mb-0"><span class="placeholder col-9"></span></p></div><div class="portfolio-info mt-4"><p class="placeholder-glow"><span class="placeholder col-12"></span></p><p class="placeholder-glow"><span class="placeholder col-10"></span></p><p class="placeholder-glow mb-0"><span class="placeholder col-11"></span></p></div></div><div data-state="error" class="container d-none"><div id="artifact_error_alert" class="info-wrap"><div class="info-item d-flex mb-0"><i aria-hidden="true" class="bi bi-exclamation-triangle flex-shrink-0"></i><div><h3>Artifacts cannot be presented</h3><p class="mb-2">Execution not found or unavailable, or the artifact manifest could not be validated. Return to execution status for controlled findings.</p><p class="small mb-3"><strong>Trace ID:</strong> TRC-MIG-7F42A91C</p><a href="#screen-SCR_002" data-action="navigate" data-target-screen="screen-SCR_002"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to execution status</a></div></div></div></div></section><section id="screen-SCR_004" data-role="screen" data-screen-id="SCR_004" class="section"><div class="container"><div id="execution_context_header" class="section-title pb-3"><div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3"><div><a href="#" id="back_to_migration_status_action" data-action="history-back" class="d-inline-block mb-3"><i class="bi bi-arrow-left me-2"></i>Back to Migration Status</a><h2 class="mb-2">Migration Evidence Manifest</h2><p class="mb-0">Authorised, immutable execution evidence for review. This view does not provide approval authority.</p></div><div class="text-lg-end"><p class="mb-1"><strong>Execution ID:</strong> <span id="execution_id_display-2" class="font-monospace">MIG-2025-0417-8F3C</span></p><p class="mb-1"><strong>Migration state:</strong> <span id="execution_state_badge" class="badge text-bg-success">Completed</span></p><p class="mb-0"><strong>Manifest status:</strong> <span id="evidence_manifest_status" class="badge text-bg-primary">Published</span></p></div></div></div><div data-state="default"><div id="integrity_summary_panel" class="portfolio-info mb-4"><div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3"><div><h3 class="mb-1"><i class="bi bi-shield-lock me-2"></i>Integrity Summary</h3><p class="mb-0">Read-only manifest published 17 Apr 2025, 14:32 UTC.</p></div><span class="badge text-bg-secondary align-self-lg-start"><i class="bi bi-lock-fill me-1"></i>Immutable / Read-only</span></div><div class="row gy-3"><div class="col-lg-6"><p class="mb-1"><strong>Evidence manifest hash</strong></p><p id="evidence_manifest_hash" class="font-monospace text-break mb-2">sha256:9d4f872a1b3c5e779b0d8a4f3e1c06a8c8e2b47d9f6a3c1175e4b8092d7f14ac</p><button id="copy_integrity_hash_action" type="button" data-action="copy-hash" data-copy-value="sha256:9d4f872a1b3c5e779b0d8a4f3e1c06a8c8e2b47d9f6a3c1175e4b8092d7f14ac" class="btn btn-primary btn-sm"><i class="bi bi-copy me-1"></i>Copy integrity hash</button><span id="copy_hash_status" aria-live="polite" class="small ms-2"></span></div><div class="col-lg-3"><p class="mb-1"><strong>Repository fingerprint</strong></p><p id="repository_fingerprint_display" class="font-monospace text-break mb-0">git:7bc1e0f4…a83d91c2</p></div><div class="col-lg-3"><p class="mb-1"><strong>Correlation ID</strong></p><p id="correlation_id_display" class="font-monospace text-break mb-0">corr-71f5d8b4-ec12</p></div></div></div><div role="status" class="alert alert-secondary d-flex align-items-start mb-4"><i class="bi bi-info-circle me-2"></i><div>Evidence is collected as execution phases run. This published manifest is complete for the persisted terminal execution state shown above.</div></div><div class="row gy-4"><div class="col-lg-8"><div class="portfolio-description h-100"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3"><div><h2 class="mb-1">Authorised Evidence Records</h2><p class="mb-0">Select a record to inspect safe, authorised details.</p></div><button id="refresh_evidence_action" type="button" data-action="refresh-evidence" class="btn btn-outline-primary btn-sm align-self-md-start"><i class="bi bi-arrow-clockwise me-1"></i>Refresh Evidence</button></div><div class="row gy-3 mb-4"><div class="col-md-5"><label for="evidence_category_filter" class="form-label">Evidence category</label><select id="evidence_category_filter" data-role="evidence-filter" class="form-select"><option value="all">All categories</option><option value="Acquisition">Source acquisition</option><option value="Validation">Validation</option><option value="Build">Build and test</option><option value="Decision">Terminal decision</option></select></div><div class="col-md-7"><label for="evidence_search_field" class="form-label">Search evidence</label><input id="evidence_search_field" type="search" data-role="evidence-search" placeholder="Search record ID, type, phase, or hash" class="form-control"/></div></div><div id="filtered_empty_message" role="status" class="alert alert-secondary d-none"><div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2"><span>No evidence records match the selected filters or search.</span><button type="button" data-action="clear-filters" class="btn btn-outline-primary btn-sm">Clear filters</button></div></div><div id="evidence_records_table" class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th scope="col">Record</th><th scope="col">Category</th><th scope="col">Phase / State</th><th scope="col">Timestamp</th><th scope="col" class="text-end">Detail</th></tr></thead><tbody><tr data-record-category="Acquisition" data-record-search="evd-001 source acquisition resolved revision git source fingerprint" data-record-id="EVD-001" data-record-type="Source acquisition" data-record-phase="Acquire source / Completed" data-record-time="17 Apr 2025, 14:05 UTC" data-record-hash="sha256:37f8b2a9c1d478e6…e95a6f21" data-record-summary="Requested and resolved revision metadata were captured. Source content is not exposed in this evidence view."><td><strong class="font-monospace">EVD-001</strong><br/><small>Source acquisition</small></td><td><span class="badge text-bg-secondary">Acquisition</span></td><td>Acquire source<br/><small class="text-success">Completed</small></td><td><small>14:05 UTC</small></td><td class="text-end"><button type="button" data-action="select-record" class="btn btn-outline-primary btn-sm">View</button></td></tr><tr data-record-category="Validation" data-record-search="evd-014 source scan policy manifest validation scan passed" data-record-id="EVD-014" data-record-type="Source scan result" data-record-phase="Source scan / Passed" data-record-time="17 Apr 2025, 14:11 UTC" data-record-hash="sha256:4bd8e6c94fe290a1…cf33a017" data-record-summary="Authorised source scan completed against the recorded policy manifest. No sensitive diagnostic content is available in this view."><td><strong class="font-monospace">EVD-014</strong><br/><small>Source scan result</small></td><td><span class="badge text-bg-secondary">Validation</span></td><td>Source scan<br/><small class="text-success">Passed</small></td><td><small>14:11 UTC</small></td><td class="text-end"><button type="button" data-action="select-record" class="btn btn-outline-primary btn-sm">View</button></td></tr><tr data-record-category="Build" data-record-search="evd-027 build test results artifact publication build passed" data-record-id="EVD-027" data-record-type="Build and test result" data-record-phase="Build &amp; test / Passed" data-record-time="17 Apr 2025, 14:24 UTC" data-record-hash="sha256:ae0849f1d0b33c72…95d8fc60" data-record-summary="Build and authorised test evidence was recorded for the resolved revision. The published artifact reference is restricted to authorised retrieval."><td><strong class="font-monospace">EVD-027</strong><br/><small>Build and test result</small></td><td><span class="badge text-bg-secondary">Build</span></td><td>Build &amp; test<br/><small class="text-success">Passed</small></td><td><small>14:24 UTC</small></td><td class="text-end"><button type="button" data-action="select-record" class="btn btn-outline-primary btn-sm">View</button></td></tr><tr data-record-category="Decision" data-record-search="evd-031 terminal decision state transition completed migration" data-record-id="EVD-031" data-record-type="Terminal decision evidence" data-record-phase="Terminal decision / Completed" data-record-time="17 Apr 2025, 14:31 UTC" data-record-hash="sha256:6413c7ab8d45e29f…11bc5a04" data-record-summary="The persisted terminal migration state was recorded with its authorised decision evidence. This record does not represent an approval control."><td><strong class="font-monospace">EVD-031</strong><br/><small>Terminal decision evidence</small></td><td><span class="badge text-bg-secondary">Decision</span></td><td>Terminal decision<br/><small class="text-success">Completed</small></td><td><small>14:31 UTC</small></td><td class="text-end"><button type="button" data-action="select-record" class="btn btn-outline-primary btn-sm">View</button></td></tr></tbody></table></div></div></div><div class="col-lg-4"><div id="evidence_record_detail_panel" class="portfolio-info h-100"><h3 class="mb-3"><i class="bi bi-file-earmark-lock me-2"></i>Record Detail</h3><div data-role="record-empty"><p class="mb-0">Select an authorised evidence record to view its immutable details and available restricted retrieval references.</p></div><div data-role="record-detail" class="d-none"><p class="mb-1"><strong>Record ID</strong></p><p data-role="detail-id" class="font-monospace mb-3"></p><p class="mb-1"><strong>Record type</strong></p><p data-role="detail-type" class="mb-3"></p><p class="mb-1"><strong>Phase / state</strong></p><p data-role="detail-phase" class="mb-3"></p><p class="mb-1"><strong>Recorded at</strong></p><p data-role="detail-time" class="mb-3"></p><p class="mb-1"><strong>Integrity hash</strong></p><p data-role="detail-hash" class="font-monospace text-break mb-3"></p><p class="mb-1"><strong>Safe diagnostic summary</strong></p><p data-role="detail-summary" class="mb-3"></p><div id="artifact_evidence_reference_links"><h3 class="h5 mb-2">Authorised references</h3><div id="restricted_retrieval_link_list" class="services-list mb-3"><a href="#protected-evidence-reference" data-action="restricted-retrieval"><i class="bi bi-box-arrow-up-right me-2"></i>Open restricted evidence reference</a><a href="#protected-artifact-reference" data-action="restricted-retrieval"><i class="bi bi-box-arrow-up-right me-2"></i>Open authorised artifact reference</a></div><div id="retrieval_link_failure" role="alert" class="alert alert-secondary d-none mb-0">
+                  This retrieval reference is unavailable or has expired. Refresh evidence to request a current authorised reference.
+                </div></div></div></div></div></div></div><div data-state="loading" class="d-none"><div role="status" class="alert alert-secondary"><i class="bi bi-hourglass-split me-2"></i>Loading authorised evidence manifest</div><div class="portfolio-info mb-4"><p class="placeholder-glow mb-2"><span class="placeholder col-4"></span></p><p class="placeholder-glow mb-0"><span class="placeholder col-8"></span></p></div><div class="portfolio-description"><p class="placeholder-glow"><span class="placeholder col-12"></span></p><p class="placeholder-glow"><span class="placeholder col-10"></span></p><p class="placeholder-glow mb-0"><span class="placeholder col-11"></span></p></div></div><div data-state="empty" class="d-none"><div class="portfolio-info"><h3>No authorised evidence available</h3><p>No authorised evidence is currently available for this execution.</p><button type="button" data-action="refresh-evidence" class="btn btn-primary"><i class="bi bi-arrow-clockwise me-1"></i>Refresh Evidence</button></div></div><div data-state="error" class="d-none"><div id="controlled_error_alert" role="alert" class="alert alert-danger"><h4 class="alert-heading">Evidence manifest unavailable</h4><p class="mb-2">We could not retrieve authorised evidence at this time. No sensitive details are shown.</p><p class="mb-0"><strong>Code:</strong> EVIDENCE_MANIFEST_UNAVAILABLE   <strong>Trace ID:</strong> <span class="font-monospace">trc-6c9a17e3</span></p></div></div><div id="access_denied_message" data-state="access-denied" role="alert" class="alert alert-danger d-none"><h4 class="alert-heading">Access unavailable</h4><p class="mb-3">This execution evidence is unavailable for your current access context.</p><a href="#" data-action="history-back" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i>Back to Migration Status</a></div></div></section><section id="screen-SCR_009" data-role="screen" data-screen-id="SCR_009" class="section position-relative py-0 min-vh-100 overflow-hidden"><div aria-hidden="true" class="container py-5 opacity-50 pe-none"><div class="section-title mb-4"><h2>Migration execution</h2><p>Technical execution status and authorised evidence only. This view does not provide business, release, or production approval controls.</p></div><div class="row gy-4"><div class="col-lg-8"><div class="portfolio-info"><h3>Execution status</h3><ul><li><strong>Execution ID</strong>: MIG-2025-004281</li><li><strong>Persisted state</strong>: Transforming</li><li><strong>Last safe checkpoint</strong>: Checkpoint 14 retained</li><li><strong>Correlation ID</strong>: corr-7f3a91d2</li></ul></div></div><div class="col-lg-4"><div class="portfolio-description"><h2>Active migration work</h2><p>Authorised execution activity is in progress. Phase outcomes and evidence appear when persisted by the Migration Orchestrator.</p></div></div></div></div><div aria-hidden="true" class="position-fixed top-0 start-0 w-100 h-100 bg-dark opacity-50"></div><div data-state="default" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-end align-items-md-center justify-content-center p-0 p-md-4"><div id="cancel_migration_dialog" role="dialog" aria-modal="true" aria-labelledby="cancel_migration_title" aria-describedby="cancellation_impact_message" class="modal-dialog modal-lg w-100 m-0 m-md-auto"><div class="modal-content border-0 rounded shadow"><div class="modal-body p-4 p-md-5"><div class="d-flex align-items-start mb-4"><div id="cancellation_warning_icon" aria-hidden="true" class="flex-shrink-0 me-3 text-danger"><i class="bi bi-exclamation-triangle-fill fs-2"></i></div><div><h2 id="cancel_migration_title" class="h3 mb-2">Confirm cancellation</h2><p id="cancellation_impact_message" class="mb-0">Cancellation stops new scheduling, propagates termination to active work, preserves the last safe checkpoint, and records workspace cleanup or quarantine evidence.</p></div></div><div class="portfolio-info mb-4"><h3 class="h6 mb-3">Verify execution</h3><ul class="mb-0"><li id="execution_id_display-3"><strong>Execution ID</strong>: MIG-2025-004281</li><li id="execution_state_display"><strong>Current persisted state</strong>: Transforming</li></ul></div><div id="cancellation_submission_error" role="alert" class="alert alert-danger d-none">
+            Cancellation could not be requested. Your reason has been retained. Please try again, or dismiss to return to the execution status.
+          </div><div class="mb-2"><label id="cancellation_reason_label" for="cancellation_reason_input" class="form-label fw-semibold">Cancellation reason <span class="text-danger">*</span></label><textarea id="cancellation_reason_input-2" name="cancellation_reason" rows="5" maxlength="500" aria-describedby="cancellation_reason_counter cancellation_validation_message" placeholder="Describe why this migration should be cancelled." class="form-control"></textarea></div><div class="d-flex justify-content-between align-items-center mb-3"><small class="text-muted">Required. This reason is retained only after a cancellation request is accepted.</small><small id="cancellation_reason_counter" class="text-muted text-nowrap ms-3">0 / 500</small></div><div id="cancellation_validation_message" role="alert" class="text-danger small d-none">
+            Enter a meaningful cancellation reason before confirming.
+          </div></div><div class="modal-footer d-flex justify-content-between p-4 p-md-5 pt-0 border-0"><button id="dismiss_cancellation_button" type="button" data-action="navigate" data-target-screen="screen-SCR_006" class="btn btn-outline-secondary">
+            Dismiss
+          </button><button id="confirm_cancellation_button" type="button" disabled aria-disabled="true" data-action="navigate" data-target-screen="screen-SCR_006" class="btn text-white">
+            Confirm cancellation
+          </button></div></div></div></div><div data-state="empty" class="d-none position-fixed top-0 start-0 w-100 h-100 d-flex align-items-end align-items-md-center justify-content-center p-0 p-md-4"><div class="modal-dialog modal-lg w-100 m-0 m-md-auto"><div class="modal-content border-0 rounded shadow"><div class="modal-body p-4 p-md-5"><div class="d-flex align-items-start"><i aria-hidden="true" class="bi bi-info-circle-fill text-warning fs-2 me-3"></i><div><h2 class="h3">Migration execution unavailable</h2><p class="mb-0">The migration execution context is unavailable, so cancellation cannot be requested.</p></div></div></div><div class="modal-footer justify-content-start p-4 p-md-5 pt-0 border-0"><button type="button" data-action="navigate" data-target-screen="screen-SCR_006" class="btn btn-outline-secondary">Dismiss</button></div></div></div></div><div data-state="loading" class="d-none position-fixed top-0 start-0 w-100 h-100 d-flex align-items-end align-items-md-center justify-content-center p-0 p-md-4"><div class="modal-dialog modal-lg w-100 m-0 m-md-auto"><div class="modal-content border-0 rounded shadow"><div class="modal-body p-4 p-md-5"><div class="d-flex align-items-center"><span role="status" aria-hidden="true" class="spinner-border text-danger me-3"></span><div><h2 class="h3 mb-1">Submitting cancellation request</h2><p role="status" class="mb-0">Your cancellation request is being submitted. Please wait.</p></div></div></div><div class="modal-footer d-flex justify-content-between p-4 p-md-5 pt-0 border-0"><button type="button" disabled class="btn btn-outline-secondary">Dismiss</button><button type="button" disabled id="i9quqf9" class="btn text-white"><span aria-hidden="true" class="spinner-border spinner-border-sm me-2"></span>Confirm cancellation
+          </button></div></div></div></div><div data-state="error" class="d-none position-fixed top-0 start-0 w-100 h-100 d-flex align-items-end align-items-md-center justify-content-center p-0 p-md-4"><div class="modal-dialog modal-lg w-100 m-0 m-md-auto"><div class="modal-content border-0 rounded shadow"><div class="modal-body p-4 p-md-5"><div role="alert" class="alert alert-danger mb-0"><h2 class="h5 alert-heading">Cancellation cannot be requested</h2><p class="mb-1">You are not permitted to cancel this execution, or the execution is no longer available for cancellation.</p><small>Trace ID: trc-91c7a4e8</small></div></div><div class="modal-footer justify-content-start p-4 p-md-5 pt-0 border-0"><button type="button" data-action="navigate" data-target-screen="screen-SCR_006" class="btn btn-outline-secondary">Dismiss</button></div></div></div></div></section></div></div><div id="codex-root-2"></div></div><div id="codex-root-3"></div></div><div id="codex-root-4"></div></div><div id="codex-root-5"></div></div><div id="codex-root-6"></div></body></body></html>
+@@@
+(function () {
+  const RUNTIME_KEY = '__codexUiRuntime';
+  const prev = window[RUNTIME_KEY];
+  if (prev && typeof prev.cleanup === 'function') {
+    try { prev.cleanup(); } catch {}
+  }
+
+  const state = {
+    handlersBound: false,
+    currentTheme: 'light',
+    listeners: []
+  };
+
+  function on(target, type, handler, options) {
+    target.addEventListener(type, handler, options);
+    state.listeners.push(function () {
+      target.removeEventListener(type, handler, options);
+    });
+  }
+
+  function qsa(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  function setTheme(theme) {
+    const rootEl = document.body || document.documentElement;
+    state.currentTheme = theme === 'dark' ? 'dark' : 'light';
+    rootEl.setAttribute('data-theme', state.currentTheme);
+  }
+
+  function scrollToScreen(screenId) {
+    if (!screenId) return;
+    const el = document.getElementById(screenId);
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch { el.scrollIntoView(true); }
+  }
+
+  function openDrawer(drawerId) {
+    const drawer = document.getElementById(drawerId);
+    const backdrop = document.getElementById(drawerId + '-backdrop');
+    if (!drawer || !backdrop) return;
+    drawer.classList.remove('d-none');
+    backdrop.classList.remove('d-none');
+    drawer.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeDrawer(drawerId) {
+    const drawer = document.getElementById(drawerId);
+    const backdrop = document.getElementById(drawerId + '-backdrop');
+    if (!drawer || !backdrop) return;
+    drawer.classList.add('d-none');
+    backdrop.classList.add('d-none');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  function closeAllDrawers() {
+    const drawers = qsa('.cdx-drawer');
+    for (const drawer of drawers) {
+      if (!drawer || !drawer.id) continue;
+      closeDrawer(drawer.id);
+    }
+  }
+
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    const backdropId = modalId + '-backdrop';
+    let backdrop = document.getElementById(backdropId);
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = backdropId;
+      backdrop.className = 'cdx-drawer-backdrop';
+      backdrop.setAttribute('data-action', 'modal-close');
+      backdrop.setAttribute('data-target-modal', modalId);
+      document.body.appendChild(backdrop);
+    }
+    modal.classList.remove('d-none');
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.style.display = 'block';
+    backdrop.classList.remove('d-none');
+  }
+
+  function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    const backdrop = document.getElementById(modalId + '-backdrop');
+    if (modal) {
+      modal.classList.add('d-none');
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      modal.style.display = 'none';
+    }
+    if (backdrop) {
+      backdrop.classList.add('d-none');
+    }
+  }
+
+  function closeAllModals() {
+    const modals = qsa('[data-role="modal"], .modal');
+    for (const modal of modals) {
+      if (!modal || !modal.id) continue;
+      closeModal(modal.id);
+    }
+  }
+
+  function bindGlobalHandlers() {
+    if (state.handlersBound) return;
+    state.handlersBound = true;
+
+    on(document, 'click', function (e) {
+      const nav = e.target.closest('[data-action="navigate"]');
+      if (nav) {
+        e.preventDefault();
+        const target = nav.getAttribute('data-target-screen');
+        if (target) scrollToScreen(target);
+        return;
+      }
+
+      const theme = e.target.closest('[data-role="theme-toggle"]');
+      if (theme) {
+        e.preventDefault();
+        setTheme(state.currentTheme === 'dark' ? 'light' : 'dark');
+        return;
+      }
+
+      const drawerOpen = e.target.closest('[data-action="drawer-open"]');
+      if (drawerOpen) {
+        e.preventDefault();
+        const id = drawerOpen.getAttribute('data-target-drawer');
+        if (id) openDrawer(id);
+        return;
+      }
+
+      const drawerClose = e.target.closest('[data-action="drawer-close"]');
+      if (drawerClose) {
+        e.preventDefault();
+        const id = drawerClose.getAttribute('data-target-drawer');
+        if (id) closeDrawer(id);
+        return;
+      }
+
+      const modalOpen = e.target.closest('[data-action="modal-open"]');
+      if (modalOpen) {
+        e.preventDefault();
+        const id = modalOpen.getAttribute('data-target-modal');
+        if (id) openModal(id);
+        return;
+      }
+
+      const modalClose = e.target.closest('[data-action="modal-close"]');
+      if (modalClose) {
+        e.preventDefault();
+        const id = modalClose.getAttribute('data-target-modal');
+        if (id) closeModal(id);
+        return;
+      }
+    });
+
+    on(document, 'keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      closeAllDrawers();
+      closeAllModals();
+    });
+  }
+
+  function init() {
+    const root = document.body || document.documentElement;
+    if (!root) return;
+
+    root.style.setProperty('--primary-color', "neutral blue primary");
+    root.style.setProperty('--secondary-color', "neutral gray secondary");
+    root.style.setProperty('--bs-primary', "neutral blue primary");
+    root.style.setProperty('--bs-secondary', "neutral gray secondary");
+
+    setTheme("light");
+    bindGlobalHandlers();
+
+    // Single-page mode: ensure all screens are visible (legacy HTML may include d-none).
+    const screens = qsa('section[data-role="screen"]');
+    for (const screen of screens) {
+      if (!screen) continue;
+      screen.classList.remove('d-none');
+    }
+
+    closeAllDrawers();
+    closeAllModals();
+
+    // Screen-local scripts extracted from sections
+    (function () {
+    (function () {
+      const root = document.getElementById("screen-SCR_001");
+      if (!root || root.dataset.bound === "1") return;
+      root.dataset.bound = "1";
+    
+      const form = root.querySelector("#migration_submission_form");
+      const provider = root.querySelector("#source_provider_selector");
+      const profile = root.querySelector("#execution_profile_selector");
+      const version = root.querySelector("#execution_profile_version_display");
+      const start = root.querySelector("#start_migration_button");
+      const confirmation = root.querySelector("#submission_confirmation");
+      const panels = root.querySelectorAll("[data-provider-panel]");
+    
+      function updateForm() {
+        const selectedProvider = provider.value;
+        panels.forEach(function (panel) {
+          panel.classList.toggle("d-none", panel.dataset.providerPanel !== selectedProvider);
+        });
+    
+        if (profile.value === "standard") version.value = "v3.4.0";
+        else if (profile.value === "validated") version.value = "v2.8.1";
+        else if (profile.value === "archival") version.value = "v1.6.3";
+        else version.value = "Select a profile to resolve";
+    
+        let sourceReady = false;
+        if (selectedProvider === "github") {
+          sourceReady = !!root.querySelector("#github_repository_reference").value.trim() && !!root.querySelector("#credential_reference_selector").value;
+        } else if (selectedProvider === "bundle") {
+          sourceReady = !!root.querySelector("#git_bundle_reference").value.trim();
+        } else if (selectedProvider === "approved") {
+          sourceReady = !!root.querySelector("#provider_source_reference_input").value.trim();
+        } else if (selectedProvider === "local") {
+          sourceReady = !!root.querySelector("#local_upload_input").files.length;
+        }
+    
+        start.disabled = !(sourceReady && profile.value);
+      }
+    
+      root.addEventListener("change", function (event) {
+        if (event.target.matches("#source_provider_selector, #execution_profile_selector, #credential_reference_selector, #local_upload_input")) updateForm();
+      });
+    
+      root.addEventListener("input", function (event) {
+        if (event.target.matches("#github_repository_reference, #git_bundle_reference, #provider_source_reference_input")) updateForm();
+      });
+    
+      root.addEventListener("click", function (event) {
+        const clearButton = event.target.closest("[data-action='clear-form']");
+        if (!clearButton) return;
+        form.reset();
+        confirmation.classList.add("d-none");
+        updateForm();
+      });
+    
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (start.disabled) return;
+        confirmation.classList.remove("d-none");
+      });
+    
+      updateForm();
+    })();
+    })();
+    
+    (function () {
+    (function () {
+      const root = document.getElementById("screen-SCR_004");
+      if (!root || root.dataset.bound === "1") return;
+      root.dataset.bound = "1";
+    
+      const filter = root.querySelector('[data-role="evidence-filter"]');
+      const search = root.querySelector('[data-role="evidence-search"]');
+      const rows = Array.from(root.querySelectorAll("#evidence_records_table tbody tr"));
+      const filteredEmpty = root.querySelector("#filtered_empty_message");
+      const recordEmpty = root.querySelector('[data-role="record-empty"]');
+      const recordDetail = root.querySelector('[data-role="record-detail"]');
+    
+      function applyFilters() {
+        const category = filter.value;
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        rows.forEach(function (row) {
+          const matchesCategory = category === "all" || row.dataset.recordCategory === category;
+          const matchesSearch = !query || row.dataset.recordSearch.toLowerCase().indexOf(query) > -1;
+          const show = matchesCategory && matchesSearch;
+          row.classList.toggle("d-none", !show);
+          if (show) visible++;
+        });
+        filteredEmpty.classList.toggle("d-none", visible !== 0);
+      }
+    
+      function selectRecord(row) {
+        recordEmpty.classList.add("d-none");
+        recordDetail.classList.remove("d-none");
+        recordDetail.querySelector('[data-role="detail-id"]').textContent = row.dataset.recordId;
+        recordDetail.querySelector('[data-role="detail-type"]').textContent = row.dataset.recordType;
+        recordDetail.querySelector('[data-role="detail-phase"]').textContent = row.dataset.recordPhase;
+        recordDetail.querySelector('[data-role="detail-time"]').textContent = row.dataset.recordTime;
+        recordDetail.querySelector('[data-role="detail-hash"]').textContent = row.dataset.recordHash;
+        recordDetail.querySelector('[data-role="detail-summary"]').textContent = row.dataset.recordSummary;
+        rows.forEach(function (item) { item.classList.remove("table-active"); });
+        row.classList.add("table-active");
+      }
+    
+      filter.addEventListener("change", applyFilters);
+      search.addEventListener("input", applyFilters);
+    
+      root.addEventListener("click", function (event) {
+        const action = event.target.closest("[data-action]");
+        if (!action) return;
+    
+        if (action.dataset.action === "select-record") {
+          selectRecord(action.closest("tr"));
+        }
+    
+        if (action.dataset.action === "clear-filters") {
+          filter.value = "all";
+          search.value = "";
+          applyFilters();
+        }
+    
+        if (action.dataset.action === "copy-hash") {
+          const value = action.dataset.copyValue;
+          const status = root.querySelector("#copy_hash_status");
+          const input = document.createElement("textarea");
+          input.value = value;
+          input.setAttribute("readonly", "");
+          input.style.position = "absolute";
+          input.style.left = "-9999px";
+          root.appendChild(input);
+          input.select();
+          try {
+            document.execCommand("copy");
+            status.textContent = "Copied";
+          } catch (e) {
+            status.textContent = "Copy unavailable";
+          }
+          root.removeChild(input);
+        }
+    
+        if (action.dataset.action === "restricted-retrieval") {
+          event.preventDefault();
+          root.querySelector("#retrieval_link_failure").classList.remove("d-none");
+        }
+    
+        if (action.dataset.action === "history-back") {
+          event.preventDefault();
+          if (window.history.length > 1) window.history.back();
+        }
+      });
+    })();
+    })();
+    
+    (function () {
+    (function () {
+      const root = document.getElementById("screen-SCR_009");
+      if (!root || root.dataset.bound === "1") return;
+      root.dataset.bound = "1";
+    
+      const input = root.querySelector("#cancellation_reason_input");
+      const counter = root.querySelector("#cancellation_reason_counter");
+      const confirmButton = root.querySelector("#confirm_cancellation_button");
+      const validation = root.querySelector("#cancellation_validation_message");
+      const maxLength = Number(input.getAttribute("maxlength")) || 500;
+    
+      function updateReasonState(showValidation) {
+        const value = input.value;
+        const meaningful = value.trim().length > 0;
+        const withinLimit = value.length <= maxLength;
+    
+        counter.textContent = value.length + " / " + maxLength;
+        confirmButton.disabled = !meaningful || !withinLimit;
+        confirmButton.setAttribute("aria-disabled", String(!meaningful || !withinLimit));
+    
+        if (showValidation && (!meaningful || !withinLimit)) {
+          validation.textContent = withinLimit ? "Enter a meaningful cancellation reason before confirming." : "The cancellation reason must not exceed " + maxLength + " characters.";
+          validation.classList.remove("d-none");
+        } else {
+          validation.classList.add("d-none");
+        }
+      }
+    
+      root.addEventListener("input", function (event) {
+        if (event.target === input) updateReasonState(false);
+      });
+    
+      root.addEventListener("focusout", function (event) {
+        if (event.target === input) updateReasonState(true);
+      });
+    
+      root.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          root.querySelector("#dismiss_cancellation_button").click();
+        }
+      });
+    
+      updateReasonState(false);
+    })();
+    })();
+    
+    
+  }
+
+  function cleanup() {
+    while (state.listeners.length) {
+      const off = state.listeners.pop();
+      try { off && off(); } catch {}
+    }
+    state.handlersBound = false;
+  }
+
+  window[RUNTIME_KEY] = { cleanup: cleanup };
+
+  init();
+})();

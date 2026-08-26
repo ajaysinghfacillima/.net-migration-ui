@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.0",
+  "useCaseId": "UC_001",
+  "useCaseName": "Submit Migration Source",
+  "actor": "Authorised Requestor",
+  "description": "Select a supported source channel, provide the required source reference, choose an approved execution profile, and create a migration execution.",
+  "relatedScreenIds": ["SCR_001"],
+  "relatedApiIds": ["API_001", "API_006", "API_007"],
+  "frontendImplementationReferences": [
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "SCR001Screen",
+      "lineHint": 77,
+      "referenceType": "screen_component",
+      "screenId": "SCR_001",
+      "requirement": "Primary screen component implementing the migration source submission form for UC_001"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "fetchSubmissionOptions",
+      "lineHint": 107,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_001",
+      "requirement": "Load enabled source providers, credential references, and approved execution profile/version options on screen mount"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "createMigration",
+      "lineHint": 286,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_001",
+      "requirement": "Submit migration request with idempotency key and correlation identifier via API_001"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "clearMigrationError",
+      "lineHint": 147,
+      "referenceType": "action_dispatch",
+      "screenId": "SCR_001",
+      "requirement": "Clear prior migration error state before new submission attempt"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "clearMigrationState",
+      "lineHint": 314,
+      "referenceType": "action_dispatch",
+      "screenId": "SCR_001",
+      "requirement": "Reset migration state after successful submission and navigation to execution status"
+    },
+    {
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "FieldErrors",
+      "lineHint": 57,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Track per-field validation errors for inline validation display"
+    },
+    {
+      "filePath": "src/features/migration/services/migrationService.ts",
+      "symbolName": "createMigration",
+      "lineHint": 93,
+      "referenceType": "service_function",
+      "screenId": "SCR_001",
+      "requirement": "Service orchestrating migration creation: dispatches request/success/failure actions, calls createMigrationApi with idempotency key"
+    },
+    {
+      "filePath": "src/features/migration/services/migrationService.ts",
+      "symbolName": "extractFieldErrors",
+      "lineHint": 21,
+      "referenceType": "helper_function",
+      "screenId": "SCR_001",
+      "requirement": "Extract field-level validation errors from API 400 response for inline form display"
+    },
+    {
+      "filePath": "src/features/migration/services/submissionOptionsService.ts",
+      "symbolName": "fetchSubmissionOptions",
+      "lineHint": 19,
+      "referenceType": "service_function",
+      "screenId": "SCR_001",
+      "requirement": "Fetch available providers, profiles, and credential references via API_007 for screen bootstrap"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "createMigrationApi",
+      "lineHint": 24,
+      "referenceType": "api_call",
+      "screenId": "SCR_001",
+      "requirement": "POST /api/migrations - Create migration execution with Idempotency-Key and X-Correlation-ID headers"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "getSubmissionOptionsApi",
+      "lineHint": 143,
+      "referenceType": "api_call",
+      "screenId": "SCR_001",
+      "requirement": "GET /api/migrations/options - Load enabled source providers and approved execution profiles"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "createMigrationRequest",
+      "lineHint": 51,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Set loading/submitting state when migration creation begins"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "createMigrationSuccess",
+      "lineHint": 61,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Store executionId, state, repositoryFingerprint, idempotencyKey, traceId on successful submission"
+    },
+    {
+      "filePath": "src/features/migration/store/migrationSlice.ts",
+      "symbolName": "createMigrationFailure",
+      "lineHint": 67,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Store error info including field errors, message, code, traceId on submission failure"
+    },
+    {
+      "filePath": "src/features/migration/store/submissionOptionsSlice.ts",
+      "symbolName": "fetchOptionsRequest",
+      "lineHint": 22,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Set loading state when fetching submission bootstrap options"
+    },
+    {
+      "filePath": "src/features/migration/store/submissionOptionsSlice.ts",
+      "symbolName": "fetchOptionsSuccess",
+      "lineHint": 26,
+      "referenceType": "redux_action",
+      "screenId": "SCR_001",
+      "requirement": "Store enabled providers, profiles, and credential references for form population"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "CreateMigrationRequest",
+      "lineHint": 402,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Request payload type for API_001 POST /api/migrations including source, profile, and artifact name"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "SubmissionOptions",
+      "lineHint": 495,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Type for API_007 response containing enabled providers, profiles, and credential references"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "SourceProviderType",
+      "lineHint": 6,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "Union type for source provider channels: localUpload, github, gitBundle, registeredProvider"
+    },
+    {
+      "filePath": "src/features/migration/components/SourceProviderSelector.tsx",
+      "symbolName": "SourceProviderSelector",
+      "lineHint": 13,
+      "referenceType": "ui_component",
+      "screenId": "SCR_001",
+      "requirement": "Renders source provider selector with conditional provider-specific fields"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "isValidSourceReference",
+      "lineHint": 21,
+      "referenceType": "validation_function",
+      "screenId": "SCR_001",
+      "requirement": "Validate source reference format for the selected provider type"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "isValidArtifactName",
+      "lineHint": 94,
+      "referenceType": "validation_function",
+      "screenId": "SCR_001",
+      "requirement": "Validate optional requested artifact name against naming policy"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "containsProhibitedContent",
+      "lineHint": 128,
+      "referenceType": "validation_function",
+      "screenId": "SCR_001",
+      "requirement": "Detect credentials, tokens, private keys, or prohibited sensitive values in form inputs"
+    },
+    {
+      "filePath": "src/shared/hooks/useCorrelationId.ts",
+      "symbolName": "useCorrelationId",
+      "lineHint": 11,
+      "referenceType": "hook",
+      "screenId": "SCR_001",
+      "requirement": "Generate stable correlation ID for submission tracing and audit"
+    },
+    {
+      "filePath": "src/navigation/AppNavigator.tsx",
+      "symbolName": "MigrationSubmission",
+      "lineHint": 29,
+      "referenceType": "route_registration",
+      "screenId": "SCR_001",
+      "requirement": "Register SCR_001 screen at MigrationSubmission route as initial navigation target"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "uploadLocalSourceApi",
+      "lineHint": 169,
+      "referenceType": "api_call",
+      "screenId": "SCR_001",
+      "requirement": "POST /api/migration-sources/local-uploads - Upload approved local source archive and receive immutable source reference via API_006"
+    },
+    {
+      "filePath": "src/features/migration/services/localUploadService.ts",
+      "symbolName": "uploadLocalSource",
+      "lineHint": 35,
+      "referenceType": "service_function",
+      "screenId": "SCR_001",
+      "requirement": "Service wrapping uploadLocalSourceApi: uploads local source file and returns the immutable source reference for API_001 submission"
+    },
+    {
+      "filePath": "src/features/migration/services/localUploadService.ts",
+      "symbolName": "selectLocalSourceFile",
+      "lineHint": 14,
+      "referenceType": "service_function",
+      "screenId": "SCR_001",
+      "requirement": "Select a local source archive through the host-approved native document picker for API_006 upload"
+    },
+    {
+      "filePath": "src/features/migration/services/localUploadService.ts",
+      "symbolName": "validateLocalSourceFile",
+      "lineHint": 23,
+      "referenceType": "validation_function",
+      "screenId": "SCR_001",
+      "requirement": "Validate local source file extension, MIME type, and size constraints before API_006 upload"
+    },
+    {
+      "filePath": "src/features/migration/containers/MigrationSubmissionContainer.tsx",
+      "symbolName": "handleLocalUploadSelect",
+      "lineHint": 323,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_001",
+      "requirement": "Orchestrate local upload flow: select file, validate, upload via API_006, and store immutable source reference for API_001 submission"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "LocalSourceFile",
+      "lineHint": 411,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "File descriptor type for documents selected through the native picker for API_006 upload"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "LocalSourceUploadResponse",
+      "lineHint": 419,
+      "referenceType": "type_definition",
+      "screenId": "SCR_001",
+      "requirement": "API_006 response type containing the immutable sourceReference used as the local-upload value submitted to API_001"
+    }
+  ]
+}

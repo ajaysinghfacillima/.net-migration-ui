@@ -1,0 +1,808 @@
+{
+  "useCaseItems": [
+    {
+      "ItemId": "UC_001",
+      "ItemKind": "use_case",
+      "Detail": {
+        "useCaseId": "UC_001",
+        "useCaseName": "Submit Migration Source",
+        "purpose": "Allow an Authorised Requestor to select a supported source channel, provide a valid source reference, and select an approved execution profile for a migration submission, subject to approved implementation decisions and persistence capabilities defined during detailed design.",
+        "actor": "Authorised Requestor",
+        "trigger": "The requestor selects Start Migration on the Migration Source Submission screen or submits an equivalent authorised API request.",
+        "preconditions": [
+          "The requestor is authenticated and authorised to create migration executions.",
+          "The selected source channel is enabled by the active execution profile.",
+          "The requestor has access to the selected source upload, repository, Git bundle, or approved provider reference.",
+          "The selected execution profile and version are approved, immutable, and available.",
+          "An Idempotency-Key request header is supplied.",
+          "The source submission complies with applicable source type, size, integrity, security, and provider-access policies.",
+          "The approved migration-execution persistence implementation is available to create and retain the execution, idempotency, source-acquisition, and audit records required by the API contract."
+        ],
+        "inputParameters": [
+          {
+            "name": "source.type",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "source.reference",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "source.provider",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "source.revision",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "source.credentialReference",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "inputCommit",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "executionProfileId",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "executionProfileVersion",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "requestedArtifactName",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "inputSource": "Migration Source Submission screen SCR_001 or an authorised API/CI-CD client using POST /api/migrations with Idempotency-Key and optional X-Correlation-ID request headers.",
+        "output": "A newly created migration execution containing executionId, Submitted state, required repository fingerprint, idempotency key, and trace identifier, or a controlled error when required persistence capability is unavailable.",
+        "mainFlow": [
+          "The requestor opens the Migration Source Submission screen and the client loads authorised provider, credential-reference display, and approved execution-profile/version options through API_007.",
+          "The system confirms that the requestor is authorised to submit a migration execution.",
+          "The requestor selects a supported source channel such as local upload, GitHub repository, Git bundle, or another enabled provider.",
+          "For local upload, the client transfers the selected package through API_006 and receives an immutable approved sourceReference; for remote providers, the requestor supplies the approved provider source reference and any source-channel-specific revision or approved credential reference.",
+          "The requestor selects an approved execution profile and profile version.",
+          "The requestor initiates the migration request.",
+          "The system validates the request structure, source-channel requirements, execution-profile selection, and Idempotency-Key request header.",
+          "The system validates that the selected provider is enabled and that the requestor is authorised to access the selected source.",
+          "The system allocates a provisional execution identifier for source acquisition; this identifier is used as the required parent reference for source-acquisition persistence and is not returned as a successful submission until all required submission records are committed.",
+          "The Source Acquisition Adapter creates or resolves an immutable source package or source reference for the provisional execution identifier, captures non-secret acquisition evidence, resolves the immutable revision where applicable, and calculates the repository fingerprint.",
+          "The system validates that the approved persistence implementation can durably retain the execution identity, repository fingerprint, profile and version, idempotency decision, source-acquisition metadata, and required audit association.",
+          "The system creates the MigrationExecution record in Submitted state using the required repository fingerprint and associates the persisted source-acquisition metadata and idempotency decision with the execution through the approved persistence implementation.",
+          "The system records the submission, requester identity, source channel, profile selection, idempotency decision, and correlation identifier in audit and observability records.",
+          "The system returns the execution identifier, Submitted state, required repository fingerprint, idempotency key, and trace identifier.",
+          "The client navigates to the Migration Execution Status screen using the returned executionId."
+        ],
+        "alternativeFlow": [
+          "For a local upload, the requestor selects or drag-and-drops an approved source package; the system uploads, validates, and normalises the package without accessing arbitrary paths on the requestor\u0027s local device.",
+          "For a GitHub source, the requestor selects an approved repository and optional branch, tag, or commit; the system uses an approved delegated connection or credential reference to resolve and acquire the selected revision.",
+          "For another enabled source provider, the requestor supplies the provider-specific source reference exposed by the user interface; the registered provider adapter acquires and normalises the source into the common immutable source contract.",
+          "When an Idempotency-Key has already been used for a submission, the system returns the API contract\u0027s duplicate-submission response and does not create a duplicate execution.",
+          "When no revision is supplied for a repository source, the system resolves the provider\u0027s selected revision and records the immutable resolved revision for reproducibility."
+        ],
+        "exceptionFlow": [
+          "If the requestor is not authenticated, the system rejects the request without creating an execution.",
+          "If the requestor lacks submission permission or source access permission, the system rejects the request and records an access-denied audit event.",
+          "If the source type, provider, reference, execution profile, profile version, or Idempotency-Key request header is invalid or missing, the system returns a controlled validation error.",
+          "If the selected provider is disabled, unsupported, or not authorised by the execution profile, the system rejects the request.",
+          "If source acquisition fails because the repository is inaccessible, authentication fails, the requested revision cannot be resolved, the upload is incomplete, or integrity validation fails, the system records controlled failure evidence and does not schedule migration processing.",
+          "If the source violates malware, prohibited-content, secret, size, type, or source-submission policy, the system rejects or quarantines the source and records the security finding.",
+          "If a duplicate submission is detected for an Idempotency-Key, the system returns the API contract\u0027s controlled duplicate-submission response and prevents duplicate execution, patching, commit creation, and artifact publication.",
+          "If the approved execution, idempotency, source-acquisition, or audit persistence capability is unavailable, the system returns a controlled system error with a trace identifier and does not report a successful submission.",
+          "If persistence or audit recording fails, the system returns a controlled system error with a trace identifier and does not report a successful submission."
+        ],
+        "validationRules": [
+          "source.type must identify a source channel enabled by the selected execution profile.",
+          "source.reference is mandatory and must conform to the selected source provider\u0027s reference format.",
+          "source.provider, when supplied, must match a registered enabled provider.",
+          "source.revision, when supplied, must be valid for the selected provider and source reference.",
+          "source.credentialReference, when supplied, must identify an approved delegated connection or secret reference; raw credentials are not accepted.",
+          "inputCommit, when supplied for a repository source and a provider-resolved immutable revision is available, must equal that resolved immutable revision; otherwise the request must be rejected.",
+          "executionProfileId and executionProfileVersion must identify an approved immutable execution profile.",
+          "Idempotency-Key must be supplied as a request header and must not be included in the request body.",
+          "X-Correlation-ID, when supplied, must be provided as a request header and must not be included in the request body.",
+          "The approved persistence implementation must support durable execution identity, repository fingerprint, execution profile and version, idempotency, source-acquisition, and audit records before a successful submission can be returned.",
+          "requestedArtifactName, when supplied, must comply with configured artifact naming policy.",
+          "The request must contain no raw secrets, private keys, tokens, credentials, or prohibited sensitive values.",
+          "The source package or acquired repository revision must satisfy configured source type, size, integrity, provider-access, malware, and prohibited-content controls."
+        ],
+        "businessRules": [
+          "Only an Authorised Requestor may create a migration execution.",
+          "The requestor must select exactly one source channel for each migration execution.",
+          "Direct server-side access to arbitrary paths on a requestor\u0027s local computer is prohibited; local source must be transferred through the approved upload flow.",
+          "GitHub and other remote sources must be acquired only through approved provider connections, delegated authorisation, or approved credential references.",
+          "Original source must be preserved as immutable input; migration changes occur only in an isolated writable workspace after submission.",
+          "Provider-specific source acquisition must be normalised into a common immutable source package or reference before downstream ingestion.",
+          "Each execution must use an approved immutable execution profile and execution-profile version.",
+          "The system must prevent duplicate active executions and duplicate artifact publication through approved idempotency controls.",
+          "Raw provider credentials must not be persisted in the execution request, source package, logs, prompts, artifacts, or evidence.",
+          "A successful submission creates a technical migration execution only; it does not grant business acceptance, UAT approval, security approval, operational acceptance, production release approval, production activation, or rollback authority.",
+          "The system must return user-safe errors without exposing sensitive technical, provider, credential, or source-content details."
+        ],
+        "databaseTablesUsed": [
+          "MigrationExecution",
+          "ExecutionCancellationRequest"
+        ],
+        "externalServicesUsed": [
+          "Source Acquisition Adapter",
+          "API_007 migration submission configuration bootstrap",
+          "API_006 approved local upload/source-acquisition service",
+          "GitHub provider adapter when GitHub is selected",
+          "Registered approved source-provider adapter when another provider is selected",
+          "Identity and authorisation service",
+          "Execution Profile and Policy Catalogue",
+          "Approved migration-execution, idempotency, source-acquisition, and audit persistence implementation",
+          "Observability and Audit service"
+        ],
+        "methodsRequired": [
+          "UploadAndValidateLocalSourcePackage(file, requesterIdentity)",
+          "GetMigrationSubmissionOptions(requesterIdentity)",
+          "ValidateSubmissionRequest(request)",
+          "AuthorizeMigrationSubmission(requesterIdentity)",
+          "ValidateExecutionProfile(executionProfileId, executionProfileVersion)",
+          "ValidateSourceProvider(sourceType, provider, executionProfile)",
+          "AllocateProvisionalExecutionIdentity()",
+          "AcquireAndNormalizeSource(source, provisionalExecutionId, requesterIdentity)",
+          "ValidateSourceIntegrityAndPolicy(sourcePackage)",
+          "ResolveImmutableRevision(sourceReference, requestedRevision)",
+          "ValidateInputCommitMatchesResolvedRevision(inputCommit, resolvedRevision)",
+          "ValidateSubmissionPersistenceCapability()",
+          "CreateMigrationExecution(executionRequest)",
+          "RecordSourceAcquisitionEvidence(executionId, acquisitionMetadata)",
+          "RecordSubmissionAuditEvent(executionId, requesterIdentity, correlationId)",
+          "CreateControlledErrorResponse(code, message, traceId)"
+        ],
+        "configurationRequired": [
+          "Enabled source types and registered source-provider adapters.",
+          "Local upload file type, size, integrity, and quarantine policies.",
+          "Approved provider connection, delegated-authorisation, credential-reference, and network-egress configuration.",
+          "Approved execution profiles, profile versions, support classifications, recipes, validation requirements, and policy boundaries.",
+          "Idempotency key retention, duplicate detection, execution lineage, and publication-lock configuration.",
+          "Approved durable persistence implementation for migration execution, idempotency, source-acquisition evidence, and audit association.",
+          "Artifact naming policy.",
+          "Authentication, authorisation, requester-role, and cancellation-permission policies.",
+          "Source scanning, secret filtering, malware detection, prohibited-content, and source-submission policies.",
+          "Correlation, audit logging, telemetry redaction, evidence storage, and retention configuration."
+        ],
+        "loggingRequired": "Record a correlated audit and observability event for every submission attempt, including requester identity, source type, provider identifier, non-secret source reference metadata, requested and resolved revision where available, execution-profile identifier and version, idempotency decision, execution identifier where created, state transition, acquisition outcome, validation failures, access decisions, trace identifier, and controlled error code. Do not log raw credentials, tokens, private keys, sensitive source content, or prohibited data.",
+        "retryRequirement": "Submission creation is subject to the Idempotency-Key request header. Retry only transient source-acquisition, provider transport, or persistence failures according to the approved execution profile. Authentication, authorisation, invalid request, unsupported provider, policy rejection, integrity failure, prohibited-content, malformed source, duplicate submission, inconsistent inputCommit and resolved revision, and unavailable required persistence capability are non-retryable until the request, implementation, or governing policy is corrected.",
+        "transactionRequirement": "A successful submission requires durable persistence of the MigrationExecution record, idempotency decision, source-acquisition association, and required audit association. The detailed persistence design must confirm whether these records are committed atomically or through an approved recoverable consistency mechanism; until an approved implementation provides the required durable records and consistency guarantees, the system must fail submission with a controlled error rather than report success.",
+        "sampleInput": {
+          "source": {
+            "type": "github",
+            "provider": "github",
+            "reference": "github.com/organisation/legacy-order-service",
+            "revision": "7e4d3a7f5d90e37c0a2d0b0e8a9302c9d7cb914f",
+            "credentialReference": "github-connection-migration-requestor"
+          },
+          "inputCommit": "7e4d3a7f5d90e37c0a2d0b0e8a9302c9d7cb914f",
+          "executionProfileId": "dotnet10-webapi-standard",
+          "executionProfileVersion": "1.0",
+          "requestedArtifactName": "legacy-order-service-net10"
+        },
+        "sampleOutput": {
+          "executionId": "c8b044d1-13cd-4cdb-a64c-c438036cc452",
+          "state": "Submitted",
+          "repositoryFingerprint": "sha256:8d8a578db1f0444620cebb54eebcc3d0ff2bdcafaf95de8bafde22dcfe6fd8c1",
+          "idempotencyKey": "b4e7075d-71cf-4b1d-a01f-8fd15fd4d10b",
+          "traceId": "9f5ffeb5-32fd-45b2-9693-d5f6aa777315"
+        }
+      }
+    },
+    {
+      "ItemId": "UC_002",
+      "ItemKind": "use_case",
+      "Detail": {
+        "useCaseId": "UC_002",
+        "useCaseName": "View Migration Execution Status",
+        "purpose": "Allow an authorised requestor, execution owner, operations user, or audit user to retrieve persisted migration execution state, phase outcomes, findings, artifact references, evidence reference, execution identity, profile, retry lineage, timestamps, terminal result, and authorised cancellation information without modifying the execution.",
+        "actor": "Authorised Requestor or Authorised Operational/Audit Role",
+        "trigger": "The actor opens the Migration Execution Status screen or requests GET /api/migrations/{executionId}.",
+        "preconditions": [
+          "The actor is authenticated through the approved identity mechanism.",
+          "The actor has permission to view the requested migration execution.",
+          "The execution identifier identifies an existing migration execution.",
+          "Migration execution status persistence includes repositoryFingerprint, inputCommit, executionProfileId, executionProfileVersion, state, stateVersion, retry lineage, createdAt, updatedAt, terminalReason, version, etag, phase results, findings, artifact references, and evidence reference.",
+          "Cancellation-request information, where applicable, has been persisted by the cancellation workflow in mig.MigrationExecution and mig.ExecutionCancellationRequest."
+        ],
+        "inputParameters": [
+          {
+            "name": "executionId",
+            "type": "UUID",
+            "required": true
+          },
+          {
+            "name": "X-Correlation-ID",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "inputSource": "Migration Execution Status screen SCR_002 or authenticated GET /api/migrations/{executionId} request through API_002, with correlationId bound to the optional X-Correlation-ID request header.",
+        "output": "An authorised execution-status response containing execution identity, repository fingerprint, input commit where applicable, execution profile identifier and version, current state and state version, retry lineage, timestamps, terminal reason where applicable, phase results, findings, authorised artifact references, evidence reference, cancellation information, version, etag, and correlation identifier.",
+        "mainFlow": [
+          "The actor navigates to SCR_002 or submits an authenticated request to API_002 with an executionId.",
+          "The system validates the executionId format and establishes or propagates the correlation identifier from the X-Correlation-ID request header.",
+          "The system authenticates the actor and evaluates whether the actor is the authorised requestor, execution owner, authorised operations role, or authorised audit role with access to the execution.",
+          "The system retrieves the persisted migration execution status, including execution identity, execution profile, state, phase outcomes, findings, artifact references, evidence reference, retry lineage, timestamps, terminal result, version, and etag.",
+          "The system retrieves the related cancellation request, where present, from mig.ExecutionCancellationRequest and the cancellation summary fields from mig.MigrationExecution.",
+          "The system reconciles cancellation information using mig.ExecutionCancellationRequest as the authoritative cancellation-request record when it exists; otherwise it returns the MigrationExecution cancellation summary only when no cancellation-request row exists and the summary fields are absent.",
+          "The system assembles the authorised response with role-authorised status, phase outcome, finding, artifact-reference, evidence-reference, and cancellation information.",
+          "The system omits secret values, raw credentials, prohibited source content, and restricted technical diagnostics from the response.",
+          "The system returns the authorised execution status to the actor and records the authorised access decision, execution identifier, actor identity, outcome, and correlation identifier in audit and operational logs."
+        ],
+        "alternativeFlow": [
+          "If no cancellation request exists and MigrationExecution cancellation summary fields are absent, the system returns cancellation.requested as false.",
+          "If cancellation has been requested and mig.ExecutionCancellationRequest exists, the system returns cancellation information derived from the authoritative cancellation-request record and reconciled summary fields.",
+          "If authorised artifact or evidence references are unavailable for the caller\u0027s role, the system returns the execution status without the restricted reference details."
+        ],
+        "exceptionFlow": [
+          "If executionId is malformed, the system returns a controlled validation error with a correlation identifier.",
+          "If the actor is unauthenticated, the system denies the request without exposing execution information.",
+          "If the actor is authenticated but lacks access to the execution, the system denies the request without revealing whether the execution exists.",
+          "If no matching execution exists, the system returns a controlled not-found result to an authorised actor.",
+          "If persisted execution, status, or cancellation information cannot be read, the system returns a user-safe controlled error with a correlation identifier, logs restricted technical details, and does not expose infrastructure details.",
+          "If cancellation summary fields and an existing cancellation-request record disagree, the system returns a controlled failure response using the standard error contract, records the inconsistency for authorised operations investigation, and does not infer cancellation status from conflicting records."
+        ],
+        "validationRules": [
+          "executionId must be a valid UUID.",
+          "The optional correlation identifier must be supplied through the X-Correlation-ID request header when provided.",
+          "The request must contain an authenticated principal.",
+          "The principal must satisfy the execution-level authorisation policy before any execution details are returned.",
+          "mig.ExecutionCancellationRequest is the authoritative cancellation-request record when present; its requester, reason, request status, and timestamps must reconcile with the corresponding cancellation summary fields in mig.MigrationExecution. A mismatch is recorded as an integrity failure and returned as a controlled standard error response.",
+          "Persisted execution status must include repositoryFingerprint, inputCommit where applicable, executionProfileId, executionProfileVersion, state, stateVersion, retry lineage, createdAt, updatedAt, terminalReason where applicable, version, etag, phase results, findings, artifact references, and evidence reference.",
+          "Only references and metadata authorised for the caller\u0027s role may be returned.",
+          "Responses must not include secrets, credentials, tokens, private keys, raw provider credentials, prohibited source content, or detailed restricted diagnostics."
+        ],
+        "businessRules": [
+          "Viewing execution status is read-only and must not change execution state, retry lineage, checkpoints, artifact publication, evidence, or cancellation state.",
+          "Authorised requestors may view executions they are authorised to access; authorised operations and audit roles may view executions within their approved operational or audit scope.",
+          "Unauthorised users must not receive execution information, existence confirmation, cancellation information, artifact references, evidence references, or technical details.",
+          "Execution state, phase outcomes, findings, artifact references, and evidence reference are retrieved from persisted execution-status data and must not be inferred from cancellation records.",
+          "Cancellation information is retrieved from mig.ExecutionCancellationRequest when present; that record is authoritative over the cancellation summary fields in mig.MigrationExecution.",
+          "Where cancellation data is inconsistent, the service must return a controlled standard error response, record the reconciliation failure for investigation, and must not modify either record during this read operation.",
+          "Artifact and evidence references returned by this use case are status references only; retrieval of artifact or evidence content remains governed by UC_004 and UC_005.",
+          "The original source remains immutable; execution-status retrieval must not expose writable workspace content or alter execution materials.",
+          "Access decisions and execution-status retrieval must be auditable with actor identity, execution identifier, timestamp, result, and correlation identifier."
+        ],
+        "databaseTablesUsed": [
+          "mig.MigrationExecution",
+          "mig.ExecutionCancellationRequest"
+        ],
+        "externalServicesUsed": [],
+        "methodsRequired": [
+          "MigrationExecutionRepository.GetByExecutionIdAsync(executionId)",
+          "ExecutionStatusReadModelRepository.GetByExecutionIdAsync(executionId)",
+          "ExecutionCancellationRequestRepository.GetByExecutionIdAsync(executionId)",
+          "ExecutionCancellationReconciliationService.ReconcileAsync(execution, cancellationRequest)",
+          "ExecutionAuthorizationService.AuthorizeStatusViewAsync(principal, executionId)",
+          "ExecutionStatusResponseMapper.MapAuthorizedExecutionStatus(execution, status, cancellationRequest, principal)",
+          "AuditService.RecordExecutionStatusAccessAsync(executionId, principal, outcome, correlationId)",
+          "CorrelationService.GetOrCreateCorrelationId(correlationId)"
+        ],
+        "configurationRequired": [
+          "Approved authentication and authorisation policy for Authorised Requestor, Execution Owner, Authorised Operations Role, and Authorised Audit Role.",
+          "Execution-level access-scope policy governing requester, operations, and audit visibility.",
+          "Execution-status persistence/read-model configuration for state, phase results, findings, artifact references, evidence reference, execution identity, profile, retry lineage, timestamps, terminal reason, version, and etag.",
+          "Cancellation reconciliation policy identifying mig.ExecutionCancellationRequest as authoritative when present and requiring controlled standard-error handling for mismatches.",
+          "Controlled error-response configuration using traceId, code, message, and details without sensitive technical details.",
+          "Audit logging configuration with protected access to detailed technical logs.",
+          "Execution-status response policy defining which status fields, artifact references, evidence references, and cancellation details are visible to each authorised role.",
+          "Data-access connection configuration supplied through approved secret references."
+        ],
+        "loggingRequired": "Log each execution-status retrieval attempt with correlation identifier, execution identifier, authenticated principal identifier, authorisation result, response outcome, request timestamp, and controlled error code where applicable. Log cancellation reconciliation failures with execution identifier, authoritative-record presence, safe mismatch classification, and correlation identifier. Log detailed technical failures only in restricted operational logs; do not log secrets, credentials, tokens, raw source content, or restricted evidence content.",
+        "retryRequirement": "No client-visible automatic retry is required for this read operation. The service may perform only bounded internal retries for explicitly classified transient database failures where idempotent read semantics are preserved; retry attempts and final failure must be logged with the correlation identifier.",
+        "transactionRequirement": "Read-only operation. Execution status and cancellation information must be read using a consistency level that prevents an internally inconsistent response. No transaction may modify execution state or related records.",
+        "sampleInput": {
+          "executionId": "9cc3b2d1-2cf8-4bce-8e7f-9bb1dc65492a",
+          "X-Correlation-ID": "e1d3b9f7-5ad0-4b6b-b988-20b4f31a1f77"
+        },
+        "sampleOutput": {
+          "executionId": "9cc3b2d1-2cf8-4bce-8e7f-9bb1dc65492a",
+          "repositoryFingerprint": "sha256:6a8b4cf4a5c11f4eb50c5bb6ee8ca4b9c36990de37fb0ce6a399ed1ea2f69d46",
+          "inputCommit": "a4f268a9c62a13a28585a8703096113f3b4d4e91",
+          "executionProfileId": "default-dotnet10-migration",
+          "executionProfileVersion": "1.0.0",
+          "state": "Testing",
+          "stateVersion": 8,
+          "retryOfExecutionId": null,
+          "createdAt": "2026-08-07T09:15:00Z",
+          "updatedAt": "2026-08-07T09:28:34Z",
+          "terminalReason": null,
+          "phaseResults": [
+            {
+              "phase": "Ingesting",
+              "outcome": "Completed"
+            },
+            {
+              "phase": "Analysing",
+              "outcome": "Completed"
+            },
+            {
+              "phase": "Planning",
+              "outcome": "Completed"
+            },
+            {
+              "phase": "Transforming",
+              "outcome": "Completed"
+            },
+            {
+              "phase": "Building",
+              "outcome": "Completed"
+            },
+            {
+              "phase": "Testing",
+              "outcome": "InProgress"
+            }
+          ],
+          "findings": [],
+          "artifactReferences": [],
+          "evidenceReference": {
+            "reference": "evidence://migrations/9cc3b2d1-2cf8-4bce-8e7f-9bb1dc65492a",
+            "integrityHash": "sha256:8d99d0ec8bb51f083e2033b281c1864618a8558c5cf7c71c3bd541f0776142fe"
+          },
+          "cancellation": {
+            "requested": false
+          },
+          "version": 8,
+          "etag": "W/\u00228\u0022",
+          "traceId": "e1d3b9f7-5ad0-4b6b-b988-20b4f31a1f77"
+        }
+      }
+    },
+    {
+      "ItemId": "UC_003",
+      "ItemKind": "use_case",
+      "Detail": {
+        "useCaseId": "UC_003",
+        "useCaseName": "Cancel Migration Execution",
+        "purpose": "Allow an authorised requester, execution owner, or authorised operations role to request controlled cancellation of an active migration execution, stop further work, terminate active processes, preserve evidence and checkpoints, and initiate cleanup.",
+        "actor": "Requester with Cancellation Permission, Execution Owner, or Authorised Operations Role",
+        "trigger": "The actor selects the cancellation action on the Migration Execution Status screen or submits POST /api/migrations/{executionId}/cancel.",
+        "preconditions": [
+          "The actor is authenticated.",
+          "The actor is authorised as the requester with cancellation permission, execution owner, or an authorised operations role.",
+          "The migration execution exists.",
+          "The migration execution is non-terminal and eligible for cancellation.",
+          "The execution state, stateVersion, execution profile manifest hash, scheduled phase, attempt, and cancellation request records are available for atomic persistence and message publication.",
+          "The authoritative Migration Orchestrator state store is available to atomically validate and transition MigrationExecution state using optimistic concurrency."
+        ],
+        "inputParameters": [
+          {
+            "name": "executionId",
+            "type": "UUID",
+            "required": true
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "inputSource": "Migration Execution Status screen SCR_002 or authorised API/CI-CD cancellation request through API_003.",
+        "output": "A persisted cancellation request with an accepted processing status, generated or propagated correlation identifier, and current execution state. On completion, the execution reaches Cancelled after process termination, checkpoint preservation, evidence capture, and cleanup attempt.",
+        "mainFlow": [
+          "The actor requests cancellation for a migration execution and supplies the required cancellation reason.",
+          "The system authenticates the actor and evaluates cancellation permission against the execution requester, execution ownership, and authorised operations roles.",
+          "The system loads the authoritative MigrationExecution state record using executionId, including state, stateVersion, current scheduled phase, attempt, idempotency key, and execution-profile manifest hash.",
+          "The system verifies that the execution is not already in a terminal state and is eligible for cancellation.",
+          "The system atomically validates the loaded stateVersion and creates an ExecutionCancellationRequest record with RequestStatus set to Requested, requester identity, reason, request timestamp, and execution identifier.",
+          "The system updates MigrationExecution with CancellationRequestedAtUtc, CancellationRequestedByPrincipalId, and CancellationReason.",
+          "The system commits the cancellation request, cancellation fields, optimistic stateVersion validation, and transactional cancellation-message outbox record atomically.",
+          "The system records an audit event containing execution ID, requester identity, source, reason, correlation ID, timestamp, stateVersion, and acceptance outcome in the Observability and Audit service.",
+          "The system returns an accepted cancellation response to the actor with execution ID, cancellationRequestedAt, current state, cancellation request status, and trace ID.",
+          "The Migration Orchestrator consumes the persisted cancellation message, atomically validates executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, and profileManifestHash against the authoritative state store and checkpoint lineage, marks the request Processing, stops scheduling new phases, and propagates cancellation to active workers and child process groups.",
+          "The system sends graceful termination signals to active Codex CLI, build, test, baseline, package, browser, and dependency-provisioning processes; the grace period, force-termination policy, process-group handling, and alert routing are execution-profile and governance controlled.",
+          "The system preserves the latest verified checkpoint, patch lineage, workspace revision, active-process termination result, and available evidence references.",
+          "The system stops and destroys ephemeral test dependencies, securely cleans the workspace, or quarantines and raises the execution-profile-configured operational alert on cleanup failure.",
+          "After cancellation processing, evidence capture, and cleanup attempt complete, the system atomically validates the current authoritative stateVersion, marks the cancellation request Completed, and transitions the execution to Cancelled through the Migration Orchestrator state store."
+        ],
+        "alternativeFlow": [
+          "If the execution is in Submitted state and no worker has started, the system records the cancellation request, prevents scheduling, records cancellation evidence, performs any required cleanup, and transitions the execution to Cancelled using optimistic stateVersion validation.",
+          "If a cancellation request already exists for the execution, the system returns the existing request and its current status without creating a duplicate request. Requested and Processing requests return the accepted existing request; Completed returns the completed cancellation result; Failed returns the recorded controlled failure result; and Rejected returns the recorded rejection result.",
+          "If a cancellation consumer receives a stale, duplicate, terminal-state, or checkpoint-idempotent message, it atomically rejects re-execution, acknowledges the message, and records audit evidence without changing execution state.",
+          "If active child processes terminate during the graceful termination period, the system records graceful termination success and does not force terminate them.",
+          "If no active worker or child process exists, the system records that no active process required termination and continues checkpoint, evidence, and cleanup handling.",
+          "If cleanup cannot complete, the system quarantines the workspace, records the cleanup failure, raises an operational alert through the approved execution-profile routing, and retains the cancellation processing evidence."
+        ],
+        "exceptionFlow": [
+          "If the actor is unauthenticated, the system rejects the request and records the applicable access failure.",
+          "If the actor lacks cancellation permission, is not the execution owner, and does not hold an authorised operations role, the system rejects the request and records the denied authorisation decision.",
+          "If executionId does not identify an existing execution, the system returns a not-found result without creating a cancellation request.",
+          "If the execution is already Completed, CompletedWithWarnings, Failed, Cancelled, or TimedOut, the system rejects the cancellation request as a terminal-state conflict.",
+          "If optimistic stateVersion validation fails during cancellation acceptance, worker cancellation handling, or terminal transition, the system does not apply the stale update, reloads authoritative state, and returns or records a controlled concurrency conflict.",
+          "If persistence of the cancellation request, MigrationExecution update, or cancellation-message outbox record fails, the system rolls back the transaction, records secure technical diagnostics, and returns a controlled failure with a trace ID.",
+          "If cancellation signal propagation or process termination fails, the system records the failure, applies only the execution-profile-approved force-termination policy, raises the configured operational alert, preserves evidence, marks the ExecutionCancellationRequest as Failed, and atomically transitions the execution to Failed with a cancellation-processing failure terminal reason.",
+          "If evidence persistence fails, the system records the failure, marks the ExecutionCancellationRequest as Failed, and atomically transitions the execution to Failed with an evidence-persistence failure terminal reason because required cancellation evidence cannot be completed.",
+          "If an unexpected error occurs, the system returns a user-safe error containing a trace ID, logs technical details securely, and does not create uncontrolled partial state."
+        ],
+        "validationRules": [
+          "executionId must be a valid UUID and identify an existing migration execution.",
+          "reason is required, must contain meaningful non-whitespace text after trimming, and must contain no more than 2000 characters.",
+          "correlationId is accepted or generated by request-header and middleware handling and must be propagated to logs, audit records, worker messages, and error responses. The authoritative correlated audit and evidence record is stored by the Observability and Audit service and Evidence Store, not in the supplied cancellation tables.",
+          "The actor identity must be resolved from the authenticated request context and must not be accepted from client-controlled fields.",
+          "Only one ExecutionCancellationRequest may exist per execution, enforced by the unique execution constraint.",
+          "A cancellation request must include a requester identity and request timestamp.",
+          "MigrationExecution cancellation fields must satisfy the cancellation request completeness constraint.",
+          "The execution must be in a non-terminal state before a new cancellation request is accepted.",
+          "Every internal cancellation message must contain executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, and profileManifestHash.",
+          "The orchestrator must obtain internal-message values from the authoritative MigrationExecution state, execution profile, scheduling/checkpoint record, and cancellation request within the same atomic acceptance or dispatch boundary; consumers must atomically validate stateVersion and checkpoint idempotency before processing."
+        ],
+        "businessRules": [
+          "Cancellation may be requested only by the requester with cancellation permission, the execution owner, or an authorised operations role; the application-specific role, permission, and policy mapping remains subject to discovery and identity/operations approval.",
+          "A cancellation reason is mandatory, must contain meaningful non-whitespace text after trimming, and must not exceed 2,000 characters.",
+          "Cancellation is a controlled asynchronous operation; API acceptance does not mean that process termination and cleanup are complete.",
+          "The control plane must stop scheduling new migration work after cancellation intent is persisted.",
+          "Cancellation must be propagated to active workers, Codex CLI, build, test, baseline, workspace, package, browser, and dependency-provisioning child processes.",
+          "The latest verified checkpoint, patch lineage, workspace revision, evidence references, and termination results must be preserved where permitted.",
+          "A cancelled execution must not resume automatically; any subsequent work requires an authorised new or explicitly controlled retry execution.",
+          "The execution may transition to Cancelled only after cancellation processing, evidence capture, and cleanup attempt are complete.",
+          "A failure of required cancellation termination or evidence processing must mark the cancellation request Failed and transition the execution to Failed with a controlled cancellation terminal reason.",
+          "All cancellation acceptance, worker handling, and Cancelled or Failed state transitions must use optimistic stateVersion validation in the authoritative MigrationExecution state store.",
+          "Cancellation must not grant business acceptance, UAT approval, security-risk acceptance, operational approval, release approval, production approval, or rollback authority.",
+          "Workspace cleanup failures must be quarantined, alerted, and retained as operational evidence.",
+          "All cancellation decisions and privileged cancellation actions must be auditable with actor, timestamp, source, reason, outcome, correlation identifier, stateVersion, and message idempotency context."
+        ],
+        "databaseTablesUsed": [
+          "MigrationExecution",
+          "ExecutionCancellationRequest"
+        ],
+        "externalServicesUsed": [
+          "Migration Orchestrator internal cancellation workflow and authoritative execution state store",
+          "Internal migration scheduling and worker messaging",
+          "Codex CLI Adapter for active Codex process termination",
+          "Secure Workspace Manager for workspace cleanup or quarantine",
+          "Test Dependency Manager for ephemeral dependency teardown",
+          "Evidence Store for cancellation and checkpoint evidence",
+          "Observability and Audit service for correlated logs, traces, alerts, and audit events"
+        ],
+        "methodsRequired": [
+          "AuthorizeCancellationRequest(actorPrincipalId, executionId)",
+          "GetMigrationExecution(executionId)",
+          "ValidateExecutionIsCancellable(executionState)",
+          "GetExistingCancellationRequest(executionId)",
+          "CreateCancellationRequest(executionId, actorPrincipalId, reason, correlationId)",
+          "MarkMigrationExecutionCancellationRequested(executionId, actorPrincipalId, reason, requestedAtUtc)",
+          "PublishCancellationRequested(executionId, cancellationRequestId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, profileManifestHash)",
+          "MarkCancellationRequestProcessing(cancellationRequestId, executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, profileManifestHash)",
+          "StopSchedulingNewPhases(executionId)",
+          "PropagateCancellationToWorkers(executionId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, profileManifestHash)",
+          "TerminateActiveProcessGroups(executionId, cancellationGracePeriod)",
+          "PreserveLatestVerifiedCheckpoint(executionId)",
+          "CaptureCancellationEvidence(executionId, cancellationRequestId, correlationId)",
+          "CleanupOrQuarantineWorkspace(executionId)",
+          "CompleteCancellationRequest(executionId, cancellationRequestId, processingOutcome)",
+          "FailCancellationRequest(executionId, cancellationRequestId, failureReason)",
+          "TransitionExecutionToCancelled(executionId, expectedStateVersion)",
+          "TransitionExecutionToFailed(executionId, terminalReason, expectedStateVersion)",
+          "WriteCancellationAuditEvent(executionId, actorPrincipalId, reason, outcome, correlationId)"
+        ],
+        "configurationRequired": [
+          "Authorised requester, execution owner, and operations-role cancellation policies, subject to discovery and approval.",
+          "Cancellation grace period and force-termination policy from the approved execution profile.",
+          "Worker and child-process cancellation propagation configuration.",
+          "Workspace cleanup, quarantine, and operational alert routing configuration.",
+          "Evidence Store access, integrity, and retention controls.",
+          "Audit logging, trace propagation, and correlation identifier configuration.",
+          "Internal cancellation message handling, idempotency, message-envelope, and stale-message controls.",
+          "Authoritative Migration Orchestrator state-store transition and optimistic concurrency controls."
+        ],
+        "loggingRequired": "Create correlated audit, log, metric, and trace records for cancellation request receipt, authentication and authorisation decision, execution state and stateVersion, request persistence, message publication and validation, worker notification, graceful and forced process termination, checkpoint preservation, evidence capture, cleanup or quarantine outcome, state transition, concurrency conflicts, failures, and final cancellation result. Correlation identifiers are generated or accepted by middleware and persisted authoritatively in the Observability and Audit service and Evidence Store. Logs must not contain secrets, credentials, prohibited source content, or sensitive technical details exposed to end users.",
+        "retryRequirement": "The cancellation request creation transaction may be retried only when safe idempotency controls confirm no duplicate request is created. Cancellation signal delivery and graceful termination follow the approved bounded retry and grace-period policy. Force termination may be used only under the approved execution-profile policy after graceful termination fails. Consumers acknowledge stale, duplicate, terminal, or checkpoint-idempotent messages without re-execution. A cancelled execution must not automatically resume or rerun.",
+        "transactionRequirement": "Use a single atomic database transaction to create the ExecutionCancellationRequest record, update MigrationExecution cancellation fields, validate the authoritative MigrationExecution stateVersion, and persist an outbox cancellation message containing executionId, cancellationRequestId, idempotencyKey, stateVersion, scheduledPhase, attempt, correlationId, and profileManifestHash. MigrationExecution is the authoritative execution-state entity defined by the MLD and includes state, stateVersion, version, and etag; the supplied cancellation table is a separate cancellation-request record, not a substitute state projection. Only the Migration Orchestrator may perform authoritative state transitions. It must atomically compare the expected stateVersion and checkpoint idempotency before accepting cancellation, handling worker cancellation, or transitioning to Cancelled or Failed; a mismatch must not alter state and must be recorded as a controlled stale/concurrency result. Process termination, evidence capture, cleanup, cancellation-request outcome updates, and terminal state transitions occur asynchronously and must be idempotent using execution ID, cancellation request ID, idempotency key, stateVersion, scheduled phase, attempt, profile manifest hash, request status, and correlation ID.",
+        "sampleInput": {
+          "executionId": "7f05c1cc-5e6e-4d0f-8f75-4b7c7929bb2d",
+          "reason": "Migration no longer required for the selected source revision."
+        },
+        "sampleOutput": {
+          "executionId": "7f05c1cc-5e6e-4d0f-8f75-4b7c7929bb2d",
+          "cancellationRequestId": "ff6ab6af-a18e-455a-bc9a-f0163416d01d",
+          "requestStatus": "Requested",
+          "state": "Transforming",
+          "cancellationRequestedAt": "2026-08-07T14:30:00Z",
+          "traceId": "c2ecb64a-b0b2-4ebb-8f69-9916a94ef8b6"
+        },
+        "sourceDocuments": [
+          "MID_LEVEL_DESIGN",
+          "HLD",
+          "FRD-DOTNET10-MIGRATION-001"
+        ],
+        "requirementReferences": [
+          "MLD \u00A77 Message Queue Design",
+          "MLD \u00A79 Database Schema Design: MigrationExecution",
+          "MLD Event-Driven Architecture Details: Migration State Machine",
+          "MLD Background Service Implementation: optimistic stateVersion transitions",
+          "HLD Cancellation Handling",
+          "HLD Migration State Machine",
+          "HLD Observability and Risk Register: Tracing Strategy",
+          "FRD SEC-0001 through SEC-0005",
+          "FRD FR-0008 through FR-0014",
+          "FRD OPS-0001 through OPS-0004"
+        ]
+      }
+    },
+    {
+      "ItemId": "UC_004",
+      "ItemKind": "use_case",
+      "Detail": {
+        "useCaseId": "UC_004",
+        "useCaseName": "Retrieve Migration Artifacts",
+        "purpose": "Provide authorised users with the immutable artifact manifest and restricted retrieval references for a migration execution without exposing unauthorised artifacts, secrets, or internal storage locations.",
+        "actor": "Authorised Requestor or Authorised Operational/Audit Role",
+        "trigger": "The actor selects the View Artifacts action from a migration execution or directly requests the artifact manifest for a known execution identifier.",
+        "preconditions": [
+          "The actor is authenticated through the approved identity context.",
+          "The actor has permission to view artifacts for the requested migration execution.",
+          "The migration execution identifier is valid.",
+          "The execution has an artifact manifest available for authorised retrieval.",
+          "Artifact storage and retrieval-reference generation are operational."
+        ],
+        "inputParameters": [
+          {
+            "name": "executionId",
+            "type": "string (UUID)",
+            "required": true
+          }
+        ],
+        "inputSource": "Migration Artifact Manifest screen SCR_003 or GET /api/migrations/{executionId}/artifacts endpoint API_004; executionId is bound from the route, while requester identity and authorisation context are derived from the authenticated request context and correlation information may be accepted or generated by middleware.",
+        "output": "An authorised immutable artifact manifest containing artifact metadata, integrity hashes, retrieval permissions, and signed or restricted retrieval references. The output does not include secret values, raw storage credentials, or unauthorised artifact content.",
+        "mainFlow": [
+          "The actor opens the Migration Artifact Manifest screen or invokes the artifact retrieval API with an execution identifier.",
+          "The system authenticates the actor, derives requester identity and permissions from the authenticated identity context, and establishes or propagates a correlation identifier.",
+          "The system validates the execution identifier format and retrieves the migration execution and manifest-publication status from the approved authoritative execution and manifest metadata dependencies.",
+          "The system authorises access using the approved requester, operational, and audit role policy; any execution ownership or artifact-level entitlement rules are applied only when defined by the approved IAM and access-policy design.",
+          "The system verifies that the execution has a published immutable artifact manifest.",
+          "The system retrieves the immutable artifact manifest and verifies its integrity metadata.",
+          "The system filters manifest content and retrieval references according to the approved access policy.",
+          "The system generates signed or restricted retrieval references only for artifacts the actor is authorised to retrieve.",
+          "The system returns the manifest, permitted artifact metadata, integrity hashes, retrieval references, execution identifier, and correlation identifier.",
+          "The system records the access decision and artifact-manifest retrieval event in protected audit and observability records."
+        ],
+        "alternativeFlow": [
+          "If the actor is an authorised audit role, the system returns manifest metadata and integrity hashes according to approved audit permissions; artifact download references are included only when approved audit retrieval permission is granted.",
+          "If the execution is terminal but artifact publication completed successfully, the system returns the immutable published manifest.",
+          "If a permitted artifact has an approved restricted retrieval policy, the system returns a time-bound signed reference or a controlled retrieval route rather than a direct storage location.",
+          "If optional artifacts were not generated for the execution, the system returns the available artifacts and identifies omitted optional artifact categories in the manifest."
+        ],
+        "exceptionFlow": [
+          "If authentication fails, the system denies access and records the failed access attempt using the standard error contract {traceId, code, message, details}.",
+          "If the actor lacks permission for the execution or artifact scope, the system returns an access-denied response using the standard error contract without disclosing artifact existence or storage details.",
+          "If the execution identifier does not exist, the system returns a not-found response using the standard error contract.",
+          "If the artifact manifest has not been published, the system returns a controlled artifact-unavailable response using the standard error contract, including current execution state only where the actor is authorised to view it.",
+          "If manifest integrity validation fails, the system blocks retrieval, records a security-relevant event, and returns a controlled integrity-validation failure using the standard error contract.",
+          "If retrieval-reference generation fails, the system returns a controlled service failure using the standard error contract and records technical details for authorised support personnel.",
+          "If the artifact store is unavailable, the system returns a controlled temporary failure using the standard error contract and records dependency health and trace information."
+        ],
+        "validationRules": [
+          "executionId must be a valid UUID-format identifier.",
+          "Requester identity and roles or permission claims must be derived from the authenticated identity context and must not be accepted as caller-supplied request parameters.",
+          "A correlation identifier may be accepted from approved request middleware or generated by the system; the generated or propagated value must be returned and recorded.",
+          "The requested migration execution must exist in the approved authoritative execution-state dependency before artifact retrieval references are generated.",
+          "The artifact manifest must be associated with the requested execution and must pass integrity validation.",
+          "Manifest visibility and retrieval-reference inclusion must follow the approved IAM and artifact access-policy design.",
+          "Retrieval references must not expose storage credentials, secret values, internal network topology, or unrestricted storage paths."
+        ],
+        "businessRules": [
+          "Only an Authorised Requestor with approved access to the execution, an Authorised Operations Role, or an Authorised Audit Role may retrieve migration artifact information.",
+          "Artifact manifests are immutable after publication and must be returned with their recorded integrity hashes.",
+          "A requester may retrieve only artifacts associated with the requested execution and permitted by the approved role and access policy.",
+          "The system must not treat technical completion as business acceptance, UAT approval, security approval, operational acceptance, release approval, or production approval.",
+          "Artifact retrieval must preserve the original execution linkage, execution profile context, and reproducibility evidence references where available.",
+          "Signed retrieval references must be restricted, time-bound where supported, and scoped to the authorised artifact only.",
+          "Missing, corrupted, or inaccessible required artifacts must be reported as controlled failures and logged for investigation.",
+          "All artifact-manifest access decisions and retrieval-reference generation events must be auditable."
+        ],
+        "databaseTablesUsed": [],
+        "externalServicesUsed": [
+          "Approved central identity and authorisation service.",
+          "Artifact Store for immutable artifact manifests and artifact retrieval.",
+          "Authoritative execution-state and manifest-metadata dependency, to be confirmed through data and architecture design.",
+          "Observability and Audit service for access, trace, and technical event records."
+        ],
+        "methodsRequired": [
+          "AuthorizeArtifactManifestAccess(executionId, authenticatedPrincipal, authenticatedPermissions)",
+          "GetMigrationExecution(executionId)",
+          "GetImmutableArtifactManifest(executionId)",
+          "ValidateArtifactManifestIntegrity(manifest)",
+          "FilterArtifactsByAccessScope(manifest, authenticatedPrincipal, authenticatedPermissions)",
+          "CreateRestrictedRetrievalReference(artifactId, authenticatedPrincipal, accessScope)",
+          "RecordArtifactManifestAccessAudit(executionId, authenticatedPrincipal, correlationId, outcome)",
+          "CreateControlledErrorResponse(traceId, code, message, details)"
+        ],
+        "configurationRequired": [
+          "Identity-provider integration and role or claims mappings for Authorised Requestor, Authorised Operations Role, and Authorised Audit Role, to be confirmed through approved IAM design.",
+          "Artifact Store endpoint, manifest storage location, integrity-hash algorithm, and restricted retrieval policy, to be confirmed through approved platform and storage design.",
+          "Authoritative execution-state and manifest-metadata store, manifest association, publication-status model, and artifact metadata schema, to be confirmed through approved data design.",
+          "Signed retrieval-reference expiry, scope, audience, and access-control policy, to be confirmed through approved security and storage governance.",
+          "Execution ownership and artifact-level access policy, including metadata-only and content-retrieval permissions, to be confirmed through approved IAM and access-policy design.",
+          "Correlation identifier propagation and observability configuration, to be confirmed through approved observability design.",
+          "Audit log access controls, retention policy, and evidence integrity controls, to be confirmed through approved records, security, and operational governance.",
+          "Controlled error-response configuration using the standard {traceId, code, message, details} contract and preventing disclosure of secrets, storage credentials, or internal infrastructure details, to be confirmed through approved error-handling design."
+        ],
+        "loggingRequired": "Record successful and failed artifact-manifest access attempts, authenticated requester identity, authorisation decision, execution identifier, permitted artifact identifiers where authorised, retrieval-reference generation outcome, timestamp, source, and correlation identifier. Redact signed URLs, tokens, credentials, internal storage paths, and sensitive artifact content from logs. Retention, access controls, and observability platform configuration are subject to approved governance.",
+        "retryRequirement": "Do not retry authorisation failures, invalid identifiers, missing executions, integrity failures, or access-denied outcomes. Apply bounded retry only for transient Artifact Store or retrieval-reference service failures, using approved retry and back-off policy; preserve the correlation identifier and do not generate duplicate audit records for the same completed request.",
+        "transactionRequirement": "No distributed transaction is required. Manifest retrieval and retrieval-reference generation are read-oriented operations; audit recording must be durably persisted or queued through the approved observability mechanism without changing the immutable artifact manifest.",
+        "sampleInput": {
+          "executionId": "4a6f42b8-56f5-4fc9-bb29-e090d1517b10"
+        },
+        "sampleOutput": {
+          "executionId": "4a6f42b8-56f5-4fc9-bb29-e090d1517b10",
+          "artifactManifestId": "bba7fa7c-9e81-478e-8fe5-3fd4e805a8d4",
+          "manifestIntegrityHash": "sha256:2e3f3a6815d1f1881f0af2bb29d9c65e98c9cfb23e83e4d763e766a440e27f17",
+          "artifacts": [
+            {
+              "artifactId": "a1f214af-73e9-49c1-80f2-ef897f70972e",
+              "artifactType": "illustrative artifact type; approved artifact taxonomy pending",
+              "name": "illustrative artifact name; approved manifest schema pending",
+              "integrityHash": "sha256:7d4e4c39431e9f60c8d025dfc5a710531ce23de1a2b796b7d51db71a42a6db21",
+              "retrievalReference": {
+                "type": "illustrative restricted retrieval reference; approved representation pending",
+                "reference": "authorised retrieval reference"
+              }
+            }
+          ],
+          "correlationId": "c6d32418-34cf-4f67-a2a6-28f7bfa9d6e1"
+        }
+      }
+    },
+    {
+      "ItemId": "UC_005",
+      "ItemKind": "use_case",
+      "Detail": {
+        "useCaseId": "UC_005",
+        "useCaseName": "View Migration Evidence",
+        "purpose": "Allow an authorised requestor, operations user, or audit user to retrieve the evidence manifest and integrity hashes for a migration execution without exposing protected evidence content beyond their granted access.",
+        "actor": "Authorised Requestor or Authorised Operational/Audit Role",
+        "trigger": "The actor selects the View Evidence action from a migration execution or directly navigates to the execution evidence route.",
+        "preconditions": [
+          "The actor is authenticated through the approved identity mechanism.",
+          "The actor is authorised to access the specified migration execution as its requestor, an authorised operations role, or an authorised audit role.",
+          "The migration execution identifier is valid.",
+          "Execution state and metadata are available from the approved migration state and idempotency persistence contract.",
+          "Evidence has been persisted for the migration execution and is available to the requesting actor.",
+          "The evidence store and execution-state data are reachable."
+        ],
+        "inputParameters": [
+          {
+            "name": "executionId",
+            "type": "UUID",
+            "required": true
+          },
+          {
+            "name": "correlationId",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "inputSource": "Migration Evidence Manifest screen SCR_004, GET /api/migrations/{executionId}/evidence API_005, or an authorised API consumer. Requester context is derived server-side from authenticated identity claims and approved role assignments.",
+        "output": "An authorised evidence manifest containing execution identity, current execution status, terminal status when the execution is terminal, evidence package metadata defined by the approved evidence contract, authorised evidence metadata and retrieval references where permitted, integrity hashes, and correlation information.",
+        "mainFlow": [
+          "The actor requests evidence for a migration execution using the execution identifier.",
+          "The system authenticates the actor, derives requester context from approved identity claims and role assignments, and establishes or propagates the correlation identifier.",
+          "The system validates the execution identifier format.",
+          "The system retrieves the migration execution state and metadata from the approved migration state and idempotency persistence contract and verifies that the execution exists.",
+          "The system evaluates whether the actor is the authorised requestor or holds an authorised operations or audit role.",
+          "The system records the access decision and request correlation information using the approved audit persistence contract.",
+          "The system retrieves the evidence manifest associated with the execution from protected evidence storage.",
+          "The system verifies evidence manifest integrity using the persisted manifest hash and integrity metadata.",
+          "The system filters evidence entries and retrieval references according to the actor\u0027s authorised access level and prevents disclosure of secrets, raw credentials, or prohibited source content.",
+          "The system returns the authorised evidence manifest, integrity hashes, current execution status, terminal status when applicable, and permitted evidence retrieval references.",
+          "The client displays the evidence manifest and integrity information to the actor."
+        ],
+        "alternativeFlow": [
+          "If the evidence manifest exists but individual evidence objects are access-restricted, the system returns the visible manifest metadata and marks restricted entries as unavailable to the actor without exposing protected locations or content.",
+          "If the migration execution is non-terminal but evidence has already been captured, the system returns the currently available evidence manifest, its current execution status, and an indication that evidence collection remains in progress; terminal status is returned only when the execution is terminal.",
+          "If the actor is an authorised audit role, the system returns audit-permitted evidence metadata and integrity information while applying evidence-store access restrictions."
+        ],
+        "exceptionFlow": [
+          "If the actor is unauthenticated, the system rejects the request and returns an unauthenticated error with a traceId.",
+          "If the actor lacks permission to access the execution or its evidence, the system denies access, records the access decision, and returns an authorisation error with a traceId without confirming protected evidence details.",
+          "If the execution identifier does not exist, the system returns a not-found error with a traceId.",
+          "If the evidence manifest has not been created or is unavailable, the system returns a controlled evidence-unavailable error with a traceId and records diagnostic details securely.",
+          "If evidence integrity verification fails, the system withholds the affected evidence content, records a security and integrity event, and returns a controlled integrity-verification error with a traceId.",
+          "If the evidence store is unavailable, the system returns a controlled service error with a traceId and records secure technical diagnostics.",
+          "If an unexpected error occurs, the system returns a user-safe error response with a traceId and stores detailed technical information only in authorised logs."
+        ],
+        "validationRules": [
+          "executionId must be a non-empty valid UUID.",
+          "Requester principal identity must be derived from the authenticated identity context and must not be accepted from an untrusted client payload.",
+          "Requester roles must be resolved from approved identity claims or role assignments.",
+          "correlationId must be supplied or generated and propagated through execution lookup, evidence retrieval, audit logging, and error handling.",
+          "The requested execution must exist in the approved migration state and idempotency persistence contract before evidence metadata is returned.",
+          "Evidence manifest integrity metadata must be present and valid before protected evidence references are returned.",
+          "Returned evidence metadata must exclude secrets, credentials, private keys, tokens, connection-string credentials, and prohibited sensitive content."
+        ],
+        "businessRules": [
+          "Evidence access must be enforced according to approved requester, operator, and auditor policy mappings.",
+          "Evidence access must enforce execution-level and evidence-entry-level authorisation restrictions.",
+          "Evidence retrieval is read-only and must not alter migration execution state, evidence contents, integrity hashes, checkpoints, artifacts, or terminal status.",
+          "Evidence manifests must retain execution identity, repository fingerprint where authorised, execution-profile identity and version, current execution status, terminal status when the execution is terminal, evidence metadata defined by the approved evidence contract, and integrity hashes.",
+          "The system must not present technical completion evidence as business acceptance, UAT approval, security-risk acceptance, operational acceptance, production release approval, production activation approval, or rollback approval.",
+          "Evidence integrity failure is a blocking condition for retrieval of the affected evidence content.",
+          "Errors returned to the actor must be actionable, include a traceId, and exclude sensitive technical details.",
+          "Access decisions and evidence retrieval attempts must be auditable through the approved audit persistence contract.",
+          "Protected retrieval references must be restricted and returned only when the requester is authorised."
+        ],
+        "databaseTablesUsed": [],
+        "externalServicesUsed": [
+          "Approved migration state and idempotency persistence service",
+          "Protected external Evidence Store",
+          "Approved audit persistence and observability service",
+          "Approved identity and authorisation service",
+          "Protected artifact and evidence retrieval service"
+        ],
+        "methodsRequired": [
+          "GetMigrationEvidenceAsync(executionId, requesterContext, correlationId)",
+          "GetMigrationExecutionStateAsync(executionId)",
+          "AuthorizeEvidenceAccessAsync(requesterContext, executionId)",
+          "GetEvidenceManifestAsync(executionId)",
+          "VerifyEvidenceManifestIntegrityAsync(evidenceManifest)",
+          "FilterEvidenceManifestByAccessAsync(evidenceManifest, requesterContext)",
+          "CreateRestrictedEvidenceRetrievalReferenceAsync(evidenceEntry, requesterContext)",
+          "RecordEvidenceAccessAuditAsync(executionId, requesterContext, accessDecision, correlationId)"
+        ],
+        "configurationRequired": [
+          "Approved authentication and role or claims mappings for Authorised Requestor, Authorised Operations Role, and Authorised Audit Role.",
+          "Approved migration state and idempotency persistence contract, including execution identity, repository fingerprint, execution-profile identity and version, current state, and terminal-status fields.",
+          "Evidence-store endpoint, access policy, encryption settings, integrity-hash algorithm, and retrieval-reference policy.",
+          "Evidence manifest schema, manifest metadata, evidence categories, and permitted values are subject to discovery, evidence-contract design, and approval.",
+          "Correlation identifier propagation and secure audit logging configuration.",
+          "Approved evidence and audit persistence contracts, including storage, integrity, access, retention, archival, deletion, legal-hold, and authorised-access requirements.",
+          "User-safe error-message and secure technical diagnostic logging policy."
+        ],
+        "loggingRequired": "Log the evidence access request, execution identifier, authenticated principal identifier, resolved authorisation decision, correlation identifier, manifest retrieval result, integrity verification result, restricted-reference issuance result, response outcome, and failures. Redact secrets, credentials, raw protected source content, and sensitive evidence payloads from telemetry. Restrict detailed diagnostics to authorised support, operations, security, and audit personnel.",
+        "retryRequirement": "The client may retry read-only retrieval for transient network or service failures using bounded retry with correlation preservation. The service may retry transient evidence-store reads only when no partial or inconsistent manifest is returned. Authentication, authorisation, not-found, manifest-integrity, and validation failures are non-retryable until their underlying condition changes.",
+        "transactionRequirement": "No cross-store write transaction is required because this use case is read-only. Execution-state lookup, evidence-manifest retrieval, and access-audit recording use approved persistence contracts for the migration state store, evidence store, and audit store. The persistence entities, storage products, and durability implementation for evidence and audit records remain subject to architecture, security, records-management, and operational approval; the selected contracts must provide traceable correlated evidence of retrieval attempts and access decisions.",
+        "sampleInput": {
+          "executionId": "6d1d8120-2f9f-4e52-9a1b-2f4a1cb87d10",
+          "correlationId": "a2c3428b-561e-4e57-a2b9-4b3bff0fdf2d"
+        },
+        "sampleOutput": {
+          "executionId": "6d1d8120-2f9f-4e52-9a1b-2f4a1cb87d10",
+          "state": "Completed",
+          "terminalStatus": "Completed",
+          "repositoryFingerprint": "authorised-repository-fingerprint",
+          "executionProfile": {
+            "profileId": "approved-execution-profile",
+            "version": "approved-profile-version"
+          },
+          "evidenceManifest": {
+            "manifestId": "evidence-manifest-6d1d8120-2f9f-4e52-9a1b-2f4a1cb87d10",
+            "schemaVersion": "subject-to-approved-evidence-contract",
+            "manifestMetadata": {
+              "contractStatus": "discovery-and-design-dependent",
+              "generatedForExecutionId": "6d1d8120-2f9f-4e52-9a1b-2f4a1cb87d10"
+            },
+            "evidenceCategories": [
+              "categories-subject-to-approved-evidence-contract"
+            ],
+            "integrityHashes": [
+              "integrity-hash-value"
+            ],
+            "permittedRetrievalReferences": [
+              "authorised-retrieval-reference"
+            ]
+          },
+          "correlationId": "a2c3428b-561e-4e57-a2b9-4b3bff0fdf2d"
+        }
+      }
+    }
+  ],
+  "useCaseItemIds": [
+    "UC_001",
+    "UC_002",
+    "UC_003",
+    "UC_004",
+    "UC_005"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "useCaseId": "UC_003",
+  "useCaseName": "Cancel Migration Execution",
+  "actor": "Requester with Cancellation Permission, Execution Owner, or Authorised Operations Role",
+  "description": "Request cancellation of an active migration execution and initiate controlled termination processing.",
+  "relatedScreenIds": ["SCR_002"],
+  "relatedApiIds": ["API_003"],
+  "frontendImplementationReferences": [
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "SCR002Screen",
+      "lineHint": 156,
+      "referenceType": "screen_component",
+      "screenId": "SCR_002",
+      "requirement": "Hosts cancellation controls: reason input, confirmation dialog, and cancel execution action on the execution status screen"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "cancelExecution",
+      "lineHint": 235,
+      "referenceType": "service_dispatch",
+      "screenId": "SCR_002",
+      "requirement": "Submit cancellation request with trimmed reason, executionId, and correlation ID via API_003 after user confirmation"
+    },
+    {
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "CANCELLATION_REASON_MAX_LENGTH",
+      "lineHint": 53,
+      "referenceType": "constant",
+      "screenId": "SCR_002",
+      "requirement": "Enforce 2000-character maximum for cancellation reason per business rule"
+    },
+    {
+      "filePath": "src/features/migration/services/cancellationService.ts",
+      "symbolName": "cancelExecution",
+      "lineHint": 22,
+      "referenceType": "service_function",
+      "screenId": "SCR_002",
+      "requirement": "Service orchestrating cancellation: dispatches request/success/failure, calls cancelExecutionApi"
+    },
+    {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "symbolName": "cancelExecutionApi",
+      "lineHint": 77,
+      "referenceType": "api_call",
+      "screenId": "SCR_002",
+      "requirement": "POST /api/migrations/{executionId}/cancel - Submit cancellation with reason and correlation ID"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "cancelExecutionRequest",
+      "lineHint": 30,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Set loading state and disable cancel action while cancellation is pending"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "cancelExecutionSuccess",
+      "lineHint": 34,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store cancellation response with requestStatus, cancellationRequestedAt, traceId"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "cancelExecutionFailure",
+      "lineHint": 39,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Store cancellation error for user-safe display"
+    },
+    {
+      "filePath": "src/features/migration/store/cancellationSlice.ts",
+      "symbolName": "clearCancellationState",
+      "lineHint": 43,
+      "referenceType": "redux_action",
+      "screenId": "SCR_002",
+      "requirement": "Reset cancellation state on screen remount or executionId change"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "CancelMigrationRequest",
+      "lineHint": 411,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Request payload type for API_003 containing executionId and required reason"
+    },
+    {
+      "filePath": "src/features/migration/types.ts",
+      "symbolName": "CancellationInfo",
+      "lineHint": 311,
+      "referenceType": "type_definition",
+      "screenId": "SCR_002",
+      "requirement": "Type for cancellation information displayed in execution status response"
+    },
+    {
+      "filePath": "src/features/migration/components/CancelMigrationDialog.tsx",
+      "symbolName": "CancelMigrationDialog",
+      "lineHint": 31,
+      "referenceType": "ui_component",
+      "screenId": "SCR_002",
+      "requirement": "Cancellation confirmation dialog with reason input, validation, and confirm/cancel actions"
+    },
+    {
+      "filePath": "src/shared/utils/validators.ts",
+      "symbolName": "isValidCancellationReason",
+      "lineHint": 52,
+      "referenceType": "validation_function",
+      "screenId": "SCR_002",
+      "requirement": "Validate cancellation reason: required, non-whitespace, max 2000 characters"
+    }
+  ]
+}

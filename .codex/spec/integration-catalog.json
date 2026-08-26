@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "applicationType": "full_stack",
+  "generatedFromStepVersionId": "b56dd7bc-ec90-4ab2-9b6e-96e04de37762",
+  "techStackContext": {
+    "backend": "",
+    "frontend": "",
+    "database": "",
+    "resolutionSource": "unresolved",
+    "signals": []
+  },
+  "backendIntegrations": [
+    {
+      "integrationId": "INTG-OPENAI-CODEX-CLI",
+      "capabilityName": "Non-Interactive Structured Codex CLI Invocation",
+      "providerName": "OpenAI",
+      "implementationScope": "backend",
+      "interactionMode": "Non-interactive structured-output CLI invocation through an approved OpenAI endpoint",
+      "category": "AI Coding Assistant",
+      "description": "OpenAI Codex CLI is invoked through the controlled adapter using approved prompts, redacted context, pinned CLI and model configuration, structured response validation, source-submission approval, cancellation, retry, fallback, and evidence controls.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Codex CLI Execution Design",
+        "HLD: Integration Architecture",
+        "MLD: Third-Party System Implementation - OpenAI Codex CLI Adapter"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INTG-OPENAI-CODEX-CLI-001",
+      "capabilityName": "AI-Assisted Migration Analysis and Remediation",
+      "providerName": "OpenAI Codex CLI",
+      "implementationScope": "backend",
+      "interactionMode": "Non-interactive structured-output CLI invocation through the Codex CLI Adapter",
+      "category": "AI Coding Assistant",
+      "description": "Uses an approved, pinned OpenAI Codex CLI version to perform bounded repository analysis, migration planning, scoped transformation proposals, compiler-error remediation, test-failure remediation, validation support, and migration reporting. Source submission is gated by classification, redaction, endpoint and provider-term approval, and transmitted-file audit manifests.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Codex CLI Execution Design",
+        "HLD: Integration Architecture - OpenAI service",
+        "MLD: Third-Party System Implementation - OpenAI Codex CLI Adapter",
+        "MLD: Codex Action Policy"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-OPENAI-001",
+      "capabilityName": "OpenAI Codex CLI Endpoint",
+      "providerName": "OpenAI",
+      "implementationScope": "backend",
+      "interactionMode": "Non-interactive structured-output API invocation through Codex CLI",
+      "category": "AI Coding Assistant",
+      "description": "Provides the approved OpenAI endpoint, model, and provider capability for bounded repository analysis, migration planning, scoped patch proposals, build and test remediation, validation support, and migration reporting. The endpoint, model identifiers, egress route, authentication reference, residency, retention, and training-use controls are to be confirmed through production-readiness governance.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD Integration Architecture",
+        "HLD Codex CLI Execution Design",
+        "MLD Third-Party System Implementation"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-PROTECTED-STORAGE-001",
+      "capabilityName": "Protected Migration Artifact Storage",
+      "providerName": "Autonomous Migration Tool",
+      "implementationScope": "backend",
+      "interactionMode": "Secure read/write migrated-artifact persistence",
+      "category": "Internal Component",
+      "description": "Internal Autonomous Migration Tool Artifact Store component that stores integrity-protected migrated-source packages, build outputs, package manifests, and reproducibility metadata. Execution evidence, audit records, logs, and test evidence are outside this component boundary and are handled by their respective dedicated repositories or stores.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Component Architecture - Artifact Store",
+        "HLD: Integration Architecture - Artifact and evidence stores",
+        "MLD: Module Breakdown Structure - Artifact Store"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INTG-ARTIFACT-EVIDENCE-TEMPORARY-STORAGE",
+      "capabilityName": "Artifact, Evidence, and Temporary Storage",
+      "providerName": "To be confirmed during architecture and production-readiness approval",
+      "implementationScope": "backend",
+      "interactionMode": "Read/Write",
+      "category": "Storage",
+      "description": "Provides protected persistent storage for migrated source packages, patches, reports, binaries, scripts, artifacts, execution evidence, audit records, and manifests, plus controlled temporary storage for isolated execution workspaces. Product, endpoint, protocol, encryption, retention, and recovery arrangements are to be confirmed.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD Integration Architecture: Artifact and evidence stores",
+        "HLD Data Architecture",
+        "MLD External Interfaces: Source Ingestion, Workspace, and Patch Controls",
+        "MLD Deployment Architecture: Protected Storage"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INTG-OPENAI-CODEX-CLI-CANCELLATION-CODE-MAPS",
+      "capabilityName": "Cancellation Code Maps",
+      "providerName": "Autonomous Migration Tool",
+      "implementationScope": "backend",
+      "interactionMode": "Internal configuration resolution",
+      "category": "Configuration",
+      "description": "Defines the approved mapping of Codex CLI cancellation exit codes to the migration cancellation workflow so the orchestrator preserves evidence, checkpoints, process-termination results, and cleanup status before transitioning an execution to Cancelled.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Codex CLI Execution Design",
+        "HLD: Cancellation Handling",
+        "MLD: Configuration Management - CodexCli.ExitCodeMapping"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": "The exact cancellation exit-code mapping, CLI version, grace period, and force-termination policy must be pinned in the approved execution profile and validated before production implementation."
+    },
+    {
+      "integrationId": "INTG-PROTECTED-STORAGE-001",
+      "capabilityName": "Protected Artifact, Evidence, Audit, and Workspace Storage",
+      "providerName": "To be confirmed during discovery",
+      "implementationScope": "Autonomous Migration Tool",
+      "interactionMode": "Secure read/write storage access",
+      "category": "Protected Storage",
+      "description": "Consolidated protected-storage capability for immutable migration artifacts, execution evidence, audit and trace records, checkpoints, source manifests, and controlled temporary workspace storage. Storage provider, protocols, encryption, retention, legal hold, backup, recovery, and access controls remain to be confirmed through production-readiness governance.",
+      "relatedUseCaseIds": [
+        "UC-004",
+        "UC-005",
+        "UC-006",
+        "UC-007",
+        "UC-008"
+      ],
+      "relatedApiIds": [
+        "GET /api/migrations/{executionId}/artifacts",
+        "GET /api/migrations/{executionId}/evidence"
+      ],
+      "detailRefs": [
+        "HLD: Component Architecture - Artifact Store, Evidence Store, and Observability Audit and Trace Store",
+        "HLD: Integration Architecture - Artifact and evidence stores",
+        "MLD: Module Breakdown Structure - Artifact Store, Evidence Store, and Observability/Audit",
+        "MLD: Appendix D - Protected Storage"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": "This catalog item consolidates overlapping protected artifact, evidence, audit, and temporary-storage records. Provider selection and implementation details require approval."
+    },
+    {
+      "integrationId": "INTG-TAMPER-EVIDENT-STORAGE-001",
+      "capabilityName": "Tamper-Evident Evidence Storage",
+      "providerName": "To be confirmed during architecture and production-readiness approval",
+      "implementationScope": "backend",
+      "interactionMode": "API",
+      "category": "Storage and Evidence Integrity",
+      "description": "Provides protected, tamper-evident storage for execution evidence and audit records, supporting integrity validation, controlled access, retention, legal hold, backup, and restore. The storage provider, protocol, encryption, retention, and access-control implementation are to be confirmed.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Security Architecture - Evidence integrity",
+        "HLD: Integration Architecture - Artifact and evidence stores",
+        "HLD: Data Architecture - Evidence and audit records",
+        "MLD: Module Breakdown Structure - Evidence Store"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-SECURE-KEY-STORAGE-001",
+      "capabilityName": "Secure Key Storage",
+      "providerName": "To be confirmed during discovery",
+      "implementationScope": "backend",
+      "interactionMode": "Secret-management provider integration via approved secret references",
+      "category": "Security and Secrets Management",
+      "description": "Provides secure key storage required to preserve and securely manage certificates, keys, secrets, service accounts, and service-to-service authentication controls. Provider, endpoint, authentication method, and operational configuration remain to be confirmed through architecture and security approval.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "INT-0005",
+        "HLD-0040",
+        "HLD-0100"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-EVIDENCE-REPOSITORY-001",
+      "capabilityName": "Test Evidence Repository or Storage",
+      "providerName": "To be confirmed during test planning and discovery",
+      "implementationScope": "Autonomous Migration Tool and migrated-application validation evidence",
+      "interactionMode": "Secure artifact and evidence publication, storage, retrieval, retention, and audit",
+      "category": "Evidence and Artifact Storage",
+      "description": "A protected third-party repository or storage arrangement is required to retain complete test evidence, including test identifiers, inputs, preconditions, expected and actual results, logs, screenshots where applicable, defects, tester, execution date, status, approvals, and integrity metadata.",
+      "relatedUseCaseIds": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "UAT-0005",
+        "FRD Data Flow Diagrams - Data Stores",
+        "HLD Component Architecture - Evidence Store",
+        "MLD Module Breakdown Structure - Evidence Store"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": "Provider, endpoint, retention, legal-hold, encryption, backup, recovery, access controls, and integration protocol are to be confirmed through test planning, security, records-management, and production-readiness governance."
+    },
+    {
+      "integrationId": "INTG-TEST-EVIDENCE-REPOSITORY",
+      "capabilityName": "Test Evidence Repository or Storage Arrangement",
+      "providerName": "To be confirmed during test planning",
+      "implementationScope": "Store, protect, and retrieve designated test evidence records for migration validation and acceptance.",
+      "interactionMode": "Read/Write",
+      "category": "Evidence Storage",
+      "description": "A repository or storage arrangement is required to retain complete test evidence, including test identifiers, inputs, preconditions, expected and actual results, logs, screenshots where applicable, defects, tester, date, and execution status.",
+      "relatedUseCaseIds": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "relatedApiIds": [
+        "GET /api/migrations/{executionId}/evidence"
+      ],
+      "detailRefs": [
+        "FRD UAT-0005",
+        "FRD UAT-0003",
+        "HLD Evidence Store",
+        "MLD Evidence Store"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-BUSINESS-PROCESS-MAPS",
+      "capabilityName": "Business-Process Maps",
+      "providerName": "Not applicable",
+      "implementationScope": "backend",
+      "interactionMode": "Document-based",
+      "category": "Discovery Documentation",
+      "description": "Business-process maps and user journeys are discovery documentation defining critical workflows, users, acceptance criteria, exception paths, recovery requirements, and UAT scenarios required to preserve approved business behaviour during migration.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "FRD Appendix D: Business-Process Maps and User Journeys",
+        "FRD FR-0004",
+        "FRD UAT-0001",
+        "HLD Application Business-Flow Register"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-GITHUB-SOURCE-ACQUISITION",
+      "capabilityName": "GitHub Source Acquisition",
+      "providerName": "GitHub",
+      "implementationScope": "backend",
+      "interactionMode": "Repository API and Git clone/fetch through approved delegated authorisation or credential reference",
+      "category": "Source Control",
+      "description": "Acquires an authorised GitHub repository and optional branch, tag, or commit; verifies access, resolves an immutable revision, captures acquisition evidence, and normalises the source into an immutable package/reference for migration ingestion.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [
+        "API_001"
+      ],
+      "detailRefs": [
+        "MLD: Source Selection and Submission Experience",
+        "MLD: Source Acquisition Adapter",
+        "MLD: Third-Party System Implementation",
+        "HLD: Integration Architecture"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-GITHUB-SOURCE-PROVIDER",
+      "capabilityName": "GitHub Source Provider Connectivity",
+      "providerName": "GitHub",
+      "implementationScope": "backend",
+      "interactionMode": "API",
+      "category": "Source Control",
+      "description": "Provides approved GitHub provider connectivity for repository selection, delegated authorisation or approved credential references, repository-scoped access validation, immutable branch, tag, or commit resolution, and provider metadata needed by the Source Acquisition Adapter.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "MLD: Source Acquisition Adapter",
+        "MLD: Source Selection and Submission Experience",
+        "MLD: Third-Party System Implementation",
+        "HLD: Integration Architecture"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-OPENAI-CODEX-CLI-001",
+      "capabilityName": "AI-Assisted Migration Analysis and Remediation",
+      "providerName": "OpenAI",
+      "implementationScope": "Autonomous Migration Tool",
+      "interactionMode": "Non-interactive Codex CLI invocation using approved structured output",
+      "category": "AI Coding and Analysis Service",
+      "description": "The tool invokes OpenAI Codex CLI to perform bounded analysis, migration planning, scoped transformation proposals, compiler-error remediation, test-failure remediation, validation support, and migration reporting. Provider endpoint, model identifiers, service expectations, and data-handling approvals remain to be confirmed through the Production Readiness Decision Register and execution profiles.",
+      "relatedUseCaseIds": [
+        "UC-001",
+        "UC-005"
+      ],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Codex CLI Execution Design",
+        "HLD: Integration Architecture",
+        "MLD: Third-Party System Implementation - OpenAI Codex CLI Adapter"
+      ],
+      "detailBlobUri": null,
+      "techStack": "OpenAI Codex CLI; approved OpenAI provider endpoint; structured JSON response contract",
+      "implementationNotes": "Invoke only in non-interactive mode within an isolated workspace using pinned CLI version and binary integrity validation. Require approved endpoint, model, authentication secret reference, source-submission approval gate, redaction, transmitted-file manifest, controlled egress, command allowlist, timeout, cancellation, bounded retry, approved fallback model, response-schema validation, patch-policy validation, and execution evidence."
+    },
+    {
+      "integrationId": "INT-OPENAI-CODEX-CLI",
+      "capabilityName": "AI-Assisted Migration Analysis and Remediation",
+      "providerName": "OpenAI Codex CLI",
+      "implementationScope": "Autonomous .NET 10 Migration Tool",
+      "interactionMode": "Non-interactive CLI invocation with validated structured output",
+      "category": "AI Code Migration",
+      "description": "Validated canonical integration for the mandated OpenAI Codex CLI. The tool invokes a pinned, approved Codex CLI version in an isolated workspace for bounded repository analysis, migration planning, scoped patch proposals, compiler-error remediation, test-failure remediation, validation support, and final migration reporting. Invocation requires source-submission approval, redacted context, approved provider and model configuration, secret-reference authentication, structured-response validation, controlled retries, cancellation handling, and complete evidence capture.",
+      "relatedUseCaseIds": [
+        "UC-001",
+        "UC-004",
+        "UC-005"
+      ],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD:Codex CLI Execution Design",
+        "HLD:Prompt, Context, and Response Management",
+        "HLD:Integration Architecture",
+        "MLD:Third-Party System Implementation - OpenAI Codex CLI Adapter"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INTG-TEMPORARY-STORAGE-001",
+      "capabilityName": "Temporary Execution Workspace Storage",
+      "providerName": "To be confirmed during architecture approval",
+      "implementationScope": "backend",
+      "interactionMode": "Service-to-service",
+      "category": "Temporary Storage",
+      "description": "Validation identified a required temporary storage integration to support isolated migration execution, workspace provisioning, checkpoint preservation, and secure cleanup. Storage product, endpoint, encryption, retention, and access controls remain to be confirmed.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Secure Workspace Manager",
+        "HLD: Deployment Architecture",
+        "MLD: External Interfaces",
+        "MLD: Appendix D \u2014 Deployment Architecture"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INTG-EVIDENCE-REPOSITORY-001",
+      "capabilityName": "Test Evidence Repository or Storage",
+      "providerName": "To be confirmed during test planning",
+      "implementationScope": "backend",
+      "interactionMode": "Service-to-service storage integration",
+      "category": "Testing and Validation",
+      "description": "Provides a designated, protected repository or storage arrangement for retaining complete test evidence, including test identifiers, inputs, preconditions, expected and actual results, logs, screenshots, defects, tester, execution date, status, approvals, and traceability records.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "FRD:UAT-0005",
+        "FRD:UAT-0006",
+        "HLD:Evidence Store",
+        "MLD:Evidence Store"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-CAT-TEST-EVIDENCE-STORAGE",
+      "capabilityName": "Test Evidence Repository or Storage",
+      "providerName": "To be confirmed during test planning",
+      "implementationScope": "backend",
+      "interactionMode": "Read/Write",
+      "category": "Evidence Storage",
+      "description": "A repository or storage arrangement is required to retain test evidence, including test identifiers, inputs, expected and actual results, logs, screenshots where applicable, defects, tester, date, and execution status.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "UAT-0005",
+        "FRD-DOTNET10-MIGRATION-001: Data Stores",
+        "HLD-DOTNET10-MIGRATION-001: Evidence Store"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-CENTRAL-IAM-001",
+      "capabilityName": "Central Identity and Access Management",
+      "providerName": "Central Identity Provider (to be confirmed)",
+      "implementationScope": "backend",
+      "interactionMode": "Synchronous authentication and authorisation",
+      "category": "Identity and Access Management",
+      "description": "Provider-neutral integration for approved central identity, least-privilege access control, role or claims-based authorisation, delegated authentication, service identities, and audited privileged access. The identity provider, protocols, endpoints, tenant configuration, and mappings are to be confirmed through architecture and security approval.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "SEC-0001",
+        "SEC-0002",
+        "SEC-0003",
+        "SEC-0004",
+        "SEC-0005",
+        "INT-0005",
+        "HLD-0017",
+        "HLD-0018",
+        "MLD-0010"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INTG-OBS-SIEM-ITSM-001",
+      "capabilityName": "Observability, SIEM, and Service-Management Integration",
+      "providerName": "To be confirmed during architecture and operational-readiness approval",
+      "implementationScope": "backend",
+      "interactionMode": "Telemetry, alerts, audit events, and service-management incident integration",
+      "category": "Observability and Operations",
+      "description": "Placeholder for the approved monitoring, SIEM, and service-management platforms used to receive correlated, redacted logs, metrics, traces, security events, actionable alerts, and incident or escalation records. Platform selection, protocols, event schemas, alert routing, incident creation, retention, ownership, and runbook acceptance remain to be confirmed.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "FRD-OPS-0001",
+        "FRD-OPS-0002",
+        "FRD-FR-0013",
+        "FRD-FR-0014",
+        "HLD-Integration Architecture",
+        "HLD-Observability and Risk Register",
+        "MLD-Monitoring \u0026 Observability Design"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-PACKAGE-FEED-001",
+      "capabilityName": "Approved Package Restore and Acquisition",
+      "providerName": "Package Feed Provider (To be confirmed during discovery)",
+      "implementationScope": "backend",
+      "interactionMode": "Service-to-service",
+      "category": "Package Management",
+      "description": "Provides approved package restore and acquisition for .NET migration builds. Feed provider, endpoint, protocol, authentication method, and source configuration shall be confirmed during discovery and governed by the approved execution profile and package policy.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "MIG-0011",
+        "INT-0003",
+        "INT-0004",
+        "HLD-0088"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INTG-TEST-DEPENDENCY-PLATFORM",
+      "capabilityName": "Isolated Test Dependency Provisioning",
+      "providerName": "Test Dependency Platform - To be confirmed",
+      "implementationScope": "backend",
+      "interactionMode": "Automated provisioning and teardown",
+      "category": "Testing",
+      "description": "Required test-dependency platform integration placeholder. The selected provider shall support isolated non-production dependencies, approved images and fixtures, health checks, synthetic or approved test data, test-only credentials, network isolation, deterministic cleanup, and evidence capture. Provider, endpoints, protocols, images, and connectivity remain to be confirmed through production-readiness and execution-profile approval.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Test Dependency Provisioning",
+        "HLD: Integration Architecture",
+        "MLD: Test Dependency Manager",
+        "MLD: Third-Party System Implementation"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-CAT-OPENAI-CODEX-CLI-001",
+      "capabilityName": "AI-Assisted Migration Analysis and Remediation",
+      "providerName": "OpenAI Codex CLI",
+      "implementationScope": "backend",
+      "interactionMode": "Non-interactive CLI invocation with approved OpenAI endpoint",
+      "category": "AI Coding Assistant",
+      "description": "Validated single provider integration for bounded repository analysis, migration planning, scoped patch proposals, compiler-error remediation, test-failure remediation, validation support, and migration reporting. Invocation requires approved CLI and model versions, structured output validation, source-submission approval, redaction, restricted execution, and complete evidence capture.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Codex CLI Execution Design",
+        "HLD: Integration Architecture",
+        "MLD: Third-Party System Implementation - OpenAI Codex CLI Adapter"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-CATALOG-PROTECTED-STORAGE-001",
+      "capabilityName": "Protected Artifact and Evidence Storage",
+      "providerName": "To be confirmed during discovery",
+      "implementationScope": "backend",
+      "interactionMode": "Service-to-service",
+      "category": "Protected Storage",
+      "description": "Stores integrity-protected migration artifacts, execution evidence, source and profile manifests, checkpoints, patch history, and audit records with authorised access, retention, recovery, and publication controls.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD Integration Architecture",
+        "HLD Data Architecture",
+        "MLD Module Breakdown Structure",
+        "MLD Appendix D: Deployment Architecture"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-TEMPORARY-STORAGE-001",
+      "capabilityName": "Temporary Storage",
+      "providerName": "To be confirmed during architecture design",
+      "implementationScope": "Autonomous Migration Tool secure execution plane",
+      "interactionMode": "Service-to-Service",
+      "category": "Storage",
+      "description": "Provides isolated temporary storage for source acquisition, immutable input materialisation, writable migration workspaces, intermediate build and test outputs, and controlled cleanup or quarantine. Storage product, endpoint, retention, encryption, and access controls are to be confirmed through production-readiness governance.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Secure Workspace Manager",
+        "HLD: Deployment Architecture",
+        "MLD: Source Acquisition Adapter",
+        "MLD: External Interfaces"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-OPENAI-CODEX-CLI-002",
+      "capabilityName": "AI-assisted migration analysis and remediation",
+      "providerName": "OpenAI Codex CLI",
+      "implementationScope": "backend",
+      "interactionMode": "Outbound non-interactive service-to-service invocation",
+      "category": "AI coding assistant",
+      "description": "Validated integration for bounded repository analysis, migration planning, scoped code-remediation proposals, and structured migration reporting through OpenAI Codex CLI. Invocation requires approved provider endpoint, model, credentials, source-submission approval, redaction, structured-output validation, timeout, cancellation, retry, and evidence controls.",
+      "relatedUseCaseIds": [],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD: Codex CLI Execution Design",
+        "HLD: Integration Architecture",
+        "MLD: Third-Party System Implementation",
+        "MLD: OpenAI Codex CLI Adapter"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-TEST-EVIDENCE-REPOSITORY-001",
+      "capabilityName": "Test Evidence Repository and Storage",
+      "providerName": "To be confirmed during test planning",
+      "implementationScope": "Autonomous Migration Tool and migrated-application validation",
+      "interactionMode": "Protected repository/storage access",
+      "category": "Evidence Management",
+      "description": "Stores complete test evidence, including test identifiers, inputs, preconditions, expected and actual results, logs, screenshots where applicable, defects, tester, execution date, status, approvals, and traceability records.",
+      "relatedUseCaseIds": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "FRD:UAT-0005",
+        "FRD:UAT-0006",
+        "HLD:Evidence Store",
+        "MLD:Evidence Store"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    },
+    {
+      "integrationId": "INT-TOOLING-001",
+      "capabilityName": "Build, Package, Scan, and Test Services",
+      "providerName": "To be confirmed during Production Readiness Decision Register approval",
+      "implementationScope": "External services used by the Build and Scan Engine and Test Engine to restore, build, package, scan, and test migrated applications in isolated execution environments.",
+      "interactionMode": "Service-to-service",
+      "category": "DevOps and Validation Services",
+      "description": "External Build, Package, Scan, and Test Services support controlled restore, build, package generation, dependency and security scanning, and test execution. Provider endpoints, protocols, authentication, service expectations, and approved tooling are to be confirmed.",
+      "relatedUseCaseIds": [
+        "UC-004",
+        "UC-005"
+      ],
+      "relatedApiIds": [],
+      "detailRefs": [
+        "HLD:System Context Diagram",
+        "HLD:Deployment Architecture",
+        "HLD:Build, Test, Validation, and Behaviour Preservation",
+        "HLD:Integration Architecture",
+        "MLD:Third-Party System Implementation"
+      ],
+      "detailBlobUri": null,
+      "techStack": null,
+      "implementationNotes": null
+    }
+  ],
+  "frontendIntegrations": [],
+  "providerProfiles": [],
+  "integrationMappings": []
+}

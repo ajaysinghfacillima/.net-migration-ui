@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "componentId": "265a629d-5db6-482e-b17a-e2f68a13fb06",
+  "componentName": "UI-App",
+  "componentKind": "Ui",
+  "techStack": "App",
+  "framework": "React Native 0.73.2 + TypeScript 5.3.3",
+  "stateManagement": "Redux Toolkit + Redux Persist",
+  "navigation": "React Navigation (native-stack)",
+  "screens": [
+    {
+      "screenId": "SCR_001",
+      "screenName": "Migration Source Submission",
+      "routeUrl": "/migrations/new",
+      "routeName": "MigrationSubmission",
+      "filePath": "src/screens/SCR001Screen.tsx",
+      "symbolName": "SCR001Screen",
+      "lineHint": 77,
+      "relatedUseCaseIds": ["UC_001"],
+      "relatedApiIds": ["API_001", "API_006", "API_007"],
+      "relatedSlices": ["migrationSlice", "submissionOptionsSlice"],
+      "relatedServices": ["createMigration", "fetchSubmissionOptions"]
+    },
+    {
+      "screenId": "SCR_002",
+      "screenName": "Migration Execution Status",
+      "routeUrl": "/migrations/{executionId}",
+      "routeName": "ExecutionStatus",
+      "filePath": "src/screens/SCR002Screen.tsx",
+      "symbolName": "SCR002Screen",
+      "lineHint": 156,
+      "relatedUseCaseIds": ["UC_002", "UC_003"],
+      "relatedApiIds": ["API_002", "API_003"],
+      "relatedSlices": ["executionStatusSlice", "cancellationSlice"],
+      "relatedServices": ["fetchExecutionStatus", "cancelExecution"]
+    },
+    {
+      "screenId": "SCR_003",
+      "screenName": "Migration Artifact Manifest",
+      "routeUrl": "/migrations/{executionId}/artifacts",
+      "routeName": "ArtifactManifest",
+      "filePath": "src/screens/SCR003Screen.tsx",
+      "symbolName": "SCR003Screen",
+      "lineHint": 262,
+      "relatedUseCaseIds": ["UC_004"],
+      "relatedApiIds": ["API_004"],
+      "relatedSlices": ["artifactSlice"],
+      "relatedServices": ["fetchArtifacts"]
+    },
+    {
+      "screenId": "SCR_004",
+      "screenName": "Migration Evidence Manifest",
+      "routeUrl": "/migrations/{executionId}/evidence",
+      "routeName": "EvidenceManifest",
+      "filePath": "src/screens/SCR004Screen.tsx",
+      "symbolName": "SCR004Screen",
+      "lineHint": 445,
+      "relatedUseCaseIds": ["UC_005"],
+      "relatedApiIds": ["API_005"],
+      "relatedSlices": ["evidenceSlice"],
+      "relatedServices": ["fetchEvidence"]
+    },
+    {
+      "screenId": "SCR_009",
+      "screenName": "Cancel Migration Confirmation",
+      "routeUrl": "/migrations/{executionId}/cancel",
+      "routeName": "CancelMigration",
+      "filePath": "src/screens/SCR009Screen.tsx",
+      "symbolName": "SCR009Screen",
+      "lineHint": 44,
+      "relatedUseCaseIds": ["UC_003"],
+      "relatedApiIds": ["API_003"],
+      "relatedSlices": ["executionStatusSlice", "cancellationSlice"],
+      "relatedServices": ["cancelExecution"]
+    }
+  ],
+  "storeConfiguration": {
+    "filePath": "src/app/store.ts",
+    "symbolName": "store",
+    "lineHint": 51,
+    "persistedSlices": ["auth", "preferences"],
+    "transientSlices": ["migration", "executionStatus", "cancellation", "artifacts", "evidence", "submissionOptions"],
+    "sliceRegistrations": {
+      "migration": { "filePath": "src/features/migration/store/migrationSlice.ts", "lineHint": 51 },
+      "executionStatus": { "filePath": "src/features/migration/store/executionStatusSlice.ts", "lineHint": 30 },
+      "cancellation": { "filePath": "src/features/migration/store/cancellationSlice.ts", "lineHint": 30 },
+      "artifacts": { "filePath": "src/features/migration/store/artifactSlice.ts", "lineHint": 31 },
+      "evidence": { "filePath": "src/features/migration/store/evidenceSlice.ts", "lineHint": 31 },
+      "submissionOptions": { "filePath": "src/features/migration/store/submissionOptionsSlice.ts", "lineHint": 22 },
+      "auth": { "filePath": "src/app/authSlice.ts", "lineHint": 23 },
+      "preferences": { "filePath": "src/app/preferencesSlice.ts", "lineHint": 1 }
+    }
+  },
+  "apiLayer": {
+    "centralClient": {
+      "filePath": "src/shared/api/apiCaller.ts",
+      "symbolName": "apiCaller",
+      "lineHint": 126
+    },
+    "config": {
+      "filePath": "src/shared/api/config.ts",
+      "symbolName": "apiConfig",
+      "lineHint": 20
+    },
+    "migrationApi": {
+      "filePath": "src/features/migration/api/migrationApi.ts",
+      "endpoints": [
+        { "symbolName": "createMigrationApi", "lineHint": 24, "apiId": "API_001", "method": "POST", "path": "/api/migrations" },
+        { "symbolName": "getExecutionStatusApi", "lineHint": 46, "apiId": "API_002", "method": "GET", "path": "/api/migrations/{executionId}" },
+        { "symbolName": "cancelExecutionApi", "lineHint": 77, "apiId": "API_003", "method": "POST", "path": "/api/migrations/{executionId}/cancel" },
+        { "symbolName": "getArtifactsApi", "lineHint": 101, "apiId": "API_004", "method": "GET", "path": "/api/migrations/{executionId}/artifacts" },
+        { "symbolName": "getEvidenceApi", "lineHint": 122, "apiId": "API_005", "method": "GET", "path": "/api/migrations/{executionId}/evidence" },
+        { "symbolName": "uploadLocalSourceApi", "lineHint": 158, "apiId": "API_006", "method": "POST", "path": "/api/migration-sources/local-uploads" },
+        { "symbolName": "getSubmissionOptionsApi", "lineHint": 143, "apiId": "API_007", "method": "GET", "path": "/api/migrations/options" }
+      ]
+    }
+  },
+  "navigationStructure": {
+    "filePath": "src/navigation/AppNavigator.tsx",
+    "symbolName": "AppNavigator",
+    "lineHint": 17,
+    "typesFilePath": "src/navigation/types.ts",
+    "routes": [
+      { "name": "MigrationSubmission", "screen": "SCR001Screen", "lineHint": 29, "screenId": "SCR_001" },
+      { "name": "ExecutionStatus", "screen": "SCR002Screen", "lineHint": 33, "screenId": "SCR_002", "params": ["executionId"] },
+      { "name": "ArtifactManifest", "screen": "SCR003Screen", "lineHint": 37, "screenId": "SCR_003", "params": ["executionId"] },
+      { "name": "EvidenceManifest", "screen": "SCR004Screen", "lineHint": 41, "screenId": "SCR_004", "params": ["executionId"] },
+      { "name": "CancelMigration", "screen": "SCR009Screen", "lineHint": 45, "screenId": "SCR_009", "params": ["executionId"] }
+    ],
+    "initialRoute": "MigrationSubmission"
+  },
+  "sharedComponents": [
+    { "symbolName": "Button", "filePath": "src/shared/ui/Button.tsx", "lineHint": 62 },
+    { "symbolName": "Card", "filePath": "src/shared/ui/Card.tsx", "lineHint": 13 },
+    { "symbolName": "ErrorAlert", "filePath": "src/shared/ui/ErrorAlert.tsx", "lineHint": 22 },
+    { "symbolName": "InfoPanel", "filePath": "src/shared/ui/InfoPanel.tsx", "lineHint": 21 },
+    { "symbolName": "LoadingIndicator", "filePath": "src/shared/ui/LoadingIndicator.tsx", "lineHint": 11 },
+    { "symbolName": "StatusBadge", "filePath": "src/shared/ui/StatusBadge.tsx", "lineHint": 32 },
+    { "symbolName": "AppTextInput", "filePath": "src/shared/ui/TextInput.tsx", "lineHint": 25 },
+    { "symbolName": "AppSelect", "filePath": "src/shared/ui/Select.tsx", "lineHint": 21 },
+    { "symbolName": "IntegrityHash", "filePath": "src/shared/ui/IntegrityHash.tsx", "lineHint": 20 },
+    { "symbolName": "SafeNotification", "filePath": "src/shared/ui/SafeNotification.tsx", "lineHint": 50 },
+    { "symbolName": "SectionHeader", "filePath": "src/shared/ui/SectionHeader.tsx", "lineHint": 11 },
+    { "symbolName": "AccessibleLiveRegion", "filePath": "src/shared/ui/AccessibleLiveRegion.tsx", "lineHint": 10 }
+  ],
+  "featureComponents": [
+    { "symbolName": "SourceProviderSelector", "filePath": "src/features/migration/components/SourceProviderSelector.tsx", "lineHint": 13 },
+    { "symbolName": "NavigationHeader", "filePath": "src/features/migration/components/NavigationHeader.tsx", "lineHint": 17 },
+    { "symbolName": "ExecutionTimeline", "filePath": "src/features/migration/components/ExecutionTimeline.tsx", "lineHint": 50 },
+    { "symbolName": "PhaseOutcomeItem", "filePath": "src/features/migration/components/PhaseOutcomeItem.tsx", "lineHint": 40 },
+    { "symbolName": "FindingItem", "filePath": "src/features/migration/components/FindingItem.tsx", "lineHint": 39 },
+    { "symbolName": "ArtifactListItem", "filePath": "src/features/migration/components/ArtifactListItem.tsx", "lineHint": 43 },
+    { "symbolName": "EvidenceRecordRow", "filePath": "src/features/migration/components/EvidenceRecordRow.tsx", "lineHint": 17 },
+    { "symbolName": "CancelMigrationDialog", "filePath": "src/features/migration/components/CancelMigrationDialog.tsx", "lineHint": 31 }
+  ],
+  "domainTypes": {
+    "filePath": "src/features/migration/types.ts",
+    "keyTypes": [
+      { "symbolName": "SourceProviderType", "lineHint": 6 },
+      { "symbolName": "ExecutionState", "lineHint": 28 },
+      { "symbolName": "TerminalState", "lineHint": 63 },
+      { "symbolName": "PhaseType", "lineHint": 81 },
+      { "symbolName": "PhaseStatus", "lineHint": 131 },
+      { "symbolName": "PhaseResult", "lineHint": 272 },
+      { "symbolName": "Finding", "lineHint": 284 },
+      { "symbolName": "MigrationExecution", "lineHint": 324 },
+      { "symbolName": "CreateMigrationRequest", "lineHint": 402 },
+      { "symbolName": "CancelMigrationRequest", "lineHint": 411 },
+      { "symbolName": "Api004Artifact", "lineHint": 247 },
+      { "symbolName": "Api004ArtifactManifest", "lineHint": 262 },
+      { "symbolName": "Api005EvidenceItem", "lineHint": 450 },
+      { "symbolName": "Api005EvidenceManifest", "lineHint": 469 },
+      { "symbolName": "SubmissionOptions", "lineHint": 495 },
+      { "symbolName": "ApiErrorResponse", "lineHint": 515 }
+    ]
+  },
+  "sharedUtilities": [
+    { "symbolName": "isValidUuid", "filePath": "src/shared/utils/validators.ts", "lineHint": 9 },
+    { "symbolName": "isValidSourceReference", "filePath": "src/shared/utils/validators.ts", "lineHint": 21 },
+    { "symbolName": "isValidCancellationReason", "filePath": "src/shared/utils/validators.ts", "lineHint": 52 },
+    { "symbolName": "isValidArtifactName", "filePath": "src/shared/utils/validators.ts", "lineHint": 94 },
+    { "symbolName": "containsProhibitedContent", "filePath": "src/shared/utils/validators.ts", "lineHint": 128 },
+    { "symbolName": "formatUtcDate", "filePath": "src/shared/utils/formatDate.ts", "lineHint": 12 },
+    { "symbolName": "formatRelativeTime", "filePath": "src/shared/utils/formatDate.ts", "lineHint": 31 },
+    { "symbolName": "sanitizeErrorMessage", "filePath": "src/shared/utils/sanitizeMessage.ts", "lineHint": 70 },
+    { "symbolName": "isUserSafeMessage", "filePath": "src/shared/utils/sanitizeMessage.ts", "lineHint": 98 }
+  ],
+  "hooks": [
+    { "symbolName": "useAppDispatch", "filePath": "src/shared/hooks/useAppDispatch.ts", "lineHint": 1 },
+    { "symbolName": "useAppSelector", "filePath": "src/shared/hooks/useAppSelector.ts", "lineHint": 1 },
+    { "symbolName": "useTheme", "filePath": "src/shared/hooks/useTheme.ts", "lineHint": 1 },
+    { "symbolName": "useCorrelationId", "filePath": "src/shared/hooks/useCorrelationId.ts", "lineHint": 11 },
+    { "symbolName": "generateCorrelationId", "filePath": "src/shared/hooks/useCorrelationId.ts", "lineHint": 19 }
+  ],
+  "theming": {
+    "provider": { "symbolName": "ThemeProvider", "filePath": "src/app/ThemeContext.tsx", "lineHint": 15 },
+    "contextHook": { "symbolName": "useThemeContext", "filePath": "src/app/ThemeContext.tsx", "lineHint": 35 },
+    "themes": [
+      { "symbolName": "lightTheme", "filePath": "src/shared/styles/theme.ts", "lineHint": 156 },
+      { "symbolName": "darkTheme", "filePath": "src/shared/styles/theme.ts", "lineHint": 207 }
+    ],
+    "colors": { "filePath": "src/shared/styles/colors.ts" }
+  },
+  "auth": {
+    "sliceFilePath": "src/app/authSlice.ts",
+    "actions": [
+      { "symbolName": "setAuthToken", "lineHint": 23 },
+      { "symbolName": "clearAuth", "lineHint": 31 },
+      { "symbolName": "setRoles", "lineHint": 34 }
+    ]
+  }
+}

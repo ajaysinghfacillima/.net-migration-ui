@@ -1,0 +1,8 @@
+- Implement SCR_003 at /migrations/{executionId}/artifacts and validate executionId before requesting the manifest.
+- Load API_004 and render the immutable authorised artifact manifest, manifest hash, artifact metadata, integrity hashes, and only retrieval references returned for the current authorised user.
+- Treat artifact data as read-only and do not expose secrets, unrestricted storage locations, signed URL query values, credentials, tokens, or unauthorised artifact content.
+- Render retrieval actions only after the manifest loads and only for backend-authorised restricted retrieval references.
+- Provide back navigation to /migrations/{executionId} and evidence navigation to /migrations/{executionId}/evidence when available.
+- Show an empty state when no published artifacts are available, an access-denied view for 401 or 403, an unavailable view for 404, and retry only for retryable failures.
+- Clear previous manifest state when executionId changes and do not persist signed or restricted retrieval references beyond the active browser session.
+- Use a responsive accessible artifact table with labelled stacked-card or horizontally scrollable narrow-screen behavior, descriptive retrieval action names, and non-colour-only integrity status.
