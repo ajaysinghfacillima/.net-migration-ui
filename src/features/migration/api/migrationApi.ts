@@ -200,11 +200,7 @@ export const uploadLocalSourceApi = (
   signal?: AbortSignal,
 ): Promise<ApiResponse<LocalSourceUploadResponse>> => {
   const formData = new FormData();
-  formData.append('file', {
-    uri: file.uri,
-    name: file.name,
-    type: file.type,
-  } as unknown as Blob);
+  formData.append('file', file.blob ?? new File([], file.name, { type: file.type ?? 'application/octet-stream' }));
 
   return apiCaller<LocalSourceUploadResponse>(
     LOCAL_UPLOAD_PATH,

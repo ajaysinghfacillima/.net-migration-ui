@@ -472,6 +472,8 @@ export interface LocalSourceFile {
   name: string;
   type: string | null;
   size: number | null;
+  /** Browser-only file payload; native adapters continue to use uri. */
+  blob?: Blob;
 }
 
 /** API_006 response; the reference is immutable and is the only local-upload value submitted to API_001. */

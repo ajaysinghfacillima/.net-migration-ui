@@ -11,7 +11,7 @@ import {
   PURGE,
   REGISTER,
 } from 'redux-persist';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { webStorage } from './webStorage';
 
 // Feature slice imports
 // These slices will be created in their respective feature directories.
@@ -43,7 +43,7 @@ const rootReducer = combineReducers({
 // deliberately session-memory state and must never be written to AsyncStorage.
 const persistConfig = {
   key: 'root',
-  storage: AsyncStorage,
+  storage: webStorage,
   whitelist: ['preferences'],
 };
 

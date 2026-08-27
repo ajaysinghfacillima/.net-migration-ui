@@ -1,4 +1,3 @@
-import { Linking } from 'react-native';
 import { startLogin } from './authService';
 import { identityProviderConfig } from '@/shared/api/config';
 
@@ -10,6 +9,5 @@ export const beginSignInRedirect = async (): Promise<void> => {
   try { await startLogin(); return; } catch { /* use configured URL fallback below */ }
   const signInUrl = identityProviderConfig.signInUrl;
   if (!signInUrl || !/^https:\/\//i.test(signInUrl)) return;
-  const supported = await Linking.canOpenURL(signInUrl);
-  if (supported) await Linking.openURL(signInUrl);
+  if (typeof window !== 'undefined') window.location.assign(signInUrl);
 };

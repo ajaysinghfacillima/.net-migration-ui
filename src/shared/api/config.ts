@@ -1,5 +1,7 @@
 // API configuration for the Autonomous .NET 10 Migration Tool
 
+import appMetadata from '../../../app.json';
+
 export interface ApiConfig {
   baseUrl: string;
   timeout: number;
@@ -57,11 +59,11 @@ declare global {
 }
 
 const runtimeExtra = (() => {
-  try { return (require('../../../app.json') as { extra?: RuntimeExtra }).extra ?? {}; } catch { return {}; }
+  return (appMetadata as { extra?: RuntimeExtra }).extra ?? {};
 })();
 const nativeRuntime = globalThis.__MIGRATION_RUNTIME_CONFIGURATION__ ?? {};
 // Precedence: approved native injection, build-time configuration, then app/test profile.
-const configuredMode = (nativeRuntime.mode || process.env.APP_MODE || runtimeExtra.mode || (__DEV__ ? 'test' : 'production')) as RuntimeMode;
+const configuredMode = (nativeRuntime.mode || process.env.APP_MODE || runtimeExtra.mode || 'production') as RuntimeMode;
 const configuredApiBaseUrl = nativeRuntime.apiBaseUrl || process.env.API_BASE_URL || runtimeExtra.apiBaseUrl || '';
 const configuredIdentityProviderUrl = nativeRuntime.identityProviderUrl || process.env.IDENTITY_PROVIDER_URL || runtimeExtra.identityProviderUrl || '';
 const configuredIdentityProviderClientId = nativeRuntime.identityProviderClientId || process.env.IDENTITY_PROVIDER_CLIENT_ID || runtimeExtra.identityProviderClientId || '';
@@ -105,7 +107,9 @@ export const validateRuntimeConfiguration = (configuration: RuntimeConfiguration
   return null;
 };
 
-const isReleaseRuntime = typeof __DEV__ !== 'undefined' && !__DEV__;
+// Vite defines this flag per build mode. Tests and non-browser consumers keep
+// the secure default and therefore require explicit non-mock configuration.
+const isReleaseRuntime = typeof __WEB_DEV__ === 'undefined' ? true : !__WEB_DEV__;
 export const configurationError: string | null = isReleaseRuntime && runtimeConfiguration.mode === 'mock'
   ? 'Mock runtime configuration cannot be packaged into a production build.'
   : validateRuntimeConfiguration(runtimeConfiguration);

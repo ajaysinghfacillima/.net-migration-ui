@@ -10,12 +10,11 @@ module.exports = {
     },
   },
   env: {
-    'react-native/react-native': true,
     jest: true,
     es2021: true,
     browser: true,
   },
-  plugins: ['@typescript-eslint', 'react', 'react-native'],
+  plugins: ['@typescript-eslint', 'react'],
   rules: {
     'no-console': 'error',
     '@typescript-eslint/no-explicit-any': 'warn',

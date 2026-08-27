@@ -7,9 +7,7 @@ node_modules/
 !.env.example
 *.local
 
-# React Native / Metro / JavaScript artifacts
-.metro-health-check*
-.expo/
+# Web build artifacts
 coverage/
 *.bundle
 *.jsbundle
@@ -19,24 +17,6 @@ coverage/
 !.codex-validation/.gitkeep
 dist/
 build/
-
-# Android build output and local tooling
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-android/.cxx/
-*.keystore
-*.jks
-
-# iOS / CocoaPods / Xcode generated files
-ios/Pods/
-ios/build/
-ios/DerivedData/
-*.xcworkspace/xcuserdata/
-*.xcuserstate
-*.xccheckout
-*.moved-aside
 
 # IDE and operating-system files
 .idea/

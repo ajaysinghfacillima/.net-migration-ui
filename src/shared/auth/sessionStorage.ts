@@ -23,16 +23,9 @@ export interface SecureSessionStore {
   clear(): Promise<void>;
 }
 
-let session: AuthSession | null = null;
 let intendedRoute: string | null = null;
 let callbackState: string | null = null;
-
-const memoryStore: SecureSessionStore = {
-  async read(): Promise<AuthSession | null> { return session; },
-  async write(value: AuthSession): Promise<void> { session = value; },
-  async clear(): Promise<void> { session = null; },
-};
-let secureStore: SecureSessionStore | null = typeof __DEV__ !== 'undefined' && __DEV__ ? memoryStore : null;
+let secureStore: SecureSessionStore | null = null;
 export const setSecureSessionStore = (store: SecureSessionStore | null): void => { secureStore = store; };
 const requireSecureStore = (): SecureSessionStore => {
   if (!secureStore) throw new SecureStorageUnavailableError();
